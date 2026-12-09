@@ -7,6 +7,13 @@
 #
 # Rules are applied in order; the first that matches wins. A row that matches none is 'other'.
 # The rules read only the row's text. They do not read the code change behind it.
+#
+# One step comes after the rules. For some rows the files the change touched were looked up in the
+# project's public repository: every Singer row, and the Salesforce and HubSpot rows of Airbyte and
+# n8n. The 'touched' column holds the result: 'code', 'tests only', 'docs, packaging or CI only',
+# 'not found', or empty when the row was not looked up. A row the rules put in 'keeping it working'
+# that touched only tests, docs, packaging or CI files is moved to 'keeping it current'. Its category
+# is left as the rules gave it.
 import csv, os, re, collections
 
 RULES = [
@@ -39,6 +46,16 @@ GROUP = {
 }
 
 
+NO_CODE = ('tests only', 'docs, packaging or CI only')
+
+
+def group_of(category, touched):
+    g = GROUP[category]
+    if g == 'keeping it working' and touched in NO_CODE:
+        return 'keeping it current'
+    return g
+
+
 def sort_text(project, text):
     if project == 'singer' and SINGER_ROUTINE.search(text):
         return 'routine'
@@ -54,9 +71,11 @@ if __name__ == '__main__':
     print('Read', len(rows), 'rows from connector-changes.csv.')
     for project in ('airbyte', 'singer'):
         mine = [r for r in rows if r['project'] == project]
-        same = sum(1 for r in mine if sort_text(project, r['text']) == r['category'] and GROUP[r['category']] == r['group'])
+        same = sum(1 for r in mine if sort_text(project, r['text']) == r['category'] and group_of(r['category'], r['touched']) == r['group'])
         print('%s: %d of %d rows get the same category and group when the rules are applied again.' % (project, same, len(mine)))
     n8n = [r for r in rows if r['project'] == 'n8n']
-    ok = sum(1 for r in n8n if GROUP.get(r['category']) == r['group'])
+    ok = sum(1 for r in n8n if group_of(r['category'], r['touched']) == r['group'])
     print('n8n: %d rows. Not sorted again here: they were sorted first by the project\'s own label, which is not in the file. Group follows category on %d of %d.' % (len(n8n), ok, len(n8n)))
+    moved = collections.Counter(r['project'] for r in rows if GROUP[r['category']] == 'keeping it working' and r['touched'] in NO_CODE)
+    print('Moved from keeping it working to keeping it current because the change touched no code: ' + ', '.join('%s %d' % (p, moved[p]) for p in ('airbyte', 'n8n', 'singer')) + '.')
     print('This shows the file follows the rules. It does not show the rules are right; open row links to judge that.')

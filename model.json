@@ -1,8 +1,8 @@
 {
   "name": "The Maintenance Manifest",
-  "version": "0.19 (draft)",
+  "version": "0.20 (draft)",
   "date": "2026-12-09",
-  "what_this_is": "A list of the work it takes to keep a customer-facing integration running after it is built, with the size of each item where a number exists and the source of every number. It shows the same list twice: once for building it all yourself with a coding agent, once for building with Ampersand tooling. It shows what three open-source projects record about how often a connector is changed after it ships. It also shows what Ampersand's connector does today for each source you pick, including what it does not do. It gives no verdict and no price.",
+  "what_this_is": "A list of the work it takes to keep a customer-facing integration running after it is built, with the size of each item where a number exists and the source of every number. It shows the same list twice: once for building it all yourself with a coding agent, once for building with Ampersand tooling. It shows what three open-source projects record about how often a connector is changed after it ships. It also shows what Ampersand's connector does today for each source you pick, including what it does not do.",
   "how_to_read": [
     "The list of work is the same in both columns. What changes is who does each item.",
     "The open-source figures count changes to connectors that other teams built and maintain in public. They are not customer-facing integrations for many end users. They are included because they call the same provider APIs and every change is on a public page.",
@@ -231,7 +231,7 @@
       "url": null,
       "file": "connector-changes.csv",
       "label": "checkable-data",
-      "note": "Every row is one released version (Airbyte) or one merged change (n8n, Singer) with a link to the public pull request or commit. Included: every connector whose provider is also in Ampersand's public catalog, matched by name. The ampersand_entries column says which catalog entries a row stands for. Each row is sorted into a group by written rules on its one line of text. Run node manifest.js --check-changes to recompute every figure quoted from it."
+      "note": "Every row is one released version (Airbyte) or one merged change (n8n, Singer) with a link to the public pull request or commit. Included: every connector whose provider is also in Ampersand's public catalog, matched by name. The ampersand_entries column says which catalog entries a row stands for. Each row is sorted into a group by written rules on its one line of text. Where the files a change touched were looked up, the touched column says so, and a row that touched no code is not counted as keeping it working. Run node manifest.js --check-changes to recompute every figure quoted from it."
     },
     "AIRBYTE-REPO": {
       "title": "Airbyte, open-source repository (release tables under docs/integrations/sources)",
@@ -401,8 +401,8 @@
           "connectors": 113,
           "rows": 8985,
           "rows_after_start": 8491,
-          "current": 6390,
-          "working": 1345,
+          "current": 6398,
+          "working": 1337,
           "more": 513,
           "unsorted": 243,
           "connectors_a_year_old": 107,
@@ -437,14 +437,14 @@
           "connectors": 51,
           "rows": 3959,
           "rows_after_start": 2783,
-          "current": 1061,
-          "working": 775,
+          "current": 1223,
+          "working": 613,
           "more": 382,
           "unsorted": 565,
           "connectors_a_year_old": 48,
-          "median_working_per_year": 1.4,
-          "top_tenth_working_per_year": 5.5,
-          "median_current_per_year": 2.1,
+          "median_working_per_year": 1.3,
+          "top_tenth_working_per_year": 4.4,
+          "median_current_per_year": 2.2,
           "first": "2017-01-10",
           "last": "2026-12-08"
         }
@@ -575,12 +575,12 @@
             "provider": "amplitude",
             "first": "2018-06-21",
             "years": 8.2,
-            "current": 4,
-            "working": 2,
+            "current": 5,
+            "working": 1,
             "more": 2,
             "unsorted": 5,
-            "working_per_year": 0.2,
-            "current_per_year": 0.5
+            "working_per_year": 0.1,
+            "current_per_year": 0.6
           }
         },
         "anthropic": {
@@ -671,12 +671,12 @@
             "provider": "jira",
             "first": "2017-09-15",
             "years": 9.0,
-            "current": 42,
-            "working": 19,
+            "current": 45,
+            "working": 16,
             "more": 13,
             "unsorted": 21,
-            "working_per_year": 2.1,
-            "current_per_year": 4.7
+            "working_per_year": 1.8,
+            "current_per_year": 5.0
           }
         },
         "aws": {
@@ -791,12 +791,12 @@
             "provider": "braintree",
             "first": "2017-02-08",
             "years": 9.6,
-            "current": 27,
-            "working": 7,
+            "current": 28,
+            "working": 6,
             "more": 6,
             "unsorted": 7,
-            "working_per_year": 0.7,
-            "current_per_year": 2.8
+            "working_per_year": 0.6,
+            "current_per_year": 2.9
           }
         },
         "braze": {
@@ -900,12 +900,12 @@
             "provider": "campaign-monitor",
             "first": "2018-06-08",
             "years": 8.3,
-            "current": 4,
-            "working": 3,
+            "current": 6,
+            "working": 1,
             "more": 2,
             "unsorted": 3,
-            "working_per_year": 0.4,
-            "current_per_year": 0.5
+            "working_per_year": 0.1,
+            "current_per_year": 0.7
           }
         },
         "capsule": {
@@ -937,12 +937,12 @@
             "provider": "chargebee",
             "first": "2019-03-19",
             "years": 7.5,
-            "current": 22,
-            "working": 15,
+            "current": 23,
+            "working": 14,
             "more": 11,
             "unsorted": 13,
-            "working_per_year": 2.0,
-            "current_per_year": 2.9
+            "working_per_year": 1.9,
+            "current_per_year": 3.1
           }
         },
         "chartMogul": {
@@ -1221,12 +1221,12 @@
             "provider": "dixa",
             "first": "2021-08-05",
             "years": 5.1,
-            "current": 15,
-            "working": 7,
+            "current": 16,
+            "working": 6,
             "more": 2,
             "unsorted": 3,
-            "working_per_year": 1.4,
-            "current_per_year": 2.9
+            "working_per_year": 1.2,
+            "current_per_year": 3.1
           }
         },
         "drift": {
@@ -1435,12 +1435,12 @@
             "provider": "github",
             "first": "2017-02-28",
             "years": 9.5,
-            "current": 63,
-            "working": 48,
+            "current": 67,
+            "working": 44,
             "more": 23,
             "unsorted": 18,
-            "working_per_year": 5.0,
-            "current_per_year": 6.6
+            "working_per_year": 4.6,
+            "current_per_year": 7.0
           }
         },
         "gitlab": {
@@ -1592,12 +1592,12 @@
             "provider": "helpscout",
             "first": "2019-05-30",
             "years": 7.3,
-            "current": 6,
-            "working": 5,
+            "current": 9,
+            "working": 2,
             "more": 7,
             "unsorted": 10,
-            "working_per_year": 0.7,
-            "current_per_year": 0.8
+            "working_per_year": 0.3,
+            "current_per_year": 1.2
           }
         },
         "highLevelStandard": {
@@ -1653,12 +1653,12 @@
             "provider": "hubspot",
             "first": "2021-01-10",
             "years": 5.7,
-            "current": 110,
-            "working": 127,
+            "current": 113,
+            "working": 124,
             "more": 52,
             "unsorted": 12,
-            "working_per_year": 22.4,
-            "current_per_year": 19.4
+            "working_per_year": 21.9,
+            "current_per_year": 20.0
           },
           "n8n": {
             "provider": "HubSpot",
@@ -1675,12 +1675,12 @@
             "provider": "hubspot",
             "first": "2017-01-24",
             "years": 9.6,
-            "current": 83,
-            "working": 92,
+            "current": 124,
+            "working": 51,
             "more": 32,
             "unsorted": 70,
-            "working_per_year": 9.6,
-            "current_per_year": 8.6
+            "working_per_year": 5.3,
+            "current_per_year": 12.9
           }
         },
         "insightly": {
@@ -1845,12 +1845,12 @@
             "provider": "klaviyo",
             "first": "2017-08-03",
             "years": 9.1,
-            "current": 17,
-            "working": 13,
+            "current": 19,
+            "working": 11,
             "more": 7,
             "unsorted": 3,
-            "working_per_year": 1.4,
-            "current_per_year": 1.9
+            "working_per_year": 1.2,
+            "current_per_year": 2.1
           }
         },
         "lemlist": {
@@ -1893,12 +1893,12 @@
             "provider": "lever",
             "first": "2019-04-01",
             "years": 7.4,
-            "current": 16,
-            "working": 8,
+            "current": 17,
+            "working": 7,
             "more": 8,
             "unsorted": 5,
-            "working_per_year": 1.1,
-            "current_per_year": 2.2
+            "working_per_year": 0.9,
+            "current_per_year": 2.3
           }
         },
         "leverSandbox": {
@@ -1917,12 +1917,12 @@
             "provider": "lever",
             "first": "2019-04-01",
             "years": 7.4,
-            "current": 16,
-            "working": 8,
+            "current": 17,
+            "working": 7,
             "more": 8,
             "unsorted": 5,
-            "working_per_year": 1.1,
-            "current_per_year": 2.2
+            "working_per_year": 0.9,
+            "current_per_year": 2.3
           }
         },
         "linear": {
@@ -2013,12 +2013,12 @@
             "provider": "marketo",
             "first": "2017-02-03",
             "years": 9.6,
-            "current": 62,
-            "working": 53,
+            "current": 63,
+            "working": 52,
             "more": 17,
             "unsorted": 43,
-            "working_per_year": 5.5,
-            "current_per_year": 6.5
+            "working_per_year": 5.4,
+            "current_per_year": 6.6
           }
         },
         "miro": {
@@ -2063,12 +2063,12 @@
             "provider": "mixpanel",
             "first": "2020-01-18",
             "years": 6.6,
-            "current": 22,
-            "working": 13,
+            "current": 25,
+            "working": 10,
             "more": 7,
             "unsorted": 5,
-            "working_per_year": 2.0,
-            "current_per_year": 3.3
+            "working_per_year": 1.5,
+            "current_per_year": 3.8
           }
         },
         "monday": {
@@ -2148,12 +2148,12 @@
             "provider": "notion",
             "first": "2025-07-25",
             "years": 1.1,
-            "current": 4,
-            "working": 3,
+            "current": 5,
+            "working": 2,
             "more": 2,
             "unsorted": 3,
-            "working_per_year": 2.7,
-            "current_per_year": 3.6
+            "working_per_year": 1.8,
+            "current_per_year": 4.4
           }
         },
         "nutshell": {
@@ -2209,12 +2209,12 @@
             "provider": "okta",
             "first": "2019-05-14",
             "years": 7.3,
-            "current": 4,
-            "working": 3,
+            "current": 5,
+            "working": 2,
             "more": 1,
             "unsorted": 2,
-            "working_per_year": 0.4,
-            "current_per_year": 0.5
+            "working_per_year": 0.3,
+            "current_per_year": 0.7
           }
         },
         "openAI": {
@@ -2268,12 +2268,12 @@
             "provider": "outreach",
             "first": "2019-07-29",
             "years": 7.1,
-            "current": 14,
-            "working": 9,
+            "current": 15,
+            "working": 8,
             "more": 5,
             "unsorted": 2,
-            "working_per_year": 1.3,
-            "current_per_year": 2.0
+            "working_per_year": 1.1,
+            "current_per_year": 2.1
           }
         },
         "paddle": {
@@ -2408,12 +2408,12 @@
             "provider": "pipedrive",
             "first": "2017-08-11",
             "years": 9.1,
-            "current": 33,
-            "working": 28,
+            "current": 35,
+            "working": 26,
             "more": 14,
             "unsorted": 11,
-            "working_per_year": 3.1,
-            "current_per_year": 3.6
+            "working_per_year": 2.9,
+            "current_per_year": 3.9
           }
         },
         "pipeliner": {
@@ -2561,12 +2561,12 @@
             "provider": "recurly",
             "first": "2019-02-25",
             "years": 7.5,
-            "current": 11,
-            "working": 1,
+            "current": 12,
+            "working": 0,
             "more": 4,
             "unsorted": 4,
-            "working_per_year": 0.1,
-            "current_per_year": 1.5
+            "working_per_year": 0.0,
+            "current_per_year": 1.6
           }
         },
         "redditAds": {
@@ -2648,12 +2648,12 @@
             "provider": "salesforce",
             "first": "2021-09-08",
             "years": 5.0,
-            "current": 64,
-            "working": 62,
+            "current": 69,
+            "working": 57,
             "more": 24,
             "unsorted": 17,
-            "working_per_year": 12.4,
-            "current_per_year": 12.8
+            "working_per_year": 11.4,
+            "current_per_year": 13.8
           },
           "n8n": {
             "provider": "Salesforce",
@@ -2670,12 +2670,12 @@
             "provider": "salesforce",
             "first": "2017-09-21",
             "years": 9.0,
-            "current": 77,
-            "working": 51,
+            "current": 92,
+            "working": 36,
             "more": 21,
             "unsorted": 43,
-            "working_per_year": 5.7,
-            "current_per_year": 8.6
+            "working_per_year": 4.0,
+            "current_per_year": 10.3
           }
         },
         "salesforceJWT": {
@@ -2683,12 +2683,12 @@
             "provider": "salesforce",
             "first": "2021-09-08",
             "years": 5.0,
-            "current": 64,
-            "working": 62,
+            "current": 69,
+            "working": 57,
             "more": 24,
             "unsorted": 17,
-            "working_per_year": 12.4,
-            "current_per_year": 12.8
+            "working_per_year": 11.4,
+            "current_per_year": 13.8
           },
           "n8n": {
             "provider": "Salesforce",
@@ -2705,12 +2705,12 @@
             "provider": "salesforce",
             "first": "2017-09-21",
             "years": 9.0,
-            "current": 77,
-            "working": 51,
+            "current": 92,
+            "working": 36,
             "more": 21,
             "unsorted": 43,
-            "working_per_year": 5.7,
-            "current_per_year": 8.6
+            "working_per_year": 4.0,
+            "current_per_year": 10.3
           }
         },
         "salesloft": {
@@ -2858,12 +2858,12 @@
             "provider": "shopify",
             "first": "2018-09-17",
             "years": 8.0,
-            "current": 54,
-            "working": 49,
+            "current": 60,
+            "working": 43,
             "more": 19,
             "unsorted": 41,
-            "working_per_year": 6.1,
-            "current_per_year": 6.8
+            "working_per_year": 5.4,
+            "current_per_year": 7.5
           }
         },
         "slack": {
@@ -2893,12 +2893,12 @@
             "provider": "slack",
             "first": "2019-05-10",
             "years": 7.3,
-            "current": 6,
-            "working": 3,
+            "current": 7,
+            "working": 2,
             "more": 5,
             "unsorted": 5,
-            "working_per_year": 0.4,
-            "current_per_year": 0.8
+            "working_per_year": 0.3,
+            "current_per_year": 1.0
           }
         },
         "smartsheet": {
@@ -2930,12 +2930,12 @@
             "provider": "snapchat-ads",
             "first": "2020-05-12",
             "years": 6.3,
-            "current": 9,
-            "working": 5,
+            "current": 10,
+            "working": 4,
             "more": 3,
             "unsorted": 6,
-            "working_per_year": 0.8,
-            "current_per_year": 1.4
+            "working_per_year": 0.6,
+            "current_per_year": 1.6
           }
         },
         "snowflake": {
@@ -2991,12 +2991,12 @@
             "provider": "square",
             "first": "2017-03-02",
             "years": 9.5,
-            "current": 26,
-            "working": 26,
+            "current": 37,
+            "working": 15,
             "more": 25,
             "unsorted": 35,
-            "working_per_year": 2.7,
-            "current_per_year": 2.7
+            "working_per_year": 1.6,
+            "current_per_year": 3.9
           }
         },
         "squareSandbox": {
@@ -3015,12 +3015,12 @@
             "provider": "square",
             "first": "2017-03-02",
             "years": 9.5,
-            "current": 26,
-            "working": 26,
+            "current": 37,
+            "working": 15,
             "more": 25,
             "unsorted": 35,
-            "working_per_year": 2.7,
-            "current_per_year": 2.7
+            "working_per_year": 1.6,
+            "current_per_year": 3.9
           }
         },
         "stripe": {
@@ -3050,12 +3050,12 @@
             "provider": "stripe",
             "first": "2018-10-02",
             "years": 7.9,
-            "current": 54,
-            "working": 55,
+            "current": 95,
+            "working": 14,
             "more": 17,
             "unsorted": 35,
-            "working_per_year": 6.9,
-            "current_per_year": 6.8
+            "working_per_year": 1.8,
+            "current_per_year": 12.0
           }
         },
         "surveyMonkey": {
@@ -3074,12 +3074,12 @@
             "provider": "surveymonkey",
             "first": "2019-02-20",
             "years": 7.6,
-            "current": 15,
-            "working": 11,
+            "current": 16,
+            "working": 10,
             "more": 5,
             "unsorted": 4,
-            "working_per_year": 1.5,
-            "current_per_year": 2.0
+            "working_per_year": 1.3,
+            "current_per_year": 2.1
           }
         },
         "teamwork": {
@@ -3255,12 +3255,12 @@
             "provider": "xero",
             "first": "2017-08-02",
             "years": 9.1,
-            "current": 53,
-            "working": 42,
+            "current": 55,
+            "working": 40,
             "more": 7,
             "unsorted": 14,
-            "working_per_year": 4.6,
-            "current_per_year": 5.8
+            "working_per_year": 4.4,
+            "current_per_year": 6.0
           }
         },
         "zendeskChat": {
@@ -3303,12 +3303,12 @@
             "provider": "zendesk",
             "first": "2018-04-16",
             "years": 8.4,
-            "current": 55,
-            "working": 41,
+            "current": 67,
+            "working": 29,
             "more": 26,
             "unsorted": 29,
-            "working_per_year": 4.9,
-            "current_per_year": 6.5
+            "working_per_year": 3.5,
+            "current_per_year": 8.0
           }
         },
         "zoho": {
@@ -3397,17 +3397,17 @@
             "provider": "zuora",
             "first": "2017-05-04",
             "years": 9.3,
-            "current": 51,
-            "working": 33,
+            "current": 53,
+            "working": 31,
             "more": 13,
             "unsorted": 14,
-            "working_per_year": 3.5,
-            "current_per_year": 5.5
+            "working_per_year": 3.3,
+            "current_per_year": 5.7
           }
         }
       },
-      "sorting": "Each row is sorted by written rules on its one line of text into: keeping it current (dependency, version and tooling updates), keeping it working (fixes, login changes, provider API changes, limits, field and schema changes), making it do more (new capabilities), or not sorted. For n8n the project's own label on each change (fix, feat, test and so on) is used first.",
-      "check": "A reader checked 114 rows, 38 from each group across the three projects, against the row's one line of text. The sorting was right on 36 of 38 keeping-it-current rows, 33 of 38 keeping-it-working rows and 25 of 38 making-it-do-more rows. Most misses in the last group were fixes, so keeping-it-working is more likely undercounted than overcounted. One reader; the code changes behind the rows were not read."
+      "sorting": "Each row is sorted by written rules on its one line of text into: keeping it current (dependency, version and tooling updates), keeping it working (fixes, login changes, provider API changes, limits, field and schema changes), making it do more (new capabilities), or not sorted. For n8n the project's own label on each change (fix, feat, test and so on) is used first. Then, where the files a change touched were looked up, a row first sorted as keeping it working that touched only tests, docs, packaging or CI files is moved to keeping it current. The files were looked up for every Singer row and for the Salesforce and HubSpot rows of Airbyte and n8n; the touched column says what each of those rows touched and is empty for rows not looked up.",
+      "check": "A reader checked 114 rows, 38 from each group across the three projects, against the row's one line of text. The sorting was right on 36 of 38 keeping-it-current rows, 33 of 38 keeping-it-working rows and 25 of 38 making-it-do-more rows. Most misses in the last group were fixes, so keeping-it-working is more likely undercounted than overcounted. One reader; the code changes behind the rows were not read. A later check looked up the files each change touched, for the 371 Salesforce and HubSpot rows first sorted as keeping it working: 303 touched code, 50 touched only tests, 14 touched only docs, packaging or CI files, and 4 could not be placed. 49 of the 50 tests-only rows were Singer rows. Rows that touched no code were moved to keeping it current. Whether each change to code is a fix and not a new capability was not judged."
     },
     "provider_incidents": {
       "read": "2026-12-08",
@@ -4278,6 +4278,8 @@
     ],
     "hubspot": [
       "Read includes full historic backfill, incremental reads and filters. Real-time events need a webhook set up in your HubSpot app.",
+      "Real-time events for standard fields come from the subscriptions on your HubSpot app. For custom fields, each end user creates a private app in their own HubSpot account; login, reads and writes stay on your HubSpot app.",
+      "HubSpot associations (the links between records) are a private preview feature; you ask Ampersand's support to use it.",
       "Standard and custom CRM objects, with custom fields, can be read and written. Lists, users and owners, and the marketing, conversation, communication and scheduler objects are read only. Lists have no incremental read.",
       "Write includes batch write (create and update, up to 100 records a call) and delete. The guide page calls this bulk write. The catalog marks bulk write jobs as not supported and batch write as supported, so read the guide's wording as batch write.",
       "A new HubSpot project app is limited to 25 installs until it is listed on HubSpot's marketplace. This is HubSpot's rule and applies however you build."

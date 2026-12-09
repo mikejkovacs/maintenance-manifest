@@ -36,7 +36,7 @@ The hand check behind `in_scope_probability`: named partner as the subject 22 of
 
 ## 2. `connector-changes.csv`: changes to open-source connectors after they shipped
 
-One row per change. Columns: `project, provider, ampersand_entries, date, days_since_first, group, category, link, text`.
+One row per change. Columns: `project, provider, ampersand_entries, date, days_since_first, group, category, touched, link, text`.
 
 How rows were chosen: every source in Ampersand's public connector catalog that also has a connector in Airbyte, n8n or Singer with a public change history. These connectors are a proxy for a connector you would build; they are not your code.
 
@@ -55,13 +55,13 @@ Definitions used below:
 |---|---|---|---|
 | Connectors | 113 | 58 | 51 |
 | Changes after the first 90 days | 8,491 | 476 | 2,783 |
-| of which `group` = `keeping it current` | 6,390 | 18 | 1,061 |
-| of which `keeping it working` | 1,345 | 287 | 775 |
+| of which `group` = `keeping it current` | 6,398 | 18 | 1,223 |
+| of which `keeping it working` | 1,337 | 287 | 613 |
 | of which `making it do more` | 513 | 171 | 382 |
 | of which `not sorted` | 243 | 0 | 565 |
-| Keeping-it-working changes per connector per year, median | 1.0 | 0.6 | 1.4 |
-| The same, busiest tenth above | 6.7 | 4.0 | 5.5 |
-| Keeping-it-current changes per connector per year, median | 14.8 | 0.0 | 2.1 |
+| Keeping-it-working changes per connector per year, median | 1.0 | 0.6 | 1.3 |
+| The same, busiest tenth above | 6.7 | 4.0 | 4.4 |
+| Keeping-it-current changes per connector per year, median | 14.8 | 0.0 | 2.2 |
 
 Total rows in the file, including the first 90 days: 13,503.
 
@@ -69,14 +69,18 @@ Two connectors to check one at a time (`provider` is `salesforce` and `hubspot` 
 
 | Connector | First date | Years | Keeping it working | Per year |
 |---|---|---|---|---|
-| Salesforce, Airbyte | 2021-09-08 | 5.0 | 62 | 12.4 |
+| Salesforce, Airbyte | 2021-09-08 | 5.0 | 57 | 11.4 |
 | Salesforce, n8n | 2022-04-02 | 4.4 | 19 | 4.3 |
-| Salesforce, Singer | 2017-09-21 | 9.0 | 51 | 5.7 |
-| HubSpot, Airbyte | 2021-01-10 | 5.7 | 127 | 22.4 |
+| Salesforce, Singer | 2017-09-21 | 9.0 | 36 | 4.0 |
+| HubSpot, Airbyte | 2021-01-10 | 5.7 | 124 | 21.9 |
 | HubSpot, n8n | 2022-05-02 | 4.4 | 20 | 4.6 |
-| HubSpot, Singer | 2017-01-24 | 9.6 | 92 | 9.6 |
+| HubSpot, Singer | 2017-01-24 | 9.6 | 51 | 5.3 |
 
 How rows were sorted into a `group`: by written rules on the row's one line of text. For n8n the project's own label on each change (fix, feat and so on) is used first. The rules are in `sorting-rules.py` in this folder. Run `python3 sorting-rules.py` to apply them to the Airbyte and Singer rows again; expected: 8,985 of 8,985 and 3,959 of 3,959 rows get the same category and group. The n8n label is not a column in the file, so n8n rows cannot be sorted again from it. Applying the rules again shows the file follows the rules, not that the rules are right; the spot check below tests that.
+
+One step comes after the rules, new at version 0.20. For some rows the files the change touched were looked up in the project's public repository: every Singer row, and the 228 Salesforce and HubSpot rows of Airbyte and n8n that the rules had put in `keeping it working` after the first 90 days (229 rows carry a value, because two rows share one link). The `touched` column holds the result: `code`, `tests only` (no code, at least one test file), `docs, packaging or CI only`, `not found`, or empty when the row was not looked up. A row the rules put in `keeping it working` that touched no code is moved to `keeping it current`; its `category` is left as the rules gave it. This moved 177 Singer rows and 8 Airbyte rows in the whole file (162 and 8 after the first 90 days). The other Airbyte and n8n connectors were not looked up, so their rows are sorted by text alone.
+
+Why this step exists: a coding agent that opened 20 Salesforce and HubSpot rows found that 4 only changed tests. A full look at those two connectors confirmed it. Of the 371 rows first sorted as `keeping it working`, 303 touched code, 50 touched only tests, 14 touched only docs, packaging or CI files, and 4 could not be placed. 49 of the 50 tests-only rows were Singer rows. Before this step the tool quoted 5.7 a year for Singer's Salesforce connector and 9.6 for its HubSpot connector.
 
 ## 3. `provider-incidents.csv`: incidents on providers' own status pages
 
@@ -97,7 +101,7 @@ How rows were chosen: providers in Ampersand's catalog whose status page is host
 
 Pick the rows yourself, at random. Do not use a sample chosen by Ampersand.
 
-1. **Connector changes.** Take 20 rows from `connector-changes.csv` with `group` = `keeping it working`. Open each `link` (a public pull request or commit). Judge whether the change is a fix, a login change, a response to a provider's API change, a limit, or a field or schema change. Ampersand's own check of this group found the sorting right on 33 of 38 rows. One reader; the code behind the rows was not read.
+1. **Connector changes.** Take 20 rows from `connector-changes.csv` with `group` = `keeping it working`. Open each `link` (a public pull request or commit). Judge whether the change is a fix, a login change, a response to a provider's API change, a limit, or a field or schema change. Ampersand's own first check of this group, on one line of text per row, found the sorting right on 33 of 38 rows. A later look at the files each change touched moved rows that touched no code out of this group (section 2). Whether a change to code is a fix and not a new capability has not been checked by opening the code.
 2. **Status-page incidents.** Take 10 rows from `status-study.csv` with `stratum` = `named partner, subject`. Open each `link` (the company's public status page). Judge whether an integration with the party in `named_parties` is the subject of the incident. Ampersand's own check found 22 of 25.
 
 Report to your user how many of your rows agreed.

@@ -1,6 +1,6 @@
 # The Maintenance Manifest: example output
 
-Version 0.19 (draft), 2026-12-09.
+Version 0.20 (draft), 2026-12-09.
 
 This is what `node manifest.js` prints for the default inputs. It is here for a reader that cannot run code. Run the script with your own inputs if you can; see `README.md`.
 
@@ -48,21 +48,23 @@ Salesforce  (salesforce)  [guide page read by hand]
 HubSpot  (hubspot)  [guide page read by hand]
    - Supports: read, write, real-time events, proxy, delete, batch write. Does not support: bulk write jobs. Login type: oauth2.  [public; AMP-CATALOG]
    - Read includes full historic backfill, incremental reads and filters. Real-time events need a webhook set up in your HubSpot app.  [ampersand-description; GUIDE-hubspot]
+   - Real-time events for standard fields come from the subscriptions on your HubSpot app. For custom fields, each end user creates a private app in their own HubSpot account; login, reads and writes stay on your HubSpot app.  [ampersand-description; GUIDE-hubspot]
+   - HubSpot associations (the links between records) are a private preview feature; you ask Ampersand's support to use it.  [ampersand-description; GUIDE-hubspot]
    - Standard and custom CRM objects, with custom fields, can be read and written. Lists, users and owners, and the marketing, conversation, communication and scheduler objects are read only. Lists have no incremental read.  [ampersand-description; GUIDE-hubspot]
    - Write includes batch write (create and update, up to 100 records a call) and delete. The guide page calls this bulk write. The catalog marks bulk write jobs as not supported and batch write as supported, so read the guide's wording as batch write.  [ampersand-description; GUIDE-hubspot]
    - A new HubSpot project app is limited to 25 installs until it is listed on HubSpot's marketplace. This is HubSpot's rule and applies however you build.  [ampersand-description; GUIDE-hubspot]
 
 AFTER A CONNECTOR SHIPS: WHAT OPEN-SOURCE CONNECTORS SHOW
 - Three open-source projects publish every change to their connectors: Airbyte and Singer (data pipelines) and n8n (workflow automation). None is a customer-facing integration for many end users. They are the nearest public record of what a connector needs after it is first built, and they call the same provider APIs.  [reading]
-- Airbyte: 113 connectors for providers in Ampersand's catalog, 8,491 changes after each connector's first 90 days (one row per released version of a connector). Keeping it current: 6,390. Keeping it working: 1,345. Making it do more: 513. Not sorted: 243.  [checkable-data; CONNECTOR-CHANGES]
-- Singer: 51 connectors for providers in Ampersand's catalog, 2,783 changes after each connector's first 90 days (one row per change on the main line of a tap's repository). Keeping it current: 1,061. Keeping it working: 775. Making it do more: 382. Not sorted: 565.  [checkable-data; CONNECTOR-CHANGES]
+- Airbyte: 113 connectors for providers in Ampersand's catalog, 8,491 changes after each connector's first 90 days (one row per released version of a connector). Keeping it current: 6,398. Keeping it working: 1,337. Making it do more: 513. Not sorted: 243.  [checkable-data; CONNECTOR-CHANGES]
+- Singer: 51 connectors for providers in Ampersand's catalog, 2,783 changes after each connector's first 90 days (one row per change on the main line of a tap's repository). Keeping it current: 1,223. Keeping it working: 613. Making it do more: 382. Not sorted: 565.  [checkable-data; CONNECTOR-CHANGES]
 - n8n: 58 connectors for providers in Ampersand's catalog, 476 changes after each connector's first 90 days (one row per merged change that names a node, from March 2022). Keeping it current: 18. Keeping it working: 287. Making it do more: 171. Not sorted: 0.  [checkable-data; CONNECTOR-CHANGES]
-- Keeping-it-working changes per connector per year, for connectors at least a year old. The median connector: 1.0 (Airbyte), 1.4 (Singer), 0.6 (n8n). The busiest tenth: above 6.7 (Airbyte), 5.5 (Singer), 4.0 (n8n).  [checkable-data; CONNECTOR-CHANGES]
-- For your selection, Salesforce: keeping-it-working changes: Airbyte 12.4 a year (62 in 5.0 years); Singer 5.7 a year (51 in 9.0 years); n8n 4.3 a year (19 in 4.4 years).  [checkable-data; CONNECTOR-CHANGES]
-- For your selection, HubSpot: keeping-it-working changes: Airbyte 22.4 a year (127 in 5.7 years); Singer 9.6 a year (92 in 9.6 years); n8n 4.6 a year (20 in 4.4 years).  [checkable-data; CONNECTOR-CHANGES]
+- Keeping-it-working changes per connector per year, for connectors at least a year old. The median connector: 1.0 (Airbyte), 1.3 (Singer), 0.6 (n8n). The busiest tenth: above 6.7 (Airbyte), 4.4 (Singer), 4.0 (n8n).  [checkable-data; CONNECTOR-CHANGES]
+- For your selection, Salesforce: keeping-it-working changes: Airbyte 11.4 a year (57 in 5.0 years); Singer 4.0 a year (36 in 9.0 years); n8n 4.3 a year (19 in 4.4 years).  [checkable-data; CONNECTOR-CHANGES]
+- For your selection, HubSpot: keeping-it-working changes: Airbyte 21.9 a year (124 in 5.7 years); Singer 5.3 a year (51 in 9.6 years); n8n 4.6 a year (20 in 4.4 years).  [checkable-data; CONNECTOR-CHANGES]
 - How the connectors were chosen: every connector in these three projects whose provider is also in Ampersand's public catalog, matched by name. None was picked by hand for its numbers.  [checkable-data; CONNECTOR-CHANGES]
 - What the groups mean. Keeping it current: dependency, version and tooling updates. Keeping it working: fixes, login changes, provider API changes, limits, field and schema changes. Making it do more: new capabilities.  [checkable-data; CONNECTOR-CHANGES]
-- How the sorting was checked. A reader checked 114 rows, 38 from each group across the three projects, against the row's one line of text. The sorting was right on 36 of 38 keeping-it-current rows, 33 of 38 keeping-it-working rows and 25 of 38 making-it-do-more rows. Most misses in the last group were fixes, so keeping-it-working is more likely undercounted than overcounted. One reader; the code changes behind the rows were not read.  [checkable-data; CONNECTOR-CHANGES]
+- How the sorting was checked. A reader checked 114 rows, 38 from each group across the three projects, against the row's one line of text. The sorting was right on 36 of 38 keeping-it-current rows, 33 of 38 keeping-it-working rows and 25 of 38 making-it-do-more rows. Most misses in the last group were fixes, so keeping-it-working is more likely undercounted than overcounted. One reader; the code changes behind the rows were not read. A later check looked up the files each change touched, for the 371 Salesforce and HubSpot rows first sorted as keeping it working: 303 touched code, 50 touched only tests, 14 touched only docs, packaging or CI files, and 4 could not be placed. 49 of the 50 tests-only rows were Singer rows. Rows that touched no code were moved to keeping it current. Whether each change to code is a fix and not a new capability was not judged.  [checkable-data; CONNECTOR-CHANGES]
 - These count changes, not hours. A change can be one line or a rewrite.  [reading]
 
 THE WORK (12 items, the same in both columns)
@@ -176,11 +178,11 @@ THE WORK (12 items, the same in both columns)
 
 12. Dependencies, security patches and tooling go out of date  (per system)
    How big:
-   - Across 113 open-source Airbyte connectors for providers in Ampersand's catalog, 6,390 releases after each connector's first 90 days were dependency, version and tooling updates. The median connector had 14.8 a year.  [checkable-data; CONNECTOR-CHANGES]
+   - Across 113 open-source Airbyte connectors for providers in Ampersand's catalog, 6,398 releases after each connector's first 90 days were dependency, version and tooling updates. The median connector had 14.8 a year.  [checkable-data; CONNECTOR-CHANGES]
    - That project ships most of them with an automated job, not by hand. One example is linked in the sources.  [public; AIRBYTE-AUTOMATION]
-   - Singer taps: 1,061 such changes across 51 connectors; the median connector had 2.1 a year. n8n updates dependencies for the whole product at once, so it records almost none per connector.  [checkable-data; CONNECTOR-CHANGES]
-   - Salesforce: 64 in 5.0 years (Airbyte); 77 in 9.0 years (Singer).  [checkable-data; CONNECTOR-CHANGES]
-   - HubSpot: 110 in 5.7 years (Airbyte); 83 in 9.6 years (Singer).  [checkable-data; CONNECTOR-CHANGES]
+   - Singer taps: 1,223 such changes across 51 connectors; the median connector had 2.2 a year. n8n updates dependencies for the whole product at once, so it records almost none per connector.  [checkable-data; CONNECTOR-CHANGES]
+   - Salesforce: 69 in 5.0 years (Airbyte); 92 in 9.0 years (Singer).  [checkable-data; CONNECTOR-CHANGES]
+   - HubSpot: 113 in 5.7 years (Airbyte); 124 in 9.6 years (Singer).  [checkable-data; CONNECTOR-CHANGES]
    - How long each update takes: not measured. A dependency update is usually small; the point is how often it comes up and that someone has to own it.  [not-measured]
    Build it all yourself: You keep each connector's libraries, runtime and build tooling current, apply security patches, and test again after each update. Or you build automation that does it.
    Build with Ampersand tooling: Ampersand keeps the connector code and its dependencies current. Your side is Ampersand's v1 API, your amp.yaml file and, if you use it, the UI library. An older version of each keeps working; that is Ampersand's own statement and is not on a public docs page.  [ampersand-description; AMP-API-DOCS]
@@ -283,7 +285,7 @@ SOURCES
 - AMP-READ-DOCS: Ampersand docs: Read actions https://docs.ampersand.ai/read-actions
 - AMP-WRITE-DOCS: Ampersand docs: Write actions https://docs.ampersand.ai/write-actions
 - AMP-OPS-DOCS: Ampersand docs: notifications (with the operations, operation logs and general troubleshooting pages, each linked in the text) https://docs.ampersand.ai/notifications/overview
-- CONNECTOR-CHANGES: Changes to open-source connectors after they first shipped: Airbyte, n8n and Singer, 13,503 rows, January 2017 to December 2026 (file: connector-changes.csv) Note: Every row is one released version (Airbyte) or one merged change (n8n, Singer) with a link to the public pull request or commit. Included: every connector whose provider is also in Ampersand's public catalog, matched by name. The ampersand_entries column says which catalog entries a row stands for. Each row is sorted into a group by written rules on its one line of text. Run node manifest.js --check-changes to recompute every figure quoted from it.
+- CONNECTOR-CHANGES: Changes to open-source connectors after they first shipped: Airbyte, n8n and Singer, 13,503 rows, January 2017 to December 2026 (file: connector-changes.csv) Note: Every row is one released version (Airbyte) or one merged change (n8n, Singer) with a link to the public pull request or commit. Included: every connector whose provider is also in Ampersand's public catalog, matched by name. The ampersand_entries column says which catalog entries a row stands for. Each row is sorted into a group by written rules on its one line of text. Where the files a change touched were looked up, the touched column says so, and a row that touched no code is not counted as keeping it working. Run node manifest.js --check-changes to recompute every figure quoted from it.
 - AIRBYTE-REPO: Airbyte, open-source repository (release tables under docs/integrations/sources) https://github.com/airbytehq/airbyte
 - N8N-REPO: n8n, open-source repository (commit history) https://github.com/n8n-io/n8n
 - SINGER-REPO: Singer taps, open-source repositories (one per connector) https://github.com/singer-io

@@ -1,10 +1,42 @@
 # The Maintenance Manifest
 
-Version 0.19 (draft), 2026-12-09.
+Version 0.20 (draft), 2026-12-09.
 
-A list of the work it takes to keep a customer-facing integration running after it is built, with the size of each item where a number exists and the source of every number. It shows the same list twice: once for building it all yourself with a coding agent, once for building with Ampersand tooling. It shows what three open-source projects record about how often a connector is changed after it ships. It also shows what Ampersand's connector does today for each source you pick, including what it does not do. It gives no verdict and no price.
+A list of the work it takes to keep a customer-facing integration running after it is built, with the size of each item where a number exists and the source of every number. It shows the same list twice: once for building it all yourself with a coding agent, once for building with Ampersand tooling. It shows what three open-source projects record about how often a connector is changed after it ships. It also shows what Ampersand's connector does today for each source you pick, including what it does not do.
+
+## What is in it
+
+A checklist of 12 kinds of upkeep work. Each is shown twice: building it all yourself, and building on Ampersand tooling.
+
+Data an agent can recompute. Every row has a link to its public source.
+
+- 13,503 changes to open-source connectors (Airbyte, n8n, Singer): how often a connector has to change after it ships, and why.
+- 6,925 incidents from the public status pages of 43 software companies: how often integrations break, and for how long.
+- 5,501 incidents from the status pages of 53 providers. A provider is the system on the other side of the integration, such as HubSpot or Stripe.
+
+Facts an agent can check at the source.
+
+- Providers' own rules on API versions and logins.
+- What Ampersand's connector supports today for 251 systems, taken from its public code, including what it does not support.
+
+What Ampersand sees across its customers: how often logins break, and how often they get reconnected.
+
+Eight questions to ask any vendor, with Ampersand's public answers.
+
+1. Where do my end users' tokens and records go, and can the tool run in my own cloud?
+2. Is the unit of the tool the end user, with each one's setup, limits and logs kept apart?
+3. Does it read and write each end user's custom fields and custom objects?
+4. How do changes arrive in real time, and what does that need in each end user's Salesforce?
+5. Is it priced per connected customer, or by use?
+6. Can I leave?
+7. What is open source, and can I run it myself?
+8. When one end user's sync fails, who can see why, and how?
+
+The tool is meant to help people understand what's involved in maintaining complex integrations and is not meant to imply a specific verdict or best fit for all scenarios.
 
 ## Run it
+
+This part is for your coding agent. Point it at this repository and it will run this itself.
 
 You need Node.js. Nothing to install.
 
