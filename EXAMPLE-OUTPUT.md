@@ -1,6 +1,6 @@
 # The Maintenance Manifest: example output
 
-Version 0.17 (draft), 2026-12-09.
+Version 0.18 (draft), 2026-12-09.
 
 This is what `node manifest.js` prints for the default inputs. It is here for a reader that cannot run code. Run the script with your own inputs if you can; see `README.md`.
 
@@ -150,9 +150,10 @@ THE WORK (12 items, the same in both columns)
 
 8. A sync pauses or stops and nobody notices  (per end user)
    How big:
-   - How often a sync stops, and how long before someone notices: not measured.  [not-measured]
+   - 14 requests for help in about six months (June 1 to December 4, 2026) mention a paused sync.  [ampersand-customers; SUPPORT]
+   - How often a sync stops without a request for help, and how long before someone notices: not measured.  [not-measured]
    Build it all yourself: You build a check that tells you when an end user's data has stopped moving.
-   Build with Ampersand tooling: Ampersand pauses a read schedule when runs keep failing, and can send you a read.schedule.paused notification by webhook or Slack. You set that destination up and act on it; after the end user reconnects, you unpause the reads. It still goes unnoticed in practice (see the count).  [ampersand-description; AMP-OPS-DOCS]
+   Build with Ampersand tooling: Ampersand pauses a read schedule when runs keep failing, and can send you a read.schedule.paused notification by webhook or Slack. You set that destination up and act on it; after the end user reconnects, you unpause the reads. It still goes unnoticed in practice (see the count above).  [ampersand-description; AMP-OPS-DOCS]
 
 9. An end user changes a field, a permission or their setup  (per end user)
    How big:

@@ -76,7 +76,7 @@ Two connectors to check one at a time (`provider` is `salesforce` and `hubspot` 
 | HubSpot, n8n | 2022-05-02 | 4.4 | 20 | 4.6 |
 | HubSpot, Singer | 2017-01-24 | 9.6 | 92 | 9.6 |
 
-How rows were sorted into a `group`: by written rules on the row's one line of text. For n8n the project's own label on each change (fix, feat and so on) is used first. The rules are in the tool's source, not in this folder; the spot check below tests their result.
+How rows were sorted into a `group`: by written rules on the row's one line of text. For n8n the project's own label on each change (fix, feat and so on) is used first. The rules are in `sorting-rules.py` in this folder. Run `python3 sorting-rules.py` to apply them to the Airbyte and Singer rows again; expected: 8,985 of 8,985 and 3,959 of 3,959 rows get the same category and group. The n8n label is not a column in the file, so n8n rows cannot be sorted again from it. Applying the rules again shows the file follows the rules, not that the rules are right; the spot check below tests that.
 
 ## 3. `provider-incidents.csv`: incidents on providers' own status pages
 

@@ -144,7 +144,8 @@ function buildManifest(model, input) {
 
   size['sync-stops'] = function () {
     return [
-      notMeasured('How often a sync stops, and how long before someone notices: not measured.')
+      line(F.support.paused_sync_requests + ' requests for help in about six months (June 1 to December 4, 2026) mention a paused sync.', 'ampersand-customers', 'SUPPORT'),
+      notMeasured('How often a sync stops without a request for help, and how long before someone notices: not measured.')
     ];
   };
 
@@ -626,6 +627,7 @@ if (typeof module !== 'undefined' && typeof require !== 'undefined' && require.m
     p('## Check it');
     p();
     p('- To recompute the figures with your own code, without running this script, use `METHODS.md`. It gives the exact definition and expected value of each figure taken from the data files, and two spot checks on how rows were sorted.');
+    p('- The rules that sorted each row of `connector-changes.csv` into a group are in `sorting-rules.py`. Run `python3 sorting-rules.py` to apply them again and compare, or read them.');
     p('- Every number is in `model.json`, with its source and label.');
     p('- What each connector supports is in `connectors.json`, copied from the file Ampersand generates from its public connector code. The link to that file is in the sources.');
     p('- Every formula is in `buildManifest()` in `manifest.js`. The file is short; read it.');

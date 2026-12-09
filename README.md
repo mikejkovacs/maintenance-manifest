@@ -1,6 +1,6 @@
 # The Maintenance Manifest
 
-Version 0.17 (draft), 2026-12-09.
+Version 0.18 (draft), 2026-12-09.
 
 A list of the work it takes to keep a customer-facing integration running after it is built, with the size of each item where a number exists and the source of every number. It shows the same list twice: once for building it all yourself with a coding agent, once for building with Ampersand tooling. It shows what three open-source projects record about how often a connector is changed after it ships. It also shows what Ampersand's connector does today for each source you pick, including what it does not do. It gives no verdict and no price.
 
@@ -24,6 +24,7 @@ node manifest.js --systems salesforce,hubspot --direction read-write --end-users
 ## Check it
 
 - To recompute the figures with your own code, without running this script, use `METHODS.md`. It gives the exact definition and expected value of each figure taken from the data files, and two spot checks on how rows were sorted.
+- The rules that sorted each row of `connector-changes.csv` into a group are in `sorting-rules.py`. Run `python3 sorting-rules.py` to apply them again and compare, or read them.
 - Every number is in `model.json`, with its source and label.
 - What each connector supports is in `connectors.json`, copied from the file Ampersand generates from its public connector code. The link to that file is in the sources.
 - Every formula is in `buildManifest()` in `manifest.js`. The file is short; read it.
