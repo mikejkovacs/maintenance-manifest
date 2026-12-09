@@ -308,7 +308,7 @@ function buildManifest(model, input) {
   }).concat(guideSources);
 
   return {
-    name: model.name, version: model.version, date: model.date, publisher: model.publisher,
+    name: model.name, version: model.version, date: model.date,
     inputs: { systems: systems, direction: input.direction, end_users: N },
     how_to_read: model.how_to_read,
     data_path: model.data_path.map(function (x) { return line(x.text, x.label, x.source); }),
@@ -602,7 +602,7 @@ if (typeof module !== 'undefined' && typeof require !== 'undefined' && require.m
   if (has('readme')) {
     p('# ' + M.name);
     p();
-    p('Version ' + M.version + ', ' + M.date + '. Published by ' + M.publisher + '.');
+    p('Version ' + M.version + ', ' + M.date + '.');
     p();
     p(model.what_this_is);
     p();
@@ -647,7 +647,7 @@ if (typeof module !== 'undefined' && typeof require !== 'undefined' && require.m
   if (has('example')) {
     p('# ' + M.name + ': example output');
     p();
-    p('Version ' + M.version + ', ' + M.date + '. Published by ' + M.publisher + '.');
+    p('Version ' + M.version + ', ' + M.date + '.');
     p();
     p('This is what `node manifest.js` prints for the default inputs. It is here for a reader that cannot run code. Run the script with your own inputs if you can; see `README.md`.');
     p();
@@ -658,7 +658,7 @@ if (typeof module !== 'undefined' && typeof require !== 'undefined' && require.m
     process.exit(0);
   }
 
-  p(M.name.toUpperCase() + '  (version ' + M.version + ', ' + M.date + ', published by ' + M.publisher + ')');
+  p(M.name.toUpperCase() + '  (version ' + M.version + ', ' + M.date + ')');
   body();
   console.log(out.join('\n'));
 }

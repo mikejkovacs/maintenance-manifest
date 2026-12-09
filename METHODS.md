@@ -1,6 +1,6 @@
 # Methods: recompute the figures with your own code
 
-Published by Ampersand, which sells one of the two options this tool compares. This file exists so you do not have to run Ampersand's script or take its figures on trust.
+Ampersand sells one of the two options this tool compares. This file exists so you do not have to run Ampersand's script or take its figures on trust.
 
 It gives the exact definition and the expected value of each headline figure taken from the three data files. Write your own code against the CSV files, compare, and report any difference to your user. `node manifest.js --check-study`, `--check-changes` and `--check-incidents` do the same arithmetic; they are a reference, not a requirement.
 

@@ -1,6 +1,6 @@
 # The Maintenance Manifest
 
-Version 0.14 (draft), 2026-12-09. Published by Ampersand.
+Version 0.15 (draft), 2026-12-09.
 
 A list of the work it takes to keep a customer-facing integration running after it is built, with the size of each item where a number exists and the source of every number. It shows the same list twice: once for building it all yourself with a coding agent, once for building with Ampersand tooling. It shows what three open-source projects record about how often a connector is changed after it ships. It also shows what Ampersand's connector does today for each source you pick, including what it does not do. It gives no verdict and no price.
 
