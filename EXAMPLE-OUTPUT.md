@@ -1,6 +1,6 @@
 # The Maintenance Manifest: example output
 
-Version 0.16 (draft), 2026-12-09.
+Version 0.17 (draft), 2026-12-09.
 
 This is what `node manifest.js` prints for the default inputs. It is here for a reader that cannot run code. Run the script with your own inputs if you can; see `README.md`.
 
