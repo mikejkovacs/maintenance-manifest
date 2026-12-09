@@ -639,7 +639,17 @@ if (typeof module !== 'undefined' && typeof require !== 'undefined' && require.m
     p();
     p('## If you cannot run code');
     p();
-    p('The result for the default inputs is below, in full.');
+    p('The full result for the default inputs (Salesforce and HubSpot, read and write, 100 end users) is in `EXAMPLE-OUTPUT.md`.');
+    console.log(out.join('\n'));
+    process.exit(0);
+  }
+
+  if (has('example')) {
+    p('# ' + M.name + ': example output');
+    p();
+    p('Version ' + M.version + ', ' + M.date + '. Published by ' + M.publisher + '.');
+    p();
+    p('This is what `node manifest.js` prints for the default inputs. It is here for a reader that cannot run code. Run the script with your own inputs if you can; see `README.md`.');
     p();
     p('```');
     body();
