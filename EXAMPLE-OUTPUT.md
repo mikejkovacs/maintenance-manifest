@@ -1,6 +1,6 @@
 # The Maintenance Manifest: example output
 
-Version 0.18 (draft), 2026-12-09.
+Version 0.19 (draft), 2026-12-09.
 
 This is what `node manifest.js` prints for the default inputs. It is here for a reader that cannot run code. Run the script with your own inputs if you can; see `README.md`.
 
@@ -226,11 +226,11 @@ Put these to every option, including this one and including your own build. Each
 
 8. When one end user's sync fails, who can see why, and how?
    Why it matters: Requests for help are on the work list above. If only an engineer can find the cause, every request reaches engineering.
-   Ampersand's public answer: From Ampersand's docs: it sends notifications to a webhook, Slack, Kinesis or S3 for failed backfills and triggered reads, paused read schedules, connection errors and failed deliveries (https://docs.ampersand.ai/notifications/overview). By API, operations are listed per installation, each with a status of success, failure or in progress (https://docs.ampersand.ai/reference/operation/list-operations), and each operation has logs that carry the provider's error (https://docs.ampersand.ai/reference/operation/list-logs-for-an-operation). Failed asynchronous writes are retried for 1 hour by default, up to 48 hours if you set it (https://docs.ampersand.ai/troubleshooting-guides/general). Ampersand says its dashboard shows the same per end user (time spent, timestamps, messages, action type, objects touched, last status), with filters by status, object and action and a search, so a support person can look without an engineer. That sentence is Ampersand's own statement and is not on a public docs page. Not stated: how many days logs are kept (the security page says the plan's retention period), and whether a failed operation can be replayed.  [ampersand-description; AMP-OPS-DOCS]
+   Ampersand's public answer: From Ampersand's docs: it sends notifications to a webhook, Slack, Kinesis or S3 for failed backfills and triggered reads, paused read schedules, connection errors and failed deliveries (https://docs.ampersand.ai/notifications/overview). By API, operations are listed per installation, each with a status of success, failure or in progress (https://docs.ampersand.ai/reference/operation/list-operations), and each operation has logs that carry the provider's error (https://docs.ampersand.ai/reference/operation/list-logs-for-an-operation). Failed asynchronous writes are retried for 1 hour by default, up to 48 hours if you set it (https://docs.ampersand.ai/troubleshooting-guides/general). Ampersand says its dashboard shows the same per end user (time spent, timestamps, messages, action type, objects touched, last status), with filters by status, object and action and a search, so a support person can look without an engineer. That sentence is Ampersand's own statement and is not on a public docs page. Operation logs are kept for the plan's retention period, which is 30 days on most paid plans (https://www.ampersand.ai/security, read 2026-12-09). Not stated: whether a failed operation can be replayed.  [ampersand-description; AMP-OPS-DOCS]
 
 RELIABILITY: WHAT IS MEASURED
 With Ampersand tooling:
-- Ampersand publishes uptime for each component of its service on its status page. The page has no separate component for subscriptions (webhooks).  [public; AMP-STATUS]
+- Ampersand publishes uptime for each component of its service on its status page. Read on 2026-12-09, beside bars that run from 90 days ago to today, the page showed: Platform 99.31%, Read 100%, Write 100%, Proxy 100%; in the EU region, Platform 100%, Read 100%, Write 100%, Proxy 99.98%. The figures move daily, so open the page for today's. The page has no separate component for subscriptions (webhooks).  [public; AMP-STATUS]
 Build it all yourself:
 - No figures exist for an integration you build yourself. The nearest evidence held is the status-page study: integration incidents were 14.6% of incident hours and lasted a median of 2.4 hours.  [checkable-data; STATUS-STUDY]
 - Your own uptime and your own time to fix depend on your monitoring and on who is on call. This tool cannot know them.  [not-measured]
@@ -248,7 +248,7 @@ WHAT THIS DOES NOT KNOW
 - How much work each open-source change took. The dataset counts changes, not hours.
 - How often reads or writes fail, rate limits are hit, end users change their setup, or notifications fail.
 - Ampersand's prices. Its pricing page lists none.
-- How many days Ampersand keeps operation logs. Its security page says the plan's retention period and gives no number.
+- How many days Ampersand keeps operation logs on plans other than most paid plans. Its security page says the plan's retention period, which is 30 days on most paid plans, and does not list the exceptions.
 - Whether a failed operation can be replayed. The docs describe no replay.
 - Measured sizes for any source other than Salesforce and HubSpot. Documented rules are held for a first set of providers only (see provider-rules.csv).
 - For sources outside the eight read by hand, the connector notes were taken from the guide page by a script and not checked by a reader.
