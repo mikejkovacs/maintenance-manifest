@@ -1,0 +1,4318 @@
+{
+  "name": "The Maintenance Manifest",
+  "version": "0.13 (draft)",
+  "date": "2026-12-09",
+  "publisher": "Ampersand",
+  "what_this_is": "A list of the work it takes to keep a customer-facing integration running after it is built, with the size of each item where a number exists and the source of every number. It shows the same list twice: once for building it all yourself with a coding agent, once for building with Ampersand tooling. It shows what three open-source projects record about how often a connector is changed after it ships. It also shows what Ampersand's connector does today for each source you pick, including what it does not do. It gives no verdict and no price.",
+  "how_to_read": [
+    "The list of work is the same in both columns. What changes is who does each item.",
+    "The open-source figures count changes to connectors that other teams built and maintain in public. They are not customer-facing integrations for many end users. They are included because they call the same provider APIs and every change is on a public page.",
+    "The public datasets are samples, not a complete list of sources. They are there to show the size and kind of work across many providers, so you can rough-size it. If a source you picked is not held, the tool shows the pattern across the providers that are held. The providers held in the public datasets are mostly large ones that publish their rules and incidents. For a provider that publishes less, this tool has no evidence either way. A lack of published incidents or rules is not evidence that the work is smaller.",
+    "Every number has a tag that names its source. There are four kinds: a public page you can open; a dataset shipped with this tool that you can recompute; a provider's documented rule that explains the number; and what Ampersand sees across its customer base in production.",
+    "The figures from across Ampersand's customer base are totals across production installations of Salesforce and HubSpot. No customer is identified. Each one gives its sample size.",
+    "This file is published by Ampersand, which sells one of the two options. Check what you can.",
+    "The tool assumes each end user connects one account on each source you select.",
+    "You can pick any of the sources in connectors.json. Ampersand's own measured figures are held only for Salesforce and HubSpot. For other sources the tool shows what the connector supports, what the guide page says (taken by a script for most sources), and whatever the public datasets hold for that source; where nothing is held it says so."
+  ],
+  "parties": {
+    "you": "The company building the integration into its own product.",
+    "end_user": "Your customer, who connects their own Salesforce or HubSpot account.",
+    "provider": "Salesforce or HubSpot.",
+    "ampersand": "The integration infrastructure vendor that publishes this file."
+  },
+  "labels": {
+    "public": "A public page. Open the link and check it.",
+    "public-rule": "A rule the provider documents, which explains why this work exists. Open the link and check it.",
+    "checkable-data": "The data ships with this tool, one row per item, each with a link to a public page. Recompute it with node manifest.js --check-study, --check-changes or --check-incidents. The sorting into categories is ours.",
+    "ampersand-customers": "What Ampersand sees across its customer base, in production. Totals only: no customer is identified.",
+    "ampersand-figure": "A figure about Ampersand's own service, from Ampersand.",
+    "derived": "Arithmetic on numbers shown here. The formula is given.",
+    "ampersand-description": "How Ampersand's tooling works, from Ampersand's documentation or from Ampersand directly.",
+    "reading": "Our reasoning from the sources. Not confirmed.",
+    "not-measured": "No number exists yet."
+  },
+  "inputs": {
+    "systems": {
+      "options": [
+        "salesforce",
+        "hubspot"
+      ],
+      "default": [
+        "salesforce",
+        "hubspot"
+      ]
+    },
+    "direction": {
+      "options": [
+        "read",
+        "read-write"
+      ],
+      "default": "read-write"
+    },
+    "end_users": {
+      "default": 100,
+      "note": "How many of your customers will connect an account. The tool assumes one connection per end user per system."
+    }
+  },
+  "sources": {
+    "SF-EOL": {
+      "title": "Salesforce, API End-of-Life Policy",
+      "url": "https://developer.salesforce.com/docs/platform/api-rest/guide/api-rest-eol.html",
+      "label": "public",
+      "read": "2026-12-04",
+      "note": "Salesforce may refuse automated requests (HTTP 403). Open the link in a browser."
+    },
+    "SF-ECA": {
+      "title": "Salesforce, Secure Your Connected Apps and External Client Apps",
+      "url": "https://developer.salesforce.com/docs/atlas.en-us.packagingGuide.meta/packagingGuide/secure_code_ac_eca.htm",
+      "label": "public",
+      "read": "2026-12-04",
+      "note": "Salesforce may refuse automated requests (HTTP 403). Open the link in a browser."
+    },
+    "HS-DBV": {
+      "title": "HubSpot Developer Changelog, Introducing date-based API versioning (March 30, 2026)",
+      "url": "https://developers.hubspot.com/changelog/introducing-date-based-api-versioning",
+      "label": "public",
+      "read": "2026-12-04"
+    },
+    "HS-LEGACY": {
+      "title": "HubSpot Developer Changelog, Legacy APIs and Apps: What's Going Unsupported and When",
+      "url": "https://developers.hubspot.com/changelog/legacy-apis-and-legacy-apps-whats-going-unsupported-and-when",
+      "label": "public",
+      "read": "2026-12-04"
+    },
+    "AMP-STATUS": {
+      "title": "Ampersand status page",
+      "url": "https://status.withampersand.com/",
+      "label": "public",
+      "read": "2026-12-04",
+      "note": "Ampersand's own published figures."
+    },
+    "AMP-DOCS": {
+      "title": "Ampersand documentation, overview",
+      "url": "https://docs.ampersand.ai/docs/overview",
+      "label": "ampersand-description",
+      "read": "2026-12-04"
+    },
+    "STATUS-STUDY": {
+      "title": "Study of public status pages: 43 business software companies, 6,925 incidents, January 2023 to November 2026",
+      "url": null,
+      "file": "status-study.csv",
+      "label": "checkable-data",
+      "note": "Every incident is a row in status-study.csv with a link to the public status page it came from. Each row carries the share we count as an integration incident (in_scope_probability), set by rules and corrected by a hand check of 150 incidents. Run node manifest.js --check-study to recompute every figure quoted from it."
+    },
+    "SF-SETUP": {
+      "title": "Count of steps to register a Salesforce app, from Ampersand's setup guide, November 2026",
+      "url": null,
+      "label": "ampersand-figure"
+    },
+    "SUPPORT": {
+      "title": "Requests for help from Ampersand's customers, June 1 to December 4, 2026",
+      "url": null,
+      "label": "ampersand-customers",
+      "note": "Requests from customers only."
+    },
+    "PROD-LOGINS": {
+      "title": "Ampersand customers' production installations, June to November 2026: logins marked broken and later reconnected",
+      "url": null,
+      "label": "ampersand-customers",
+      "note": "A break is the moment a connection's credentials are marked bad; several marks before a reconnect count as one. A reconnect is a new login on the same connection, or a new connection for the same customer group. Reconnect shares use only breaks at least 30 days old. Causes were not analysed."
+    },
+    "AMP-SERVICE": {
+      "title": "Ampersand's own count of its live installations, to December 4, 2026",
+      "url": null,
+      "label": "ampersand-figure"
+    },
+    "AMP-APP": {
+      "title": "Ampersand documentation, provider guides (the HubSpot guide is linked)",
+      "url": "https://docs.ampersand.ai/provider-guides/hubspot",
+      "label": "ampersand-description",
+      "read": "2026-12-04",
+      "note": "The guides have you create your own app with the provider and give its credentials to Ampersand."
+    },
+    "SF-IDLE": {
+      "title": "Salesforce Ben, Salesforce’s 30-Day Token Limit: Are Your Integrations at Risk?",
+      "url": "https://www.salesforceben.com/salesforces-30-day-token-limit-are-your-integrations-at-risk/",
+      "label": "public-rule",
+      "read": "2026-12-05",
+      "note": "An independent explainer of the rule in SF-ECA. Salesforce's own page may refuse automated requests."
+    },
+    "SF-LIMITS": {
+      "title": "Salesforce, API Request Limits and Allocations",
+      "url": "https://developer.salesforce.com/docs/platform/salesforce-app-limits-cheatsheet/guide/salesforce-app-limits-platform-api.html",
+      "label": "public-rule",
+      "read": "2026-12-05",
+      "note": "Salesforce may refuse automated requests (HTTP 403). Open the link in a browser."
+    },
+    "SF-LIMITS-BLOG": {
+      "title": "Salesforce Developers Blog, API Limits and Monitoring Your API Usage (November 2024)",
+      "url": "https://developer.salesforce.com/blogs/2024/11/api-limits-and-monitoring-your-api-usage",
+      "label": "public-rule",
+      "read": "2026-12-05"
+    },
+    "HS-TOKENS": {
+      "title": "HubSpot, Manage OAuth access tokens with the 2026-03 API",
+      "url": "https://developers.hubspot.com/docs/api-reference/2026-03/authentication/manage-oauth-tokens",
+      "label": "public-rule",
+      "read": "2026-12-05"
+    },
+    "HS-LIMITS": {
+      "title": "HubSpot, API usage guidelines and limits",
+      "url": "https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines",
+      "label": "public-rule",
+      "read": "2026-12-05"
+    },
+    "AMP-SECURITY": {
+      "title": "Ampersand, Security",
+      "url": "https://www.ampersand.ai/security",
+      "label": "ampersand-description",
+      "read": "2026-12-05",
+      "note": "Ampersand's own public page. Audit reports and the sub-processor list are in its trust center, https://trust.ampersand.ai"
+    },
+    "AMP-PRICING": {
+      "title": "Ampersand, Pricing",
+      "url": "https://www.ampersand.ai/pricing",
+      "label": "ampersand-description",
+      "read": "2026-12-07",
+      "note": "Ampersand's own public page. It lists no prices."
+    },
+    "AMP-CDC": {
+      "title": "Ampersand blog, Change Data Capture for Salesforce API Integration",
+      "url": "https://www.ampersand.ai/blog/change-data-capture-for-salesforce-api-integration-real-time-webhooks-without-the-plumbing",
+      "label": "ampersand-description",
+      "read": "2026-12-05"
+    },
+    "AMP-TENANT": {
+      "title": "Ampersand blog, Why Enterprise Agentic Sales Platforms are Outgrowing Embedded iPaaS",
+      "url": "https://www.ampersand.ai/blog/why-enterprise-agentic-sales-platforms-are-outgrowing-embedded-ipaas",
+      "label": "ampersand-description",
+      "read": "2026-12-05"
+    },
+    "AMP-CATALOG": {
+      "title": "Ampersand's connector catalog, generated from its public connector code (catalog dated 2026-12-01)",
+      "url": "https://github.com/amp-labs/connectors/blob/655359a9db6e1b7a4712f4ca446e2179f1a63576/internal/generated/catalog.json",
+      "file": "connectors.json",
+      "label": "public",
+      "read": "2026-12-07",
+      "note": "connectors.json in this folder is a copy of the support flags in that file, at the commit in the link."
+    },
+    "AMP-SF-DOCS": {
+      "title": "Ampersand docs: Salesforce customer guide (with the Salesforce provider guide, the Subscribe Actions page and the Salesforce troubleshooting guide, each linked in the text)",
+      "url": "https://docs.ampersand.ai/customer-guides/salesforce",
+      "label": "ampersand-description",
+      "read": "2026-12-07"
+    },
+    "AMP-REPO": {
+      "title": "Ampersand's connector library on GitHub, MIT licence",
+      "url": "https://github.com/amp-labs/connectors/blob/main/LICENSE",
+      "label": "public",
+      "read": "2026-12-07",
+      "note": "The repository is https://github.com/amp-labs/connectors. Its README describes the Ampersand server as a managed service."
+    },
+    "AMP-READ-DOCS": {
+      "title": "Ampersand docs: Read actions",
+      "url": "https://docs.ampersand.ai/read-actions",
+      "label": "ampersand-description",
+      "read": "2026-12-07"
+    },
+    "AMP-WRITE-DOCS": {
+      "title": "Ampersand docs: Write actions",
+      "url": "https://docs.ampersand.ai/write-actions",
+      "label": "ampersand-description",
+      "read": "2026-12-07"
+    },
+    "AMP-OPS-DOCS": {
+      "title": "Ampersand docs: notifications (with the operations, operation logs and general troubleshooting pages, each linked in the text)",
+      "url": "https://docs.ampersand.ai/notifications/overview",
+      "label": "ampersand-description",
+      "read": "2026-12-07"
+    },
+    "CONNECTOR-CHANGES": {
+      "title": "Changes to open-source connectors after they first shipped: Airbyte, n8n and Singer, 13,503 rows, January 2017 to December 2026",
+      "url": null,
+      "file": "connector-changes.csv",
+      "label": "checkable-data",
+      "note": "Every row is one released version (Airbyte) or one merged change (n8n, Singer) with a link to the public pull request or commit. Included: every connector whose provider is also in Ampersand's public catalog, matched by name. The ampersand_entries column says which catalog entries a row stands for. Each row is sorted into a group by written rules on its one line of text. Run node manifest.js --check-changes to recompute every figure quoted from it."
+    },
+    "AIRBYTE-REPO": {
+      "title": "Airbyte, open-source repository (release tables under docs/integrations/sources)",
+      "url": "https://github.com/airbytehq/airbyte",
+      "label": "public",
+      "read": "2026-12-08"
+    },
+    "N8N-REPO": {
+      "title": "n8n, open-source repository (commit history)",
+      "url": "https://github.com/n8n-io/n8n",
+      "label": "public",
+      "read": "2026-12-08"
+    },
+    "SINGER-REPO": {
+      "title": "Singer taps, open-source repositories (one per connector)",
+      "url": "https://github.com/singer-io",
+      "label": "public",
+      "read": "2026-12-08"
+    },
+    "AIRBYTE-AUTOMATION": {
+      "title": "Airbyte pull request 90713: an automated dependency update for the Salesforce connector",
+      "url": "https://github.com/airbytehq/airbyte/pull/90713",
+      "label": "public",
+      "read": "2026-12-08"
+    },
+    "AMP-API-DOCS": {
+      "title": "Ampersand documentation, REST APIs overview",
+      "url": "https://docs.ampersand.ai/api/overview",
+      "label": "ampersand-description",
+      "read": "2026-12-08"
+    },
+    "PROVIDER-INCIDENTS": {
+      "title": "Incidents on providers' own public status pages: 53 providers, 5,501 incidents, January 2024 to December 2026",
+      "url": null,
+      "file": "provider-incidents.csv",
+      "label": "checkable-data",
+      "note": "One row per incident with a link to the provider's status page. Each provider's own public status page, where it is hosted on Atlassian Statuspage and publishes a history feed. Scheduled maintenance is left out. An incident is flagged when its title or summary names the API, webhooks, logins, sync, imports, exports or integrations; that flag is a word match and was not checked by a reader. A feed may not list every incident, so counts are a floor. Left out as likely incomplete: four providers for which the status-page study holds more than twice as many incidents, and any page listing fewer than ten incidents in the three years. Run node manifest.js --check-incidents to recompute every figure quoted from it."
+    },
+    "PROVIDER-RULES": {
+      "title": "Providers' documented rules on API versions (6 providers) and on logins (10 providers), read December 8, 2026",
+      "url": null,
+      "file": "provider-rules.csv",
+      "label": "public-rule",
+      "note": "One row per rule with a link to the provider's own page. How these providers were chosen: Salesforce and HubSpot, plus the providers with the most recorded changes in the open-source record whose policy page could be read by a script on December 8, 2026."
+    },
+    "GUIDE-MAP": {
+      "title": "Ampersand's provider guides, 202 pages, laid out by a script",
+      "url": "https://docs.ampersand.ai/llms.txt",
+      "file": "connector-map.json",
+      "label": "ampersand-description",
+      "note": "For each catalog entry with a guide: the actions the guide lists, how many objects it lists, and up to eight sentences that state a limit or a requirement, taken from the page by a script and cleaned of links. Not checked by a reader. The guide page is the source."
+    }
+  },
+  "facts": {
+    "salesforce": {
+      "display": "Salesforce",
+      "scheduled_changes_per_year": 3,
+      "scheduled_changes_text": "Salesforce ships three releases a year (Spring, Summer, Winter). Each adds an API version. Each version is supported for at least 3 years, with at least 1 year of notice before it is retired.",
+      "scheduled_changes_source": "SF-EOL",
+      "retirements_text": "API versions 21 to 30 were retired in Summer '25. Versions 31 to 40 are unsupported from Summer '27 and retired from Summer '28.",
+      "mandate_text": "From the Spring '26 release, new Connected Apps cannot be created; External Client Apps replace them. Partner apps had to turn on PKCE, refresh token rotation, a 30-day idle limit on refresh tokens and an IP allowlist by May 11, 2026.",
+      "mandate_source": "SF-ECA",
+      "installations": 638,
+      "oauth_app_setup_steps": 22,
+      "logins": {
+        "breaks_per_100_per_month": 4.5,
+        "breaks_per_100_per_month_without_largest_project": 3.2,
+        "monthly_low": 2.3,
+        "monthly_high": 7.1,
+        "breaks_30_days_old": 140,
+        "reconnected_within_30_days": 59,
+        "still_broken": 37,
+        "deleted_no_replacement": 31,
+        "reconnects_timed": 104,
+        "median_time_to_reconnect": "44 hours",
+        "time_spread": "A quarter within 9 hours, three quarters within 7 days, nine in ten within 17 days.",
+        "median_without_largest_project": "5.1 days",
+        "largest_project_breaks": 83,
+        "all_breaks": 198,
+        "reconnected_after_30_days": 8,
+        "working_again_no_login_recorded": 5,
+        "monthly_rates": {
+          "June": 2.3,
+          "July": 3.0,
+          "August": 6.1,
+          "September": 3.5,
+          "October": 4.4,
+          "November": 7.1
+        },
+        "note_on_november": "November, the month this rule reached production orgs, had the highest Salesforce rate (7.1). Whether the rule caused that was not analysed."
+      }
+    },
+    "hubspot": {
+      "display": "HubSpot",
+      "scheduled_changes_per_year": 2,
+      "scheduled_changes_text": "HubSpot ships breaking changes twice a year (March and September) since March 30, 2026. Each API version is supported for at least 18 months.",
+      "scheduled_changes_source": "HS-DBV",
+      "retirements_text": "Support for the older v1 to v3 APIs ends with enforcement in September 2027. Support for v4 ends on March 30, 2027.",
+      "retirements_source": "HS-LEGACY",
+      "mandate_text": "Integrations on HubSpot's v1 to v4 APIs must move to the date-based versions before those dates. HubSpot says the response shape changes on some endpoints, not only the URL.",
+      "mandate_source": "HS-LEGACY",
+      "installations": 1125,
+      "oauth_app_setup_steps": null,
+      "logins": {
+        "breaks_per_100_per_month": 1.3,
+        "breaks_per_100_per_month_without_largest_project": null,
+        "monthly_low": 0.8,
+        "monthly_high": 2.2,
+        "breaks_30_days_old": 81,
+        "reconnected_within_30_days": 9,
+        "still_broken": 39,
+        "deleted_no_replacement": 23,
+        "reconnects_timed": 10,
+        "median_time_to_reconnect": null,
+        "time_spread": null,
+        "reconnected_after_30_days": 1,
+        "working_again_no_login_recorded": 9,
+        "monthly_rates": {
+          "June": 1.6,
+          "July": 0.9,
+          "August": 0.8,
+          "September": 1.1,
+          "October": 2.2,
+          "November": 1.2
+        }
+      }
+    },
+    "support": {
+      "requests_text": "About 600"
+    },
+    "status_study": {
+      "companies": 43,
+      "incidents": 6925,
+      "integration_share_of_incidents": 0.095,
+      "integration_share_low": 0.081,
+      "integration_share_high": 0.115,
+      "integration_share_of_incident_hours": 0.146,
+      "median_incidents_per_company_per_year": 37,
+      "median_hours_integration_incident": 2.4,
+      "median_hours_other_incident": 1.4,
+      "none_stratum_rate": 0.033,
+      "none_stratum_rate_low": 0.015,
+      "none_stratum_rate_high": 0.06,
+      "hours_cap": 336,
+      "years_covered": 3.92,
+      "hand_check": "150 incidents checked by hand. Share truly an integration incident: named partner as the subject 22 of 25; named partner mentioned 16 of 25; integration feature as the subject 16 of 20; integration feature mentioned about 8 of 20; no integration term found 4 of 120.",
+      "integration_subject_incidents": 452
+    },
+    "uptime": {
+      "text": "Ampersand publishes uptime for each component of its service on its status page. The page has no separate component for subscriptions (webhooks)."
+    },
+    "logins_caveats": [
+      "Why the logins broke was not analysed.",
+      "A login that was marked broken, recovered by itself and was marked again counts as one break.",
+      "14 of the 221 breaks (5 Salesforce, 9 HubSpot) show as working again with no new login recorded, so a mark may not always be a real break."
+    ],
+    "connector_changes": {
+      "as_of": "2026-12-08",
+      "skip_days": 90,
+      "rows": 13503,
+      "projects": {
+        "airbyte": {
+          "name": "Airbyte",
+          "kind": "data pipeline connectors",
+          "unit": "one row per released version of a connector",
+          "connectors": 113,
+          "rows": 8985,
+          "rows_after_start": 8491,
+          "current": 6390,
+          "working": 1345,
+          "more": 513,
+          "unsorted": 243,
+          "connectors_a_year_old": 107,
+          "median_working_per_year": 1.0,
+          "top_tenth_working_per_year": 6.7,
+          "median_current_per_year": 14.8,
+          "first": "2021-01-03",
+          "last": "2026-12-07"
+        },
+        "n8n": {
+          "name": "n8n",
+          "kind": "workflow automation nodes",
+          "unit": "one row per merged change that names a node, from March 2022",
+          "connectors": 58,
+          "rows": 559,
+          "rows_after_start": 476,
+          "current": 18,
+          "working": 287,
+          "more": 171,
+          "unsorted": 0,
+          "connectors_a_year_old": 50,
+          "median_working_per_year": 0.6,
+          "top_tenth_working_per_year": 4.0,
+          "median_current_per_year": 0.0,
+          "first": "2022-03-13",
+          "last": "2026-12-03"
+        },
+        "singer": {
+          "name": "Singer",
+          "kind": "data pipeline connectors (taps)",
+          "unit": "one row per change on the main line of a tap's repository",
+          "connectors": 51,
+          "rows": 3959,
+          "rows_after_start": 2783,
+          "current": 1061,
+          "working": 775,
+          "more": 382,
+          "unsorted": 565,
+          "connectors_a_year_old": 48,
+          "median_working_per_year": 1.4,
+          "top_tenth_working_per_year": 5.5,
+          "median_current_per_year": 2.1,
+          "first": "2017-01-10",
+          "last": "2026-12-08"
+        }
+      },
+      "by_entry": {
+        "activeCampaign": {
+          "airbyte": {
+            "provider": "activecampaign",
+            "first": "2022-10-25",
+            "years": 3.9,
+            "current": 26,
+            "working": 0,
+            "more": 0,
+            "unsorted": 1,
+            "working_per_year": 0.0,
+            "current_per_year": 6.7
+          },
+          "n8n": {
+            "provider": "ActiveCampaign",
+            "first": "2023-02-08",
+            "years": 3.6,
+            "current": 0,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.3,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "activecampaign",
+            "first": "2020-06-22",
+            "years": 6.2,
+            "current": 15,
+            "working": 10,
+            "more": 5,
+            "unsorted": 8,
+            "working_per_year": 1.6,
+            "current_per_year": 2.4
+          }
+        },
+        "acuityScheduling": {
+          "airbyte": {
+            "provider": "acuity-scheduling",
+            "first": "2025-07-02",
+            "years": 1.2,
+            "current": 4,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 3.4
+          },
+          "n8n": {
+            "provider": "Acuity Scheduling",
+            "first": "2023-10-02",
+            "years": 2.9,
+            "current": 0,
+            "working": 0,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 0.0
+          }
+        },
+        "aha": {
+          "airbyte": {
+            "provider": "aha",
+            "first": "2022-11-02",
+            "years": 3.9,
+            "current": 40,
+            "working": 1,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 0.3,
+            "current_per_year": 10.4
+          }
+        },
+        "aircall": {
+          "airbyte": {
+            "provider": "aircall",
+            "first": "2023-04-19",
+            "years": 3.4,
+            "current": 44,
+            "working": 4,
+            "more": 2,
+            "unsorted": 0,
+            "working_per_year": 1.2,
+            "current_per_year": 13.0
+          }
+        },
+        "airtable": {
+          "airbyte": {
+            "provider": "airtable",
+            "first": "2021-12-06",
+            "years": 4.8,
+            "current": 57,
+            "working": 18,
+            "more": 6,
+            "unsorted": 4,
+            "working_per_year": 3.8,
+            "current_per_year": 12.0
+          },
+          "n8n": {
+            "provider": "Airtable",
+            "first": "2022-07-14",
+            "years": 4.2,
+            "current": 1,
+            "working": 9,
+            "more": 3,
+            "unsorted": 0,
+            "working_per_year": 2.2,
+            "current_per_year": 0.2
+          }
+        },
+        "amplitude": {
+          "airbyte": {
+            "provider": "amplitude",
+            "first": "2021-06-08",
+            "years": 5.3,
+            "current": 80,
+            "working": 21,
+            "more": 8,
+            "unsorted": 5,
+            "working_per_year": 4.0,
+            "current_per_year": 15.2
+          },
+          "singer": {
+            "provider": "amplitude",
+            "first": "2018-06-21",
+            "years": 8.2,
+            "current": 4,
+            "working": 2,
+            "more": 2,
+            "unsorted": 5,
+            "working_per_year": 0.2,
+            "current_per_year": 0.5
+          }
+        },
+        "anthropic": {
+          "n8n": {
+            "provider": "Anthropic",
+            "first": "2025-07-21",
+            "years": 1.1,
+            "current": 0,
+            "working": 2,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 1.8,
+            "current_per_year": 0.0
+          }
+        },
+        "asana": {
+          "airbyte": {
+            "provider": "asana",
+            "first": "2021-05-25",
+            "years": 5.3,
+            "current": 41,
+            "working": 12,
+            "more": 11,
+            "unsorted": 1,
+            "working_per_year": 2.3,
+            "current_per_year": 7.7
+          },
+          "n8n": {
+            "provider": "Asana",
+            "first": "2023-12-21",
+            "years": 2.7,
+            "current": 0,
+            "working": 3,
+            "more": 2,
+            "unsorted": 0,
+            "working_per_year": 1.1,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "asana",
+            "first": "2019-03-26",
+            "years": 7.5,
+            "current": 9,
+            "working": 8,
+            "more": 9,
+            "unsorted": 6,
+            "working_per_year": 1.1,
+            "current_per_year": 1.2
+          }
+        },
+        "ashby": {
+          "airbyte": {
+            "provider": "ashby",
+            "first": "2022-10-22",
+            "years": 3.9,
+            "current": 60,
+            "working": 11,
+            "more": 9,
+            "unsorted": 0,
+            "working_per_year": 2.8,
+            "current_per_year": 15.5
+          }
+        },
+        "atlassian": {
+          "airbyte": {
+            "provider": "jira",
+            "first": "2021-06-09",
+            "years": 5.3,
+            "current": 71,
+            "working": 53,
+            "more": 14,
+            "unsorted": 7,
+            "working_per_year": 10.1,
+            "current_per_year": 13.5
+          },
+          "n8n": {
+            "provider": "Jira Software",
+            "first": "2023-01-24",
+            "years": 3.6,
+            "current": 0,
+            "working": 11,
+            "more": 3,
+            "unsorted": 0,
+            "working_per_year": 3.0,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "jira",
+            "first": "2017-09-15",
+            "years": 9.0,
+            "current": 42,
+            "working": 19,
+            "more": 13,
+            "unsorted": 21,
+            "working_per_year": 2.1,
+            "current_per_year": 4.7
+          }
+        },
+        "aws": {
+          "n8n": {
+            "provider": "AWS",
+            "first": "2026-05-13",
+            "years": 0.3,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0
+          }
+        },
+        "bambooHR": {
+          "airbyte": {
+            "provider": "bamboo-hr",
+            "first": "2021-08-27",
+            "years": 5.0,
+            "current": 49,
+            "working": 5,
+            "more": 4,
+            "unsorted": 0,
+            "working_per_year": 1.0,
+            "current_per_year": 9.7
+          },
+          "n8n": {
+            "provider": "BambooHR",
+            "first": "2023-12-05",
+            "years": 2.8,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 0.0
+          }
+        },
+        "basecamp": {
+          "airbyte": {
+            "provider": "basecamp",
+            "first": "2024-08-12",
+            "years": 2.1,
+            "current": 58,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 27.9
+          }
+        },
+        "bigquery": {
+          "airbyte": {
+            "provider": "bigquery",
+            "first": "2021-07-22",
+            "years": 5.1,
+            "current": 7,
+            "working": 8,
+            "more": 3,
+            "unsorted": 3,
+            "working_per_year": 1.6,
+            "current_per_year": 1.4
+          }
+        },
+        "bitbucket": {
+          "n8n": {
+            "provider": "Bitbucket",
+            "first": "2025-10-28",
+            "years": 0.9,
+            "current": 0,
+            "working": 2,
+            "more": 0,
+            "unsorted": 0
+          }
+        },
+        "box": {
+          "airbyte": {
+            "provider": "box",
+            "first": "2024-10-24",
+            "years": 1.9,
+            "current": 15,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.5,
+            "current_per_year": 8.0
+          },
+          "n8n": {
+            "provider": "Box",
+            "first": "2022-09-20",
+            "years": 4.0,
+            "current": 0,
+            "working": 2,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 0.5,
+            "current_per_year": 0.0
+          }
+        },
+        "braintree": {
+          "airbyte": {
+            "provider": "braintree",
+            "first": "2021-08-17",
+            "years": 5.1,
+            "current": 48,
+            "working": 6,
+            "more": 1,
+            "unsorted": 1,
+            "working_per_year": 1.2,
+            "current_per_year": 9.5
+          },
+          "singer": {
+            "provider": "braintree",
+            "first": "2017-02-08",
+            "years": 9.6,
+            "current": 27,
+            "working": 7,
+            "more": 6,
+            "unsorted": 7,
+            "working_per_year": 0.7,
+            "current_per_year": 2.8
+          }
+        },
+        "braze": {
+          "airbyte": {
+            "provider": "braze",
+            "first": "2022-12-15",
+            "years": 3.7,
+            "current": 21,
+            "working": 2,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 0.5,
+            "current_per_year": 5.6
+          }
+        },
+        "brevo": {
+          "airbyte": {
+            "provider": "brevo",
+            "first": "2024-09-11",
+            "years": 2.0,
+            "current": 55,
+            "working": 5,
+            "more": 1,
+            "unsorted": 1,
+            "working_per_year": 2.5,
+            "current_per_year": 27.6
+          },
+          "n8n": {
+            "provider": "Brevo",
+            "first": "2023-06-29",
+            "years": 3.2,
+            "current": 1,
+            "working": 2,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.6,
+            "current_per_year": 0.3
+          }
+        },
+        "calendly": {
+          "airbyte": {
+            "provider": "calendly",
+            "first": "2024-09-01",
+            "years": 2.0,
+            "current": 65,
+            "working": 7,
+            "more": 1,
+            "unsorted": 1,
+            "working_per_year": 3.5,
+            "current_per_year": 32.2
+          },
+          "n8n": {
+            "provider": "Calendly",
+            "first": "2022-07-15",
+            "years": 4.2,
+            "current": 0,
+            "working": 3,
+            "more": 5,
+            "unsorted": 0,
+            "working_per_year": 0.7,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "calendly",
+            "first": "2021-08-17",
+            "years": 5.1,
+            "current": 0,
+            "working": 0,
+            "more": 1,
+            "unsorted": 1,
+            "working_per_year": 0.0,
+            "current_per_year": 0.0
+          }
+        },
+        "callRail": {
+          "airbyte": {
+            "provider": "callrail",
+            "first": "2022-10-31",
+            "years": 3.9,
+            "current": 30,
+            "working": 0,
+            "more": 0,
+            "unsorted": 1,
+            "working_per_year": 0.0,
+            "current_per_year": 7.8
+          }
+        },
+        "campaignMonitor": {
+          "airbyte": {
+            "provider": "campaign-monitor",
+            "first": "2024-10-05",
+            "years": 1.9,
+            "current": 59,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 30.6
+          },
+          "singer": {
+            "provider": "campaign-monitor",
+            "first": "2018-06-08",
+            "years": 8.3,
+            "current": 4,
+            "working": 3,
+            "more": 2,
+            "unsorted": 3,
+            "working_per_year": 0.4,
+            "current_per_year": 0.5
+          }
+        },
+        "capsule": {
+          "airbyte": {
+            "provider": "capsule-crm",
+            "first": "2024-11-09",
+            "years": 1.8,
+            "current": 54,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.5,
+            "current_per_year": 29.5
+          }
+        },
+        "chargebee": {
+          "airbyte": {
+            "provider": "chargebee",
+            "first": "2021-06-30",
+            "years": 5.2,
+            "current": 87,
+            "working": 19,
+            "more": 8,
+            "unsorted": 5,
+            "working_per_year": 3.7,
+            "current_per_year": 16.8
+          },
+          "singer": {
+            "provider": "chargebee",
+            "first": "2019-03-19",
+            "years": 7.5,
+            "current": 22,
+            "working": 15,
+            "more": 11,
+            "unsorted": 13,
+            "working_per_year": 2.0,
+            "current_per_year": 2.9
+          }
+        },
+        "chartMogul": {
+          "airbyte": {
+            "provider": "chartmogul",
+            "first": "2022-01-10",
+            "years": 4.7,
+            "current": 63,
+            "working": 1,
+            "more": 1,
+            "unsorted": 1,
+            "working_per_year": 0.2,
+            "current_per_year": 13.5
+          }
+        },
+        "clickup": {
+          "airbyte": {
+            "provider": "clickup-api",
+            "first": "2022-11-07",
+            "years": 3.8,
+            "current": 82,
+            "working": 1,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 0.3,
+            "current_per_year": 21.4
+          },
+          "n8n": {
+            "provider": "ClickUp",
+            "first": "2025-07-31",
+            "years": 1.1,
+            "current": 0,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.9,
+            "current_per_year": 0.0
+          }
+        },
+        "close": {
+          "airbyte": {
+            "provider": "close-com",
+            "first": "2021-08-10",
+            "years": 5.1,
+            "current": 47,
+            "working": 8,
+            "more": 0,
+            "unsorted": 1,
+            "working_per_year": 1.6,
+            "current_per_year": 9.2
+          },
+          "singer": {
+            "provider": "closeio",
+            "first": "2017-01-10",
+            "years": 9.7,
+            "current": 26,
+            "working": 13,
+            "more": 8,
+            "unsorted": 26,
+            "working_per_year": 1.3,
+            "current_per_year": 2.7
+          }
+        },
+        "coda": {
+          "airbyte": {
+            "provider": "coda",
+            "first": "2022-11-17",
+            "years": 3.8,
+            "current": 87,
+            "working": 1,
+            "more": 2,
+            "unsorted": 0,
+            "working_per_year": 0.3,
+            "current_per_year": 22.8
+          },
+          "n8n": {
+            "provider": "Coda",
+            "first": "2024-01-09",
+            "years": 2.7,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 0.0
+          }
+        },
+        "copper": {
+          "airbyte": {
+            "provider": "copper",
+            "first": "2022-11-17",
+            "years": 3.8,
+            "current": 32,
+            "working": 1,
+            "more": 1,
+            "unsorted": 1,
+            "working_per_year": 0.3,
+            "current_per_year": 8.4
+          },
+          "n8n": {
+            "provider": "Copper",
+            "first": "2024-07-03",
+            "years": 2.2,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "copper",
+            "first": "2019-08-02",
+            "years": 7.1,
+            "current": 5,
+            "working": 3,
+            "more": 2,
+            "unsorted": 1,
+            "working_per_year": 0.4,
+            "current_per_year": 0.7
+          }
+        },
+        "customerDataPipelines": {
+          "airbyte": {
+            "provider": "customer-io",
+            "first": "2021-11-09",
+            "years": 4.8,
+            "current": 59,
+            "working": 4,
+            "more": 4,
+            "unsorted": 2,
+            "working_per_year": 0.8,
+            "current_per_year": 12.2
+          },
+          "n8n": {
+            "provider": "Customer.io",
+            "first": "2022-07-10",
+            "years": 4.2,
+            "current": 0,
+            "working": 4,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 1.0,
+            "current_per_year": 0.0
+          }
+        },
+        "customerJourneysApp": {
+          "airbyte": {
+            "provider": "customer-io",
+            "first": "2021-11-09",
+            "years": 4.8,
+            "current": 59,
+            "working": 4,
+            "more": 4,
+            "unsorted": 2,
+            "working_per_year": 0.8,
+            "current_per_year": 12.2
+          },
+          "n8n": {
+            "provider": "Customer.io",
+            "first": "2022-07-10",
+            "years": 4.2,
+            "current": 0,
+            "working": 4,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 1.0,
+            "current_per_year": 0.0
+          }
+        },
+        "customerJourneysTrack": {
+          "airbyte": {
+            "provider": "customer-io",
+            "first": "2021-11-09",
+            "years": 4.8,
+            "current": 59,
+            "working": 4,
+            "more": 4,
+            "unsorted": 2,
+            "working_per_year": 0.8,
+            "current_per_year": 12.2
+          },
+          "n8n": {
+            "provider": "Customer.io",
+            "first": "2022-07-10",
+            "years": 4.2,
+            "current": 0,
+            "working": 4,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 1.0,
+            "current_per_year": 0.0
+          }
+        },
+        "databricks": {
+          "n8n": {
+            "provider": "Databricks",
+            "first": "2026-03-23",
+            "years": 0.5,
+            "current": 3,
+            "working": 17,
+            "more": 42,
+            "unsorted": 0
+          }
+        },
+        "delighted": {
+          "airbyte": {
+            "provider": "delighted",
+            "first": "2021-10-27",
+            "years": 4.9,
+            "current": 63,
+            "working": 4,
+            "more": 1,
+            "unsorted": 3,
+            "working_per_year": 0.8,
+            "current_per_year": 12.9
+          },
+          "singer": {
+            "provider": "delighted",
+            "first": "2025-10-29",
+            "years": 0.9,
+            "current": 1,
+            "working": 0,
+            "more": 1,
+            "unsorted": 2
+          }
+        },
+        "discord": {
+          "airbyte": {
+            "provider": "discord",
+            "first": "2026-06-08",
+            "years": 0.3,
+            "current": 11,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0
+          },
+          "n8n": {
+            "provider": "Discord",
+            "first": "2022-04-15",
+            "years": 4.4,
+            "current": 3,
+            "working": 10,
+            "more": 4,
+            "unsorted": 0,
+            "working_per_year": 2.3,
+            "current_per_year": 0.7
+          }
+        },
+        "discourse": {
+          "n8n": {
+            "provider": "Discourse",
+            "first": "2022-04-18",
+            "years": 4.4,
+            "current": 0,
+            "working": 1,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 0.2,
+            "current_per_year": 0.0
+          }
+        },
+        "dixa": {
+          "airbyte": {
+            "provider": "dixa",
+            "first": "2021-07-07",
+            "years": 5.2,
+            "current": 38,
+            "working": 1,
+            "more": 0,
+            "unsorted": 1,
+            "working_per_year": 0.2,
+            "current_per_year": 7.3
+          },
+          "singer": {
+            "provider": "dixa",
+            "first": "2021-08-05",
+            "years": 5.1,
+            "current": 15,
+            "working": 7,
+            "more": 2,
+            "unsorted": 3,
+            "working_per_year": 1.4,
+            "current_per_year": 2.9
+          }
+        },
+        "drift": {
+          "airbyte": {
+            "provider": "drift",
+            "first": "2021-10-25",
+            "years": 4.9,
+            "current": 82,
+            "working": 1,
+            "more": 0,
+            "unsorted": 3,
+            "working_per_year": 0.2,
+            "current_per_year": 16.8
+          }
+        },
+        "drip": {
+          "airbyte": {
+            "provider": "drip",
+            "first": "2024-10-08",
+            "years": 1.9,
+            "current": 65,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 33.9
+          },
+          "singer": {
+            "provider": "drip",
+            "first": "2025-11-18",
+            "years": 0.8,
+            "current": 1,
+            "working": 0,
+            "more": 0,
+            "unsorted": 1
+          }
+        },
+        "dropboxSign": {
+          "airbyte": {
+            "provider": "dropbox-sign",
+            "first": "2024-09-20",
+            "years": 2.0,
+            "current": 66,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 33.5
+          }
+        },
+        "dynamicsCRM": {
+          "n8n": {
+            "provider": "Microsoft Dynamics CRM",
+            "first": "2022-05-02",
+            "years": 4.4,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 0.0
+          }
+        },
+        "figma": {
+          "n8n": {
+            "provider": "Figma",
+            "first": "2026-05-08",
+            "years": 0.3,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0
+          }
+        },
+        "formstack": {
+          "n8n": {
+            "provider": "Formstack",
+            "first": "2026-05-07",
+            "years": 0.3,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0
+          }
+        },
+        "freshchat": {
+          "airbyte": {
+            "provider": "freshchat",
+            "first": "2024-09-22",
+            "years": 2.0,
+            "current": 64,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 32.6
+          }
+        },
+        "freshdesk": {
+          "airbyte": {
+            "provider": "freshdesk",
+            "first": "2021-10-13",
+            "years": 4.9,
+            "current": 47,
+            "working": 12,
+            "more": 7,
+            "unsorted": 8,
+            "working_per_year": 2.4,
+            "current_per_year": 9.6
+          },
+          "n8n": {
+            "provider": "Freshdesk",
+            "first": "2025-04-18",
+            "years": 1.4,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "freshdesk",
+            "first": "2017-01-25",
+            "years": 9.6,
+            "current": 15,
+            "working": 13,
+            "more": 6,
+            "unsorted": 5,
+            "working_per_year": 1.4,
+            "current_per_year": 1.6
+          }
+        },
+        "freshsales": {
+          "airbyte": {
+            "provider": "freshsales",
+            "first": "2021-11-03",
+            "years": 4.8,
+            "current": 72,
+            "working": 0,
+            "more": 1,
+            "unsorted": 1,
+            "working_per_year": 0.0,
+            "current_per_year": 14.8
+          }
+        },
+        "freshservice": {
+          "airbyte": {
+            "provider": "freshservice",
+            "first": "2021-10-29",
+            "years": 4.9,
+            "current": 95,
+            "working": 2,
+            "more": 2,
+            "unsorted": 0,
+            "working_per_year": 0.4,
+            "current_per_year": 19.5
+          },
+          "n8n": {
+            "provider": "Freshservice",
+            "first": "2026-09-07",
+            "years": 0.0,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0
+          }
+        },
+        "front": {
+          "airbyte": {
+            "provider": "front",
+            "first": "2024-09-11",
+            "years": 2.0,
+            "current": 63,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.5,
+            "current_per_year": 31.6
+          }
+        },
+        "github": {
+          "airbyte": {
+            "provider": "github",
+            "first": "2021-01-03",
+            "years": 5.7,
+            "current": 111,
+            "working": 97,
+            "more": 31,
+            "unsorted": 6,
+            "working_per_year": 17.1,
+            "current_per_year": 19.5
+          },
+          "n8n": {
+            "provider": "GitHub",
+            "first": "2022-03-20",
+            "years": 4.5,
+            "current": 2,
+            "working": 18,
+            "more": 15,
+            "unsorted": 0,
+            "working_per_year": 4.0,
+            "current_per_year": 0.4
+          },
+          "singer": {
+            "provider": "github",
+            "first": "2017-02-28",
+            "years": 9.5,
+            "current": 63,
+            "working": 48,
+            "more": 23,
+            "unsorted": 18,
+            "working_per_year": 5.0,
+            "current_per_year": 6.6
+          }
+        },
+        "gitlab": {
+          "airbyte": {
+            "provider": "gitlab",
+            "first": "2021-07-06",
+            "years": 5.2,
+            "current": 72,
+            "working": 29,
+            "more": 10,
+            "unsorted": 10,
+            "working_per_year": 5.6,
+            "current_per_year": 13.9
+          },
+          "n8n": {
+            "provider": "GitLab",
+            "first": "2022-10-11",
+            "years": 3.9,
+            "current": 1,
+            "working": 6,
+            "more": 4,
+            "unsorted": 0,
+            "working_per_year": 1.5,
+            "current_per_year": 0.3
+          },
+          "singer": {
+            "provider": "gitlab",
+            "first": "2017-02-10",
+            "years": 9.6,
+            "current": 12,
+            "working": 5,
+            "more": 5,
+            "unsorted": 9,
+            "working_per_year": 0.5,
+            "current_per_year": 1.3
+          }
+        },
+        "gong": {
+          "airbyte": {
+            "provider": "gong",
+            "first": "2022-10-27",
+            "years": 3.9,
+            "current": 80,
+            "working": 11,
+            "more": 9,
+            "unsorted": 2,
+            "working_per_year": 2.8,
+            "current_per_year": 20.7
+          },
+          "n8n": {
+            "provider": "Gong",
+            "first": "2024-10-16",
+            "years": 1.9,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 0.0
+          }
+        },
+        "gorgias": {
+          "airbyte": {
+            "provider": "gorgias",
+            "first": "2024-09-29",
+            "years": 1.9,
+            "current": 60,
+            "working": 3,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 1.5,
+            "current_per_year": 30.9
+          }
+        },
+        "granola": {
+          "airbyte": {
+            "provider": "granola",
+            "first": "2026-02-11",
+            "years": 0.6,
+            "current": 24,
+            "working": 5,
+            "more": 2,
+            "unsorted": 0
+          }
+        },
+        "greenhouse": {
+          "airbyte": {
+            "provider": "greenhouse",
+            "first": "2021-09-15",
+            "years": 5.0,
+            "current": 75,
+            "working": 15,
+            "more": 7,
+            "unsorted": 4,
+            "working_per_year": 3.0,
+            "current_per_year": 15.1
+          }
+        },
+        "greenhouseJobBoard": {
+          "airbyte": {
+            "provider": "greenhouse",
+            "first": "2021-09-15",
+            "years": 5.0,
+            "current": 75,
+            "working": 15,
+            "more": 7,
+            "unsorted": 4,
+            "working_per_year": 3.0,
+            "current_per_year": 15.1
+          }
+        },
+        "guru": {
+          "airbyte": {
+            "provider": "guru",
+            "first": "2024-08-31",
+            "years": 2.0,
+            "current": 72,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 35.6
+          }
+        },
+        "helpScoutMailbox": {
+          "airbyte": {
+            "provider": "help-scout",
+            "first": "2025-01-28",
+            "years": 1.6,
+            "current": 49,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 30.4
+          },
+          "n8n": {
+            "provider": "HelpScout",
+            "first": "2023-01-25",
+            "years": 3.6,
+            "current": 0,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.3,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "helpscout",
+            "first": "2019-05-30",
+            "years": 7.3,
+            "current": 6,
+            "working": 5,
+            "more": 7,
+            "unsorted": 10,
+            "working_per_year": 0.7,
+            "current_per_year": 0.8
+          }
+        },
+        "highLevelStandard": {
+          "airbyte": {
+            "provider": "high-level",
+            "first": "2024-08-23",
+            "years": 2.0,
+            "current": 70,
+            "working": 0,
+            "more": 0,
+            "unsorted": 1,
+            "working_per_year": 0.0,
+            "current_per_year": 34.2
+          },
+          "n8n": {
+            "provider": "HighLevel",
+            "first": "2022-08-30",
+            "years": 4.0,
+            "current": 0,
+            "working": 1,
+            "more": 2,
+            "unsorted": 0,
+            "working_per_year": 0.2,
+            "current_per_year": 0.0
+          }
+        },
+        "highLevelWhiteLabel": {
+          "airbyte": {
+            "provider": "high-level",
+            "first": "2024-08-23",
+            "years": 2.0,
+            "current": 70,
+            "working": 0,
+            "more": 0,
+            "unsorted": 1,
+            "working_per_year": 0.0,
+            "current_per_year": 34.2
+          },
+          "n8n": {
+            "provider": "HighLevel",
+            "first": "2022-08-30",
+            "years": 4.0,
+            "current": 0,
+            "working": 1,
+            "more": 2,
+            "unsorted": 0,
+            "working_per_year": 0.2,
+            "current_per_year": 0.0
+          }
+        },
+        "hubspot": {
+          "airbyte": {
+            "provider": "hubspot",
+            "first": "2021-01-10",
+            "years": 5.7,
+            "current": 110,
+            "working": 127,
+            "more": 52,
+            "unsorted": 12,
+            "working_per_year": 22.4,
+            "current_per_year": 19.4
+          },
+          "n8n": {
+            "provider": "HubSpot",
+            "first": "2022-05-02",
+            "years": 4.4,
+            "current": 0,
+            "working": 20,
+            "more": 4,
+            "unsorted": 0,
+            "working_per_year": 4.6,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "hubspot",
+            "first": "2017-01-24",
+            "years": 9.6,
+            "current": 83,
+            "working": 92,
+            "more": 32,
+            "unsorted": 70,
+            "working_per_year": 9.6,
+            "current_per_year": 8.6
+          }
+        },
+        "insightly": {
+          "airbyte": {
+            "provider": "insightly",
+            "first": "2022-10-19",
+            "years": 3.9,
+            "current": 43,
+            "working": 1,
+            "more": 1,
+            "unsorted": 1,
+            "working_per_year": 0.3,
+            "current_per_year": 11.1
+          }
+        },
+        "instagram": {
+          "airbyte": {
+            "provider": "instagram",
+            "first": "2021-07-07",
+            "years": 5.2,
+            "current": 83,
+            "working": 28,
+            "more": 8,
+            "unsorted": 7,
+            "working_per_year": 5.4,
+            "current_per_year": 16.0
+          }
+        },
+        "intercom": {
+          "airbyte": {
+            "provider": "intercom",
+            "first": "2021-07-19",
+            "years": 5.1,
+            "current": 69,
+            "working": 39,
+            "more": 9,
+            "unsorted": 6,
+            "working_per_year": 7.6,
+            "current_per_year": 13.4
+          },
+          "n8n": {
+            "provider": "Intercom",
+            "first": "2024-10-31",
+            "years": 1.9,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "intercom",
+            "first": "2019-09-23",
+            "years": 7.0,
+            "current": 24,
+            "working": 15,
+            "more": 5,
+            "unsorted": 9,
+            "working_per_year": 2.2,
+            "current_per_year": 3.4
+          }
+        },
+        "iterable": {
+          "airbyte": {
+            "provider": "iterable",
+            "first": "2021-09-20",
+            "years": 5.0,
+            "current": 68,
+            "working": 17,
+            "more": 7,
+            "unsorted": 3,
+            "working_per_year": 3.4,
+            "current_per_year": 13.7
+          },
+          "n8n": {
+            "provider": "Iterable",
+            "first": "2024-09-28",
+            "years": 1.9,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "iterable",
+            "first": "2019-06-11",
+            "years": 7.2,
+            "current": 6,
+            "working": 1,
+            "more": 3,
+            "unsorted": 5,
+            "working_per_year": 0.1,
+            "current_per_year": 0.8
+          }
+        },
+        "jotform": {
+          "airbyte": {
+            "provider": "jotform",
+            "first": "2024-09-12",
+            "years": 2.0,
+            "current": 66,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 33.2
+          },
+          "n8n": {
+            "provider": "JotForm",
+            "first": "2023-05-03",
+            "years": 3.4,
+            "current": 0,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.3,
+            "current_per_year": 0.0
+          }
+        },
+        "justCall": {
+          "airbyte": {
+            "provider": "justcall",
+            "first": "2024-10-21",
+            "years": 1.9,
+            "current": 61,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 32.4
+          }
+        },
+        "kit": {
+          "airbyte": {
+            "provider": "convertkit",
+            "first": "2022-10-25",
+            "years": 3.9,
+            "current": 44,
+            "working": 3,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.8,
+            "current_per_year": 11.4
+          }
+        },
+        "klaviyo": {
+          "airbyte": {
+            "provider": "klaviyo",
+            "first": "2021-10-19",
+            "years": 4.9,
+            "current": 100,
+            "working": 35,
+            "more": 20,
+            "unsorted": 4,
+            "working_per_year": 7.2,
+            "current_per_year": 20.5
+          },
+          "singer": {
+            "provider": "klaviyo",
+            "first": "2017-08-03",
+            "years": 9.1,
+            "current": 17,
+            "working": 13,
+            "more": 7,
+            "unsorted": 3,
+            "working_per_year": 1.4,
+            "current_per_year": 1.9
+          }
+        },
+        "lemlist": {
+          "airbyte": {
+            "provider": "lemlist",
+            "first": "2021-10-14",
+            "years": 4.9,
+            "current": 40,
+            "working": 1,
+            "more": 2,
+            "unsorted": 0,
+            "working_per_year": 0.2,
+            "current_per_year": 8.2
+          },
+          "n8n": {
+            "provider": "Lemlist",
+            "first": "2023-07-26",
+            "years": 3.1,
+            "current": 0,
+            "working": 1,
+            "more": 2,
+            "unsorted": 0,
+            "working_per_year": 0.3,
+            "current_per_year": 0.0
+          }
+        },
+        "lever": {
+          "airbyte": {
+            "provider": "lever-hiring",
+            "first": "2021-09-22",
+            "years": 5.0,
+            "current": 55,
+            "working": 2,
+            "more": 0,
+            "unsorted": 2,
+            "working_per_year": 0.4,
+            "current_per_year": 11.1
+          },
+          "singer": {
+            "provider": "lever",
+            "first": "2019-04-01",
+            "years": 7.4,
+            "current": 16,
+            "working": 8,
+            "more": 8,
+            "unsorted": 5,
+            "working_per_year": 1.1,
+            "current_per_year": 2.2
+          }
+        },
+        "leverSandbox": {
+          "airbyte": {
+            "provider": "lever-hiring",
+            "first": "2021-09-22",
+            "years": 5.0,
+            "current": 55,
+            "working": 2,
+            "more": 0,
+            "unsorted": 2,
+            "working_per_year": 0.4,
+            "current_per_year": 11.1
+          },
+          "singer": {
+            "provider": "lever",
+            "first": "2019-04-01",
+            "years": 7.4,
+            "current": 16,
+            "working": 8,
+            "more": 8,
+            "unsorted": 5,
+            "working_per_year": 1.1,
+            "current_per_year": 2.2
+          }
+        },
+        "linear": {
+          "airbyte": {
+            "provider": "linear",
+            "first": "2025-04-11",
+            "years": 1.4,
+            "current": 42,
+            "working": 15,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 10.6,
+            "current_per_year": 29.7
+          },
+          "n8n": {
+            "provider": "Linear",
+            "first": "2022-03-20",
+            "years": 4.5,
+            "current": 0,
+            "working": 8,
+            "more": 5,
+            "unsorted": 0,
+            "working_per_year": 1.8,
+            "current_per_year": 0.0
+          }
+        },
+        "linkedIn": {
+          "n8n": {
+            "provider": "LinkedIn",
+            "first": "2022-06-23",
+            "years": 4.2,
+            "current": 0,
+            "working": 10,
+            "more": 3,
+            "unsorted": 0,
+            "working_per_year": 2.4,
+            "current_per_year": 0.0
+          }
+        },
+        "lob": {
+          "airbyte": {
+            "provider": "lob",
+            "first": "2024-09-22",
+            "years": 2.0,
+            "current": 67,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.5,
+            "current_per_year": 34.1
+          }
+        },
+        "mailgun": {
+          "airbyte": {
+            "provider": "mailgun",
+            "first": "2021-11-09",
+            "years": 4.8,
+            "current": 87,
+            "working": 2,
+            "more": 0,
+            "unsorted": 1,
+            "working_per_year": 0.4,
+            "current_per_year": 18.0
+          },
+          "n8n": {
+            "provider": "Mailgun",
+            "first": "2026-07-14",
+            "years": 0.2,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0
+          }
+        },
+        "marketo": {
+          "airbyte": {
+            "provider": "marketo",
+            "first": "2021-09-06",
+            "years": 5.0,
+            "current": 46,
+            "working": 22,
+            "more": 5,
+            "unsorted": 3,
+            "working_per_year": 4.4,
+            "current_per_year": 9.2
+          },
+          "singer": {
+            "provider": "marketo",
+            "first": "2017-02-03",
+            "years": 9.6,
+            "current": 62,
+            "working": 53,
+            "more": 17,
+            "unsorted": 43,
+            "working_per_year": 5.5,
+            "current_per_year": 6.5
+          }
+        },
+        "miro": {
+          "airbyte": {
+            "provider": "miro",
+            "first": "2024-10-18",
+            "years": 1.9,
+            "current": 67,
+            "working": 2,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 1.1,
+            "current_per_year": 35.4
+          }
+        },
+        "mixmax": {
+          "airbyte": {
+            "provider": "mixmax",
+            "first": "2024-09-26",
+            "years": 2.0,
+            "current": 69,
+            "working": 1,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 0.5,
+            "current_per_year": 35.3
+          }
+        },
+        "mixpanel": {
+          "airbyte": {
+            "provider": "mixpanel",
+            "first": "2021-07-06",
+            "years": 5.2,
+            "current": 55,
+            "working": 29,
+            "more": 16,
+            "unsorted": 5,
+            "working_per_year": 5.6,
+            "current_per_year": 10.6
+          },
+          "singer": {
+            "provider": "mixpanel",
+            "first": "2020-01-18",
+            "years": 6.6,
+            "current": 22,
+            "working": 13,
+            "more": 7,
+            "unsorted": 5,
+            "working_per_year": 2.0,
+            "current_per_year": 3.3
+          }
+        },
+        "monday": {
+          "airbyte": {
+            "provider": "monday",
+            "first": "2021-11-07",
+            "years": 4.8,
+            "current": 54,
+            "working": 24,
+            "more": 5,
+            "unsorted": 6,
+            "working_per_year": 5.0,
+            "current_per_year": 11.2
+          },
+          "singer": {
+            "provider": "monday",
+            "first": "2025-07-25",
+            "years": 1.1,
+            "current": 2,
+            "working": 8,
+            "more": 2,
+            "unsorted": 1,
+            "working_per_year": 7.1,
+            "current_per_year": 1.8
+          }
+        },
+        "netsuite": {
+          "airbyte": {
+            "provider": "netsuite",
+            "first": "2022-09-21",
+            "years": 4.0,
+            "current": 22,
+            "working": 5,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 1.3,
+            "current_per_year": 5.5
+          }
+        },
+        "netsuiteM2M": {
+          "airbyte": {
+            "provider": "netsuite",
+            "first": "2022-09-21",
+            "years": 4.0,
+            "current": 22,
+            "working": 5,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 1.3,
+            "current_per_year": 5.5
+          }
+        },
+        "notion": {
+          "airbyte": {
+            "provider": "notion",
+            "first": "2021-10-17",
+            "years": 4.9,
+            "current": 61,
+            "working": 36,
+            "more": 15,
+            "unsorted": 5,
+            "working_per_year": 7.4,
+            "current_per_year": 12.5
+          },
+          "n8n": {
+            "provider": "Notion",
+            "first": "2022-07-04",
+            "years": 4.2,
+            "current": 0,
+            "working": 29,
+            "more": 8,
+            "unsorted": 0,
+            "working_per_year": 6.9,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "notion",
+            "first": "2025-07-25",
+            "years": 1.1,
+            "current": 4,
+            "working": 3,
+            "more": 2,
+            "unsorted": 3,
+            "working_per_year": 2.7,
+            "current_per_year": 3.6
+          }
+        },
+        "nutshell": {
+          "airbyte": {
+            "provider": "nutshell",
+            "first": "2024-11-08",
+            "years": 1.8,
+            "current": 64,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 34.9
+          }
+        },
+        "odoo": {
+          "n8n": {
+            "provider": "Odoo",
+            "first": "2022-07-04",
+            "years": 4.2,
+            "current": 0,
+            "working": 3,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 0.7,
+            "current_per_year": 0.0
+          }
+        },
+        "okta": {
+          "airbyte": {
+            "provider": "okta",
+            "first": "2021-05-30",
+            "years": 5.3,
+            "current": 40,
+            "working": 8,
+            "more": 8,
+            "unsorted": 2,
+            "working_per_year": 1.5,
+            "current_per_year": 7.6
+          },
+          "n8n": {
+            "provider": "Okta",
+            "first": "2024-08-12",
+            "years": 2.1,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "okta",
+            "first": "2019-05-14",
+            "years": 7.3,
+            "current": 4,
+            "working": 3,
+            "more": 1,
+            "unsorted": 2,
+            "working_per_year": 0.4,
+            "current_per_year": 0.5
+          }
+        },
+        "openAI": {
+          "airbyte": {
+            "provider": "openai",
+            "first": "2026-10-08",
+            "years": -0.1,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0
+          },
+          "n8n": {
+            "provider": "OpenAI",
+            "first": "2022-12-15",
+            "years": 3.7,
+            "current": 2,
+            "working": 38,
+            "more": 17,
+            "unsorted": 0,
+            "working_per_year": 10.2,
+            "current_per_year": 0.5
+          }
+        },
+        "orb": {
+          "airbyte": {
+            "provider": "orb",
+            "first": "2022-02-01",
+            "years": 4.6,
+            "current": 43,
+            "working": 3,
+            "more": 3,
+            "unsorted": 1,
+            "working_per_year": 0.7,
+            "current_per_year": 9.3
+          }
+        },
+        "outreach": {
+          "airbyte": {
+            "provider": "outreach",
+            "first": "2021-11-03",
+            "years": 4.8,
+            "current": 84,
+            "working": 4,
+            "more": 8,
+            "unsorted": 4,
+            "working_per_year": 0.8,
+            "current_per_year": 17.3
+          },
+          "singer": {
+            "provider": "outreach",
+            "first": "2019-07-29",
+            "years": 7.1,
+            "current": 14,
+            "working": 9,
+            "more": 5,
+            "unsorted": 2,
+            "working_per_year": 1.3,
+            "current_per_year": 2.0
+          }
+        },
+        "paddle": {
+          "airbyte": {
+            "provider": "paddle",
+            "first": "2025-04-04",
+            "years": 1.4,
+            "current": 43,
+            "working": 2,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 1.4,
+            "current_per_year": 30.0
+          },
+          "n8n": {
+            "provider": "Paddle",
+            "first": "2026-11-04",
+            "years": -0.2,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0
+          }
+        },
+        "paddleSandbox": {
+          "airbyte": {
+            "provider": "paddle",
+            "first": "2025-04-04",
+            "years": 1.4,
+            "current": 43,
+            "working": 2,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 1.4,
+            "current_per_year": 30.0
+          },
+          "n8n": {
+            "provider": "Paddle",
+            "first": "2026-11-04",
+            "years": -0.2,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0
+          }
+        },
+        "payPal": {
+          "airbyte": {
+            "provider": "paypal-transaction",
+            "first": "2021-06-10",
+            "years": 5.2,
+            "current": 69,
+            "working": 19,
+            "more": 2,
+            "unsorted": 4,
+            "working_per_year": 3.6,
+            "current_per_year": 13.1
+          },
+          "n8n": {
+            "provider": "PayPal",
+            "first": "2022-04-08",
+            "years": 4.4,
+            "current": 0,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.2,
+            "current_per_year": 0.0
+          }
+        },
+        "payPalSandBox": {
+          "airbyte": {
+            "provider": "paypal-transaction",
+            "first": "2021-06-10",
+            "years": 5.2,
+            "current": 69,
+            "working": 19,
+            "more": 2,
+            "unsorted": 4,
+            "working_per_year": 3.6,
+            "current_per_year": 13.1
+          },
+          "n8n": {
+            "provider": "PayPal",
+            "first": "2022-04-08",
+            "years": 4.4,
+            "current": 0,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.2,
+            "current_per_year": 0.0
+          }
+        },
+        "pinterest": {
+          "airbyte": {
+            "provider": "pinterest",
+            "first": "2021-10-29",
+            "years": 4.9,
+            "current": 90,
+            "working": 27,
+            "more": 11,
+            "unsorted": 9,
+            "working_per_year": 5.6,
+            "current_per_year": 18.5
+          }
+        },
+        "pipedrive": {
+          "airbyte": {
+            "provider": "pipedrive",
+            "first": "2021-07-19",
+            "years": 5.1,
+            "current": 55,
+            "working": 22,
+            "more": 7,
+            "unsorted": 0,
+            "working_per_year": 4.3,
+            "current_per_year": 10.7
+          },
+          "n8n": {
+            "provider": "Pipedrive",
+            "first": "2022-05-06",
+            "years": 4.3,
+            "current": 0,
+            "working": 7,
+            "more": 4,
+            "unsorted": 0,
+            "working_per_year": 1.6,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "pipedrive",
+            "first": "2017-08-11",
+            "years": 9.1,
+            "current": 33,
+            "working": 28,
+            "more": 14,
+            "unsorted": 11,
+            "working_per_year": 3.1,
+            "current_per_year": 3.6
+          }
+        },
+        "pipeliner": {
+          "airbyte": {
+            "provider": "pipeliner",
+            "first": "2024-11-09",
+            "years": 1.8,
+            "current": 60,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 32.8
+          }
+        },
+        "productBoard": {
+          "airbyte": {
+            "provider": "productboard",
+            "first": "2024-09-13",
+            "years": 2.0,
+            "current": 71,
+            "working": 0,
+            "more": 0,
+            "unsorted": 1,
+            "working_per_year": 0.0,
+            "current_per_year": 35.7
+          }
+        },
+        "pylon": {
+          "airbyte": {
+            "provider": "pylon",
+            "first": "2026-02-20",
+            "years": 0.6,
+            "current": 23,
+            "working": 4,
+            "more": 0,
+            "unsorted": 1
+          }
+        },
+        "quickbooks": {
+          "airbyte": {
+            "provider": "quickbooks",
+            "first": "2021-07-06",
+            "years": 5.2,
+            "current": 46,
+            "working": 11,
+            "more": 3,
+            "unsorted": 3,
+            "working_per_year": 2.1,
+            "current_per_year": 8.9
+          },
+          "n8n": {
+            "provider": "QuickBooks",
+            "first": "2022-06-03",
+            "years": 4.3,
+            "current": 0,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.2,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "quickbooks",
+            "first": "2020-08-04",
+            "years": 6.1,
+            "current": 13,
+            "working": 7,
+            "more": 4,
+            "unsorted": 7,
+            "working_per_year": 1.1,
+            "current_per_year": 2.1
+          }
+        },
+        "quickbooksSandbox": {
+          "airbyte": {
+            "provider": "quickbooks",
+            "first": "2021-07-06",
+            "years": 5.2,
+            "current": 46,
+            "working": 11,
+            "more": 3,
+            "unsorted": 3,
+            "working_per_year": 2.1,
+            "current_per_year": 8.9
+          },
+          "n8n": {
+            "provider": "QuickBooks",
+            "first": "2022-06-03",
+            "years": 4.3,
+            "current": 0,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.2,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "quickbooks",
+            "first": "2020-08-04",
+            "years": 6.1,
+            "current": 13,
+            "working": 7,
+            "more": 4,
+            "unsorted": 7,
+            "working_per_year": 1.1,
+            "current_per_year": 2.1
+          }
+        },
+        "ramp": {
+          "airbyte": {
+            "provider": "ramp",
+            "first": "2026-08-06",
+            "years": 0.1,
+            "current": 2,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0
+          }
+        },
+        "rampDemo": {
+          "airbyte": {
+            "provider": "ramp",
+            "first": "2026-08-06",
+            "years": 0.1,
+            "current": 2,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0
+          }
+        },
+        "recurly": {
+          "airbyte": {
+            "provider": "recurly",
+            "first": "2021-12-08",
+            "years": 4.8,
+            "current": 97,
+            "working": 6,
+            "more": 3,
+            "unsorted": 2,
+            "working_per_year": 1.3,
+            "current_per_year": 20.4
+          },
+          "singer": {
+            "provider": "recurly",
+            "first": "2019-02-25",
+            "years": 7.5,
+            "current": 11,
+            "working": 1,
+            "more": 4,
+            "unsorted": 4,
+            "working_per_year": 0.1,
+            "current_per_year": 1.5
+          }
+        },
+        "redditAds": {
+          "airbyte": {
+            "provider": "reddit-ads",
+            "first": "2026-07-27",
+            "years": 0.1,
+            "current": 4,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0
+          }
+        },
+        "reply": {
+          "airbyte": {
+            "provider": "reply-io",
+            "first": "2022-10-22",
+            "years": 3.9,
+            "current": 38,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 9.8
+          }
+        },
+        "revenueCat": {
+          "airbyte": {
+            "provider": "revenuecat",
+            "first": "2024-09-23",
+            "years": 2.0,
+            "current": 59,
+            "working": 2,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 1.0,
+            "current_per_year": 30.1
+          }
+        },
+        "ringCentral": {
+          "airbyte": {
+            "provider": "ringcentral",
+            "first": "2023-05-10",
+            "years": 3.3,
+            "current": 38,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.3,
+            "current_per_year": 11.4
+          },
+          "singer": {
+            "provider": "ringcentral",
+            "first": "2019-04-22",
+            "years": 7.4,
+            "current": 5,
+            "working": 3,
+            "more": 4,
+            "unsorted": 3,
+            "working_per_year": 0.4,
+            "current_per_year": 0.7
+          }
+        },
+        "salesflare": {
+          "airbyte": {
+            "provider": "salesflare",
+            "first": "2024-11-07",
+            "years": 1.8,
+            "current": 58,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 31.6
+          }
+        },
+        "salesforce": {
+          "airbyte": {
+            "provider": "salesforce",
+            "first": "2021-09-08",
+            "years": 5.0,
+            "current": 64,
+            "working": 62,
+            "more": 24,
+            "unsorted": 17,
+            "working_per_year": 12.4,
+            "current_per_year": 12.8
+          },
+          "n8n": {
+            "provider": "Salesforce",
+            "first": "2022-04-02",
+            "years": 4.4,
+            "current": 1,
+            "working": 19,
+            "more": 6,
+            "unsorted": 0,
+            "working_per_year": 4.3,
+            "current_per_year": 0.2
+          },
+          "singer": {
+            "provider": "salesforce",
+            "first": "2017-09-21",
+            "years": 9.0,
+            "current": 77,
+            "working": 51,
+            "more": 21,
+            "unsorted": 43,
+            "working_per_year": 5.7,
+            "current_per_year": 8.6
+          }
+        },
+        "salesforceJWT": {
+          "airbyte": {
+            "provider": "salesforce",
+            "first": "2021-09-08",
+            "years": 5.0,
+            "current": 64,
+            "working": 62,
+            "more": 24,
+            "unsorted": 17,
+            "working_per_year": 12.4,
+            "current_per_year": 12.8
+          },
+          "n8n": {
+            "provider": "Salesforce",
+            "first": "2022-04-02",
+            "years": 4.4,
+            "current": 1,
+            "working": 19,
+            "more": 6,
+            "unsorted": 0,
+            "working_per_year": 4.3,
+            "current_per_year": 0.2
+          },
+          "singer": {
+            "provider": "salesforce",
+            "first": "2017-09-21",
+            "years": 9.0,
+            "current": 77,
+            "working": 51,
+            "more": 21,
+            "unsorted": 43,
+            "working_per_year": 5.7,
+            "current_per_year": 8.6
+          }
+        },
+        "salesloft": {
+          "airbyte": {
+            "provider": "salesloft",
+            "first": "2021-10-22",
+            "years": 4.9,
+            "current": 28,
+            "working": 8,
+            "more": 3,
+            "unsorted": 1,
+            "working_per_year": 1.6,
+            "current_per_year": 5.7
+          }
+        },
+        "segment": {
+          "airbyte": {
+            "provider": "segment",
+            "first": "2024-10-04",
+            "years": 1.9,
+            "current": 63,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 32.6
+          },
+          "singer": {
+            "provider": "segment",
+            "first": "2025-09-22",
+            "years": 1.0,
+            "current": 0,
+            "working": 1,
+            "more": 0,
+            "unsorted": 1
+          }
+        },
+        "sendGrid": {
+          "airbyte": {
+            "provider": "sendgrid",
+            "first": "2021-07-19",
+            "years": 5.1,
+            "current": 88,
+            "working": 11,
+            "more": 5,
+            "unsorted": 4,
+            "working_per_year": 2.1,
+            "current_per_year": 17.1
+          },
+          "n8n": {
+            "provider": "SendGrid",
+            "first": "2022-04-28",
+            "years": 4.4,
+            "current": 0,
+            "working": 1,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 0.2,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "sendgrid",
+            "first": "2017-12-04",
+            "years": 8.8,
+            "current": 9,
+            "working": 2,
+            "more": 3,
+            "unsorted": 1,
+            "working_per_year": 0.2,
+            "current_per_year": 1.0
+          }
+        },
+        "serviceNow": {
+          "n8n": {
+            "provider": "ServiceNow",
+            "first": "2022-04-02",
+            "years": 4.4,
+            "current": 0,
+            "working": 0,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "servicenow",
+            "first": "2025-09-08",
+            "years": 1.0,
+            "current": 0,
+            "working": 2,
+            "more": 1,
+            "unsorted": 1,
+            "working_per_year": 2.0,
+            "current_per_year": 0.0
+          }
+        },
+        "serviceNowPKCE": {
+          "n8n": {
+            "provider": "ServiceNow",
+            "first": "2022-04-02",
+            "years": 4.4,
+            "current": 0,
+            "working": 0,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "servicenow",
+            "first": "2025-09-08",
+            "years": 1.0,
+            "current": 0,
+            "working": 2,
+            "more": 1,
+            "unsorted": 1,
+            "working_per_year": 2.0,
+            "current_per_year": 0.0
+          }
+        },
+        "shopify": {
+          "airbyte": {
+            "provider": "shopify",
+            "first": "2021-06-08",
+            "years": 5.3,
+            "current": 61,
+            "working": 76,
+            "more": 28,
+            "unsorted": 2,
+            "working_per_year": 14.5,
+            "current_per_year": 11.6
+          },
+          "n8n": {
+            "provider": "Shopify",
+            "first": "2022-07-15",
+            "years": 4.2,
+            "current": 0,
+            "working": 1,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 0.2,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "shopify",
+            "first": "2018-09-17",
+            "years": 8.0,
+            "current": 54,
+            "working": 49,
+            "more": 19,
+            "unsorted": 41,
+            "working_per_year": 6.1,
+            "current_per_year": 6.8
+          }
+        },
+        "slack": {
+          "airbyte": {
+            "provider": "slack",
+            "first": "2021-06-25",
+            "years": 5.2,
+            "current": 61,
+            "working": 35,
+            "more": 13,
+            "unsorted": 8,
+            "working_per_year": 6.7,
+            "current_per_year": 11.7
+          },
+          "n8n": {
+            "provider": "Slack",
+            "first": "2022-04-19",
+            "years": 4.4,
+            "current": 3,
+            "working": 28,
+            "more": 19,
+            "unsorted": 0,
+            "working_per_year": 6.4,
+            "current_per_year": 0.7
+          },
+          "singer": {
+            "provider": "slack",
+            "first": "2019-05-10",
+            "years": 7.3,
+            "current": 6,
+            "working": 3,
+            "more": 5,
+            "unsorted": 5,
+            "working_per_year": 0.4,
+            "current_per_year": 0.8
+          }
+        },
+        "smartsheet": {
+          "airbyte": {
+            "provider": "smartsheets",
+            "first": "2022-02-04",
+            "years": 4.6,
+            "current": 46,
+            "working": 4,
+            "more": 1,
+            "unsorted": 1,
+            "working_per_year": 0.9,
+            "current_per_year": 10.0
+          }
+        },
+        "snapchatAds": {
+          "airbyte": {
+            "provider": "snapchat-marketing",
+            "first": "2021-07-26",
+            "years": 5.1,
+            "current": 88,
+            "working": 21,
+            "more": 8,
+            "unsorted": 5,
+            "working_per_year": 4.1,
+            "current_per_year": 17.2
+          },
+          "singer": {
+            "provider": "snapchat-ads",
+            "first": "2020-05-12",
+            "years": 6.3,
+            "current": 9,
+            "working": 5,
+            "more": 3,
+            "unsorted": 6,
+            "working_per_year": 0.8,
+            "current_per_year": 1.4
+          }
+        },
+        "snowflake": {
+          "airbyte": {
+            "provider": "snowflake",
+            "first": "2021-01-11",
+            "years": 5.7,
+            "current": 16,
+            "working": 33,
+            "more": 6,
+            "unsorted": 14,
+            "working_per_year": 5.8,
+            "current_per_year": 2.8
+          },
+          "n8n": {
+            "provider": "Snowflake",
+            "first": "2023-06-16",
+            "years": 3.2,
+            "current": 0,
+            "working": 7,
+            "more": 4,
+            "unsorted": 0,
+            "working_per_year": 2.2,
+            "current_per_year": 0.0
+          }
+        },
+        "solarWindsServiceDesk": {
+          "airbyte": {
+            "provider": "solarwinds-service-desk",
+            "first": "2024-10-10",
+            "years": 1.9,
+            "current": 66,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 34.5
+          }
+        },
+        "square": {
+          "airbyte": {
+            "provider": "square",
+            "first": "2021-06-30",
+            "years": 5.2,
+            "current": 61,
+            "working": 13,
+            "more": 4,
+            "unsorted": 2,
+            "working_per_year": 2.5,
+            "current_per_year": 11.7
+          },
+          "singer": {
+            "provider": "square",
+            "first": "2017-03-02",
+            "years": 9.5,
+            "current": 26,
+            "working": 26,
+            "more": 25,
+            "unsorted": 35,
+            "working_per_year": 2.7,
+            "current_per_year": 2.7
+          }
+        },
+        "squareSandbox": {
+          "airbyte": {
+            "provider": "square",
+            "first": "2021-06-30",
+            "years": 5.2,
+            "current": 61,
+            "working": 13,
+            "more": 4,
+            "unsorted": 2,
+            "working_per_year": 2.5,
+            "current_per_year": 11.7
+          },
+          "singer": {
+            "provider": "square",
+            "first": "2017-03-02",
+            "years": 9.5,
+            "current": 26,
+            "working": 26,
+            "more": 25,
+            "unsorted": 35,
+            "working_per_year": 2.7,
+            "current_per_year": 2.7
+          }
+        },
+        "stripe": {
+          "airbyte": {
+            "provider": "stripe",
+            "first": "2021-05-11",
+            "years": 5.3,
+            "current": 104,
+            "working": 61,
+            "more": 40,
+            "unsorted": 10,
+            "working_per_year": 11.4,
+            "current_per_year": 19.5
+          },
+          "n8n": {
+            "provider": "Stripe",
+            "first": "2023-06-20",
+            "years": 3.2,
+            "current": 0,
+            "working": 3,
+            "more": 2,
+            "unsorted": 0,
+            "working_per_year": 0.9,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "stripe",
+            "first": "2018-10-02",
+            "years": 7.9,
+            "current": 54,
+            "working": 55,
+            "more": 17,
+            "unsorted": 35,
+            "working_per_year": 6.9,
+            "current_per_year": 6.8
+          }
+        },
+        "surveyMonkey": {
+          "airbyte": {
+            "provider": "surveymonkey",
+            "first": "2021-07-06",
+            "years": 5.2,
+            "current": 49,
+            "working": 16,
+            "more": 4,
+            "unsorted": 0,
+            "working_per_year": 3.1,
+            "current_per_year": 9.5
+          },
+          "singer": {
+            "provider": "surveymonkey",
+            "first": "2019-02-20",
+            "years": 7.6,
+            "current": 15,
+            "working": 11,
+            "more": 5,
+            "unsorted": 4,
+            "working_per_year": 1.5,
+            "current_per_year": 2.0
+          }
+        },
+        "teamwork": {
+          "airbyte": {
+            "provider": "teamwork",
+            "first": "2024-09-05",
+            "years": 2.0,
+            "current": 68,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.5,
+            "current_per_year": 33.8
+          },
+          "singer": {
+            "provider": "teamwork",
+            "first": "2025-07-24",
+            "years": 1.1,
+            "current": 1,
+            "working": 1,
+            "more": 2,
+            "unsorted": 3,
+            "working_per_year": 0.9,
+            "current_per_year": 0.9
+          }
+        },
+        "timely": {
+          "airbyte": {
+            "provider": "timely",
+            "first": "2022-06-22",
+            "years": 4.2,
+            "current": 90,
+            "working": 1,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 0.2,
+            "current_per_year": 21.3
+          }
+        },
+        "typeform": {
+          "airbyte": {
+            "provider": "typeform",
+            "first": "2021-07-10",
+            "years": 5.2,
+            "current": 50,
+            "working": 16,
+            "more": 5,
+            "unsorted": 4,
+            "working_per_year": 3.1,
+            "current_per_year": 9.7
+          },
+          "n8n": {
+            "provider": "Typeform",
+            "first": "2023-10-04",
+            "years": 2.9,
+            "current": 0,
+            "working": 1,
+            "more": 1,
+            "unsorted": 0,
+            "working_per_year": 0.3,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "typeform",
+            "first": "2018-10-05",
+            "years": 7.9,
+            "current": 22,
+            "working": 15,
+            "more": 5,
+            "unsorted": 8,
+            "working_per_year": 1.9,
+            "current_per_year": 2.8
+          }
+        },
+        "webflow": {
+          "airbyte": {
+            "provider": "webflow",
+            "first": "2022-06-22",
+            "years": 4.2,
+            "current": 43,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.2,
+            "current_per_year": 10.2
+          },
+          "n8n": {
+            "provider": "Webflow",
+            "first": "2022-07-04",
+            "years": 4.2,
+            "current": 0,
+            "working": 4,
+            "more": 2,
+            "unsorted": 0,
+            "working_per_year": 1.0,
+            "current_per_year": 0.0
+          }
+        },
+        "wordPress": {
+          "airbyte": {
+            "provider": "wordpress",
+            "first": "2024-10-21",
+            "years": 1.9,
+            "current": 64,
+            "working": 2,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 1.1,
+            "current_per_year": 34.0
+          },
+          "n8n": {
+            "provider": "Wordpress",
+            "first": "2022-03-13",
+            "years": 4.5,
+            "current": 1,
+            "working": 5,
+            "more": 5,
+            "unsorted": 0,
+            "working_per_year": 1.1,
+            "current_per_year": 0.2
+          }
+        },
+        "workday": {
+          "singer": {
+            "provider": "workday",
+            "first": "2025-08-21",
+            "years": 1.1,
+            "current": 1,
+            "working": 1,
+            "more": 2,
+            "unsorted": 0,
+            "working_per_year": 1.0,
+            "current_per_year": 1.0
+          }
+        },
+        "wrike": {
+          "airbyte": {
+            "provider": "wrike",
+            "first": "2022-08-16",
+            "years": 4.1,
+            "current": 88,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.2,
+            "current_per_year": 21.6
+          }
+        },
+        "xero": {
+          "airbyte": {
+            "provider": "xero",
+            "first": "2021-11-11",
+            "years": 4.8,
+            "current": 12,
+            "working": 4,
+            "more": 1,
+            "unsorted": 1,
+            "working_per_year": 0.8,
+            "current_per_year": 2.5
+          },
+          "n8n": {
+            "provider": "Xero",
+            "first": "2022-03-27",
+            "years": 4.5,
+            "current": 0,
+            "working": 4,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.9,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "xero",
+            "first": "2017-08-02",
+            "years": 9.1,
+            "current": 53,
+            "working": 42,
+            "more": 7,
+            "unsorted": 14,
+            "working_per_year": 4.6,
+            "current_per_year": 5.8
+          }
+        },
+        "zendeskChat": {
+          "airbyte": {
+            "provider": "zendesk-chat",
+            "first": "2021-05-03",
+            "years": 5.4,
+            "current": 72,
+            "working": 14,
+            "more": 6,
+            "unsorted": 1,
+            "working_per_year": 2.6,
+            "current_per_year": 13.5
+          },
+          "singer": {
+            "provider": "zendesk-chat",
+            "first": "2017-08-16",
+            "years": 9.1,
+            "current": 28,
+            "working": 12,
+            "more": 8,
+            "unsorted": 9,
+            "working_per_year": 1.3,
+            "current_per_year": 3.1
+          }
+        },
+        "zendeskSupport": {
+          "airbyte": {
+            "provider": "zendesk-support",
+            "first": "2021-07-21",
+            "years": 5.1,
+            "current": 87,
+            "working": 82,
+            "more": 28,
+            "unsorted": 15,
+            "working_per_year": 16.0,
+            "current_per_year": 16.9
+          },
+          "singer": {
+            "provider": "zendesk",
+            "first": "2018-04-16",
+            "years": 8.4,
+            "current": 55,
+            "working": 41,
+            "more": 26,
+            "unsorted": 29,
+            "working_per_year": 4.9,
+            "current_per_year": 6.5
+          }
+        },
+        "zoho": {
+          "airbyte": {
+            "provider": "zoho-crm",
+            "first": "2022-04-06",
+            "years": 4.4,
+            "current": 13,
+            "working": 4,
+            "more": 0,
+            "unsorted": 1,
+            "working_per_year": 0.9,
+            "current_per_year": 2.9
+          },
+          "n8n": {
+            "provider": "Zoho",
+            "first": "2022-04-14",
+            "years": 4.4,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "zoho-crm",
+            "first": "2025-08-13",
+            "years": 1.1,
+            "current": 2,
+            "working": 2,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 1.9,
+            "current_per_year": 1.9
+          }
+        },
+        "zoom": {
+          "airbyte": {
+            "provider": "zoom",
+            "first": "2022-10-25",
+            "years": 3.9,
+            "current": 95,
+            "working": 8,
+            "more": 0,
+            "unsorted": 1,
+            "working_per_year": 2.1,
+            "current_per_year": 24.5
+          },
+          "n8n": {
+            "provider": "Zoom",
+            "first": "2022-10-11",
+            "years": 3.9,
+            "current": 0,
+            "working": 1,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.3,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "zoom",
+            "first": "2020-03-29",
+            "years": 6.4,
+            "current": 15,
+            "working": 8,
+            "more": 2,
+            "unsorted": 4,
+            "working_per_year": 1.2,
+            "current_per_year": 2.3
+          }
+        },
+        "zuora": {
+          "airbyte": {
+            "provider": "zuora",
+            "first": "2021-08-01",
+            "years": 5.1,
+            "current": 0,
+            "working": 0,
+            "more": 0,
+            "unsorted": 0,
+            "working_per_year": 0.0,
+            "current_per_year": 0.0
+          },
+          "singer": {
+            "provider": "zuora",
+            "first": "2017-05-04",
+            "years": 9.3,
+            "current": 51,
+            "working": 33,
+            "more": 13,
+            "unsorted": 14,
+            "working_per_year": 3.5,
+            "current_per_year": 5.5
+          }
+        }
+      },
+      "sorting": "Each row is sorted by written rules on its one line of text into: keeping it current (dependency, version and tooling updates), keeping it working (fixes, login changes, provider API changes, limits, field and schema changes), making it do more (new capabilities), or not sorted. For n8n the project's own label on each change (fix, feat, test and so on) is used first.",
+      "check": "A reader checked 114 rows, 38 from each group across the three projects, against the row's one line of text. The sorting was right on 36 of 38 keeping-it-current rows, 33 of 38 keeping-it-working rows and 25 of 38 making-it-do-more rows. Most misses in the last group were fixes, so keeping-it-working is more likely undercounted than overcounted. One reader; the code changes behind the rows were not read."
+    },
+    "provider_incidents": {
+      "read": "2026-12-08",
+      "period": "January 2024 to December 2026",
+      "years": 3,
+      "providers": 53,
+      "rows": 5501,
+      "naming_api_or_login": 1247,
+      "median_per_provider_per_year": 26.3,
+      "median_naming_per_provider_per_year": 5.3,
+      "by_entry": {
+        "activeCampaign": {
+          "provider": "ActiveCampaign",
+          "incidents": 107,
+          "naming_api_or_login": 27,
+          "page": "https://status.activecampaign.com"
+        },
+        "acuityScheduling": {
+          "provider": "Acuity Scheduling",
+          "incidents": 61,
+          "naming_api_or_login": 12,
+          "page": "https://status.acuityscheduling.com"
+        },
+        "aha": {
+          "provider": "Aha!",
+          "incidents": 27,
+          "naming_api_or_login": 2,
+          "page": "https://status.aha.io"
+        },
+        "aircall": {
+          "provider": "Aircall",
+          "incidents": 131,
+          "naming_api_or_login": 18,
+          "page": "https://status.aircall.com"
+        },
+        "airtable": {
+          "provider": "Airtable",
+          "incidents": 58,
+          "naming_api_or_login": 4,
+          "page": "https://status.airtable.com"
+        },
+        "amplitude": {
+          "provider": "Amplitude",
+          "incidents": 147,
+          "naming_api_or_login": 31,
+          "page": "https://amplitude.statuspage.io"
+        },
+        "asana": {
+          "provider": "Asana",
+          "incidents": 64,
+          "naming_api_or_login": 21,
+          "page": "https://status.asana.com"
+        },
+        "ashby": {
+          "provider": "Ashby",
+          "incidents": 125,
+          "naming_api_or_login": 25,
+          "page": "https://ashby.statuspage.io"
+        },
+        "atlassian": {
+          "provider": "Atlassian",
+          "incidents": 10,
+          "naming_api_or_login": 1,
+          "page": "https://status.atlassian.com"
+        },
+        "bitbucket": {
+          "provider": "Atlassian Bitbucket",
+          "incidents": 79,
+          "naming_api_or_login": 14,
+          "page": "https://status.bitbucket.com"
+        },
+        "box": {
+          "provider": "Box",
+          "incidents": 120,
+          "naming_api_or_login": 34,
+          "page": "https://status.box.com"
+        },
+        "braze": {
+          "provider": "Braze, Inc.",
+          "incidents": 92,
+          "naming_api_or_login": 29,
+          "page": "https://status.braze.com"
+        },
+        "callRail": {
+          "provider": "CallRail",
+          "incidents": 58,
+          "naming_api_or_login": 22,
+          "page": "https://status.callrail.com"
+        },
+        "chargebee": {
+          "provider": "Chargebee",
+          "incidents": 160,
+          "naming_api_or_login": 81,
+          "page": "https://status.chargebee.com"
+        },
+        "close": {
+          "provider": "Close",
+          "incidents": 40,
+          "naming_api_or_login": 5,
+          "page": "https://status.close.com"
+        },
+        "coda": {
+          "provider": "Coda",
+          "incidents": 18,
+          "naming_api_or_login": 3,
+          "page": "https://status.coda.io"
+        },
+        "copper": {
+          "provider": "Copper",
+          "incidents": 32,
+          "naming_api_or_login": 6,
+          "page": "https://status.copper.com"
+        },
+        "discord": {
+          "provider": "Discord",
+          "incidents": 181,
+          "naming_api_or_login": 43,
+          "page": "https://status.discord.com"
+        },
+        "dixa": {
+          "provider": "Dixa",
+          "incidents": 63,
+          "naming_api_or_login": 6,
+          "page": "https://status.dixa.io"
+        },
+        "drip": {
+          "provider": "Drip",
+          "incidents": 19,
+          "naming_api_or_login": 0,
+          "page": "https://status.drip.com"
+        },
+        "figma": {
+          "provider": "Figma",
+          "incidents": 46,
+          "naming_api_or_login": 0,
+          "page": "https://status.figma.com"
+        },
+        "github": {
+          "provider": "GitHub",
+          "incidents": 620,
+          "naming_api_or_login": 226,
+          "page": "https://status.github.com"
+        },
+        "gorgias": {
+          "provider": "Gorgias",
+          "incidents": 240,
+          "naming_api_or_login": 36,
+          "page": "https://status.gorgias.com"
+        },
+        "greenhouse": {
+          "provider": "Greenhouse",
+          "incidents": 179,
+          "naming_api_or_login": 28,
+          "page": "https://status.greenhouse.io"
+        },
+        "greenhouseJobBoard": {
+          "provider": "Greenhouse",
+          "incidents": 179,
+          "naming_api_or_login": 28,
+          "page": "https://status.greenhouse.io"
+        },
+        "helpScoutMailbox": {
+          "provider": "Help Scout",
+          "incidents": 118,
+          "naming_api_or_login": 7,
+          "page": "https://status.helpscout.com"
+        },
+        "hubspot": {
+          "provider": "HubSpot",
+          "incidents": 132,
+          "naming_api_or_login": 16,
+          "page": "https://status.hubspot.com"
+        },
+        "insightly": {
+          "provider": "Insightly",
+          "incidents": 13,
+          "naming_api_or_login": 6,
+          "page": "https://status.insightly.com"
+        },
+        "iterable": {
+          "provider": "Iterable",
+          "incidents": 72,
+          "naming_api_or_login": 25,
+          "page": "https://status.iterable.com"
+        },
+        "justCall": {
+          "provider": "JustCall",
+          "incidents": 18,
+          "naming_api_or_login": 0,
+          "page": "https://status.justcall.io"
+        },
+        "klaviyo": {
+          "provider": "Klaviyo",
+          "incidents": 117,
+          "naming_api_or_login": 22,
+          "page": "https://status.klaviyo.com"
+        },
+        "lever": {
+          "provider": "Lever",
+          "incidents": 86,
+          "naming_api_or_login": 15,
+          "page": "https://lever.statuspage.io"
+        },
+        "leverSandbox": {
+          "provider": "Lever",
+          "incidents": 86,
+          "naming_api_or_login": 15,
+          "page": "https://lever.statuspage.io"
+        },
+        "linkedIn": {
+          "provider": "LinkedIn API",
+          "incidents": 24,
+          "naming_api_or_login": 15,
+          "page": "https://linkedin.statuspage.io"
+        },
+        "lob": {
+          "provider": "Lob",
+          "incidents": 54,
+          "naming_api_or_login": 23,
+          "page": "https://status.lob.com"
+        },
+        "mailgun": {
+          "provider": "mailgun",
+          "incidents": 70,
+          "naming_api_or_login": 13,
+          "page": "https://status.mailgun.com"
+        },
+        "mixmax": {
+          "provider": "Mixmax",
+          "incidents": 25,
+          "naming_api_or_login": 2,
+          "page": "https://mixmax.statuspage.io"
+        },
+        "monday": {
+          "provider": "monday.com",
+          "incidents": 157,
+          "naming_api_or_login": 21,
+          "page": "https://status.monday.com"
+        },
+        "nutshell": {
+          "provider": "Nutshell",
+          "incidents": 15,
+          "naming_api_or_login": 3,
+          "page": "https://status.nutshell.com"
+        },
+        "orb": {
+          "provider": "Orb",
+          "incidents": 68,
+          "naming_api_or_login": 41,
+          "page": "https://orb.statuspage.io"
+        },
+        "pinterest": {
+          "provider": "Pinterest",
+          "incidents": 35,
+          "naming_api_or_login": 6,
+          "page": "https://status.pinterest.com"
+        },
+        "productBoard": {
+          "provider": "Productboard",
+          "incidents": 54,
+          "naming_api_or_login": 10,
+          "page": "https://status.productboard.com"
+        },
+        "quickbooks": {
+          "provider": "QuickBooks",
+          "incidents": 56,
+          "naming_api_or_login": 15,
+          "page": "https://quickbooks.statuspage.io"
+        },
+        "quickbooksSandbox": {
+          "provider": "QuickBooks",
+          "incidents": 56,
+          "naming_api_or_login": 15,
+          "page": "https://quickbooks.statuspage.io"
+        },
+        "revenueCat": {
+          "provider": "RevenueCat",
+          "incidents": 129,
+          "naming_api_or_login": 51,
+          "page": "https://status.revenuecat.com"
+        },
+        "segment": {
+          "provider": "Segment",
+          "incidents": 118,
+          "naming_api_or_login": 23,
+          "page": "https://status.segment.com"
+        },
+        "smartsheet": {
+          "provider": "Smartsheet",
+          "incidents": 123,
+          "naming_api_or_login": 18,
+          "page": "https://status.smartsheet.com"
+        },
+        "snowflake": {
+          "provider": "Snowflake",
+          "incidents": 170,
+          "naming_api_or_login": 41,
+          "page": "https://status.snowflake.com"
+        },
+        "solarWindsServiceDesk": {
+          "provider": "SolarWinds Service Desk",
+          "incidents": 65,
+          "naming_api_or_login": 5,
+          "page": "https://status.samanage.com"
+        },
+        "stripe": {
+          "provider": "Stripe",
+          "incidents": 235,
+          "naming_api_or_login": 41,
+          "page": "https://stripestatus.com"
+        },
+        "surveyMonkey": {
+          "provider": "SurveyMonkey",
+          "incidents": 148,
+          "naming_api_or_login": 21,
+          "page": "https://status.surveymonkey.com"
+        },
+        "teamwork": {
+          "provider": "Teamwork.com",
+          "incidents": 80,
+          "naming_api_or_login": 12,
+          "page": "https://status.teamwork.com"
+        },
+        "typeform": {
+          "provider": "Typeform",
+          "incidents": 49,
+          "naming_api_or_login": 8,
+          "page": "https://status.typeform.com"
+        },
+        "webflow": {
+          "provider": "Webflow",
+          "incidents": 111,
+          "naming_api_or_login": 8,
+          "page": "https://status.webflow.com"
+        },
+        "xero": {
+          "provider": "Xero",
+          "incidents": 287,
+          "naming_api_or_login": 32,
+          "page": "https://status.xero.com"
+        },
+        "zuora": {
+          "provider": "Zuora",
+          "incidents": 195,
+          "naming_api_or_login": 73,
+          "page": "https://zuora.statuspage.io"
+        }
+      },
+      "method": "Each provider's own public status page, where it is hosted on Atlassian Statuspage and publishes a history feed. Scheduled maintenance is left out. An incident is flagged when its title or summary names the API, webhooks, logins, sync, imports, exports or integrations; that flag is a word match and was not checked by a reader. A feed may not list every incident, so counts are a floor. Left out as likely incomplete: four providers for which the status-page study holds more than twice as many incidents, and any page listing fewer than ten incidents in the three years."
+    },
+    "provider_rules": [
+      {
+        "kind": "versions",
+        "provider": "Salesforce",
+        "entries": [
+          "salesforce",
+          "salesforceJWT"
+        ],
+        "text": "Salesforce ships three releases a year. Each API version is supported for at least 3 years, with at least 1 year of notice before it is retired.",
+        "url": "https://developer.salesforce.com/docs/platform/api-rest/guide/api-rest-eol.html",
+        "shown_above": true
+      },
+      {
+        "kind": "versions",
+        "provider": "HubSpot",
+        "entries": [
+          "hubspot"
+        ],
+        "text": "HubSpot ships breaking changes twice a year (March and September). Each API version is supported for at least 18 months.",
+        "url": "https://developers.hubspot.com/changelog/introducing-date-based-api-versioning",
+        "shown_above": true
+      },
+      {
+        "kind": "logins",
+        "provider": "Salesforce",
+        "entries": [
+          "salesforce",
+          "salesforceJWT"
+        ],
+        "text": "A Salesforce refresh token that is not used for 30 days expires, and the connection must be authorised again. Each customer's admin can also set how long refresh tokens last for an app, and can revoke them.",
+        "url": "https://developer.salesforce.com/docs/atlas.en-us.packagingGuide.meta/packagingGuide/secure_code_ac_eca.htm",
+        "shown_above": true
+      },
+      {
+        "kind": "logins",
+        "provider": "HubSpot",
+        "entries": [
+          "hubspot"
+        ],
+        "text": "A HubSpot access token expires after 30 minutes and has to be refreshed. HubSpot's page does not say how long a refresh token lasts or what revokes it.",
+        "url": "https://developers.hubspot.com/docs/api-reference/2026-03/authentication/manage-oauth-tokens",
+        "shown_above": true
+      },
+      {
+        "kind": "versions",
+        "provider": "Shopify",
+        "entries": [
+          "shopify"
+        ],
+        "text": "Shopify releases a new API version every quarter. Each stable version is supported for a minimum of 12 months, with at least nine months of overlap between consecutive versions.",
+        "url": "https://shopify.dev/docs/api/usage/versioning",
+        "shown_above": false
+      },
+      {
+        "kind": "versions",
+        "provider": "GitHub",
+        "entries": [
+          "github"
+        ],
+        "text": "GitHub supports a REST API version for 24 months after a newer version is released.",
+        "url": "https://docs.github.com/en/rest/about-the-rest-api/api-versions",
+        "shown_above": false
+      },
+      {
+        "kind": "versions",
+        "provider": "Klaviyo",
+        "entries": [
+          "klaviyo"
+        ],
+        "text": "A Klaviyo API revision is stable for 1 year after its release, then deprecated. You then have 1 year to upgrade before it is retired.",
+        "url": "https://developers.klaviyo.com/en/docs/api_versioning_and_deprecation_policy",
+        "shown_above": false
+      },
+      {
+        "kind": "versions",
+        "provider": "monday.com",
+        "entries": [
+          "monday"
+        ],
+        "text": "monday.com releases a new API version every quarter and keeps at least three versions running in parallel. Any given version is stable for at least six months.",
+        "url": "https://developer.monday.com/api-reference/docs/api-versioning",
+        "shown_above": false
+      },
+      {
+        "kind": "logins",
+        "provider": "GitHub",
+        "entries": [
+          "github"
+        ],
+        "text": "A GitHub App user access token expires after eight hours and its refresh token after six months.",
+        "url": "https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/refreshing-user-access-tokens",
+        "shown_above": false
+      },
+      {
+        "kind": "logins",
+        "provider": "GitHub",
+        "entries": [
+          "github"
+        ],
+        "text": "GitHub revokes an OAuth token or personal access token that has not been used in one year, and any token pushed to a public repository.",
+        "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation",
+        "shown_above": false
+      },
+      {
+        "kind": "logins",
+        "provider": "Klaviyo",
+        "entries": [
+          "klaviyo"
+        ],
+        "text": "Klaviyo access tokens are valid for 1 hour. A refresh token that is not used for 90 days is revoked.",
+        "url": "https://developers.klaviyo.com/en/docs/set_up_oauth",
+        "shown_above": false
+      },
+      {
+        "kind": "logins",
+        "provider": "Jira (Atlassian)",
+        "entries": [
+          "atlassian"
+        ],
+        "text": "Atlassian uses rotating refresh tokens: each use issues a new one. A refresh token expires after 90 days without use.",
+        "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+        "shown_above": false
+      },
+      {
+        "kind": "logins",
+        "provider": "Zendesk",
+        "entries": [
+          "zendeskSupport",
+          "zendeskChat"
+        ],
+        "text": "A Zendesk refresh token expires after 30 days by default; the period can be changed through the API. An access token's life can be set between 5 minutes and 2 days.",
+        "url": "https://developer.zendesk.com/api-reference/ticketing/oauth/grant_type_tokens/",
+        "shown_above": false
+      },
+      {
+        "kind": "logins",
+        "provider": "Slack",
+        "entries": [
+          "slack",
+          "slackUserScope"
+        ],
+        "text": "Without token rotation a Slack access token never expires. With token rotation it expires every 12 hours and has to be refreshed.",
+        "url": "https://docs.slack.dev/authentication/using-token-rotation",
+        "shown_above": false
+      },
+      {
+        "kind": "logins",
+        "provider": "Shopify",
+        "entries": [
+          "shopify"
+        ],
+        "text": "A Shopify expiring offline access token lasts 1 hour and its refresh token 90 days. A non-expiring offline token has no expiry. An online token expires after 24 hours or when the user logs out.",
+        "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/offline-access-tokens",
+        "shown_above": false
+      },
+      {
+        "kind": "logins",
+        "provider": "Zoom",
+        "entries": [
+          "zoom"
+        ],
+        "text": "Zoom access tokens expire after one hour.",
+        "url": "https://developers.zoom.us/docs/integrations/oauth/",
+        "shown_above": false
+      },
+      {
+        "kind": "logins",
+        "provider": "Pipedrive",
+        "entries": [
+          "pipedrive"
+        ],
+        "text": "A Pipedrive refresh token expires if it is not used for 60 days. Each use resets the 60 days.",
+        "url": "https://pipedrive.readme.io/docs/marketplace-oauth-authorization",
+        "shown_above": false
+      }
+    ],
+    "provider_rules_summary": {
+      "versions": "All six providers held (Salesforce, HubSpot, Shopify, GitHub, Klaviyo, monday.com) retire old API versions on a published schedule. A version is supported for between 6 months (monday.com) and 3 years (Salesforce).",
+      "logins": "Of the ten providers held, seven expire or revoke the long-lived refresh token after a set time or when it goes unused: Salesforce (30 days unused), GitHub (6 months), Klaviyo (90 days unused), Jira (90 days unused), Zendesk (30 days by default), Shopify (90 days, for expiring tokens) and Pipedrive (60 days unused). HubSpot's and Zoom's pages state only that the access token expires (30 minutes; one hour). Slack tokens do not expire unless token rotation is turned on.",
+      "chosen": "How these providers were chosen: Salesforce and HubSpot, plus the providers with the most recorded changes in the open-source record whose policy page could be read by a script on December 8, 2026."
+    }
+  },
+  "work_items": [
+    {
+      "id": "provider-releases",
+      "title": "The provider ships a release or changes its API",
+      "scope": "per system",
+      "applies": "always",
+      "diy": "You watch the provider's release notes, work out what touches your integration, change the code and test it against real accounts.",
+      "with_tooling": "Ampersand changes its connector once and the change reaches every customer on that system. You check whether the objects and fields you use are affected.",
+      "who_label": "ampersand-description",
+      "who_source": "AMP-DOCS"
+    },
+    {
+      "id": "provider-mandates",
+      "title": "The provider sets a deadline (security rules, retiring an old API)",
+      "scope": "per system",
+      "applies": "always",
+      "diy": "You do all of it: the code change, the change to your own app registration with the provider, and telling your end users what they need to do.",
+      "with_tooling": "The work splits three ways. Ampersand makes the code change once. You still change your own app registration and update its credentials in Ampersand. Your end users may still have to approve or reconnect.",
+      "who_label": "reading",
+      "who_source": "SF-ECA",
+      "who_note": "This split is our reading of the Salesforce app change of 2026. Whether end users had to reconnect is not confirmed."
+    },
+    {
+      "id": "provider-incidents",
+      "title": "The provider has an outage or returns errors",
+      "scope": "per system",
+      "applies": "always",
+      "diy": "You need your own monitoring to notice, and someone to decide whether to retry, pause or tell customers.",
+      "with_tooling": "Ampersand's tooling retries and records the errors. Your end users can still be affected while the provider is down, and you decide what to tell them.",
+      "who_label": "ampersand-description",
+      "who_source": "AMP-DOCS"
+    },
+    {
+      "id": "rate-limits",
+      "title": "Rate limits and quotas",
+      "scope": "per end user",
+      "applies": "always",
+      "diy": "You pace calls for each end user's account, back off when the provider throttles, and keep one end user's volume from using up another's allowance.",
+      "with_tooling": "Ampersand's tooling paces and retries calls. A flood of writes from your own product can still use up an end user's allowance.",
+      "who_label": "ampersand-description",
+      "who_source": "AMP-DOCS"
+    },
+    {
+      "id": "logins-break",
+      "title": "An end user's login breaks (token revoked, expired, password changed)",
+      "scope": "per end user",
+      "applies": "always",
+      "diy": "You detect it, stop the syncs that depend on it, and get the end user to reconnect. Getting them to reconnect is the slow part.",
+      "with_tooling": "Ampersand marks the connection as broken and can send you a connection.error notification, if you set up a destination for it. You still get the end user to reconnect, and that is the slow part.",
+      "who_label": "ampersand-description",
+      "who_source": "AMP-OPS-DOCS"
+    },
+    {
+      "id": "reads-fail",
+      "title": "A read fails",
+      "scope": "per end user",
+      "applies": "always",
+      "diy": "You retry, record the failure and decide when a person needs to look.",
+      "with_tooling": "Ampersand's tooling retries and records the failure. You look at the ones that keep failing.",
+      "who_label": "ampersand-description",
+      "who_source": "AMP-DOCS"
+    },
+    {
+      "id": "writes-fail",
+      "title": "A write fails",
+      "scope": "per end user",
+      "applies": "write",
+      "diy": "You record why it failed, decide whether it is safe to retry, and make sure a retry does not write the record twice.",
+      "with_tooling": "Ampersand's tooling records the failure and retries where it can. You decide what your product does with a write that the end user's system rejected.",
+      "who_label": "ampersand-description",
+      "who_source": "AMP-DOCS"
+    },
+    {
+      "id": "sync-stops",
+      "title": "A sync pauses or stops and nobody notices",
+      "scope": "per end user",
+      "applies": "always",
+      "diy": "You build a check that tells you when an end user's data has stopped moving.",
+      "with_tooling": "Ampersand pauses a read schedule when runs keep failing, and can send you a read.schedule.paused notification by webhook or Slack. You set that destination up and act on it; after the end user reconnects, you unpause the reads. It still goes unnoticed in practice (see the count).",
+      "who_label": "ampersand-description",
+      "who_source": "AMP-OPS-DOCS"
+    },
+    {
+      "id": "end-user-changes",
+      "title": "An end user changes a field, a permission or their setup",
+      "scope": "per end user",
+      "applies": "always",
+      "diy": "You detect the change and fix the mapping for that end user.",
+      "with_tooling": "Ampersand's tooling keeps each end user's configuration and detects some of these changes. The fix is shared between you and the tooling.",
+      "who_label": "ampersand-description",
+      "who_source": "AMP-DOCS"
+    },
+    {
+      "id": "webhooks-backfills",
+      "title": "Change notifications (webhooks) and first-time loads of old data",
+      "scope": "per end user",
+      "applies": "always",
+      "diy": "You receive, order and de-duplicate notifications, and load each new end user's history without hitting their limits.",
+      "with_tooling": "Ampersand's tooling delivers change notifications and runs the first load. You handle what arrives.",
+      "who_label": "ampersand-description",
+      "who_source": "AMP-DOCS"
+    },
+    {
+      "id": "help-requests",
+      "title": "Someone asks for help: something is broken, missing, or unclear",
+      "scope": "ongoing",
+      "applies": "always",
+      "diy": "Your end users ask your team, and your team asks your engineers.",
+      "with_tooling": "Your end users still ask your team. Your team asks Ampersand's support for what it cannot answer itself.",
+      "who_label": "reading",
+      "who_source": "SUPPORT"
+    },
+    {
+      "id": "stays-current",
+      "title": "Dependencies, security patches and tooling go out of date",
+      "scope": "per system",
+      "applies": "always",
+      "diy": "You keep each connector's libraries, runtime and build tooling current, apply security patches, and test again after each update. Or you build automation that does it.",
+      "with_tooling": "Ampersand keeps the connector code and its dependencies current. Your side is Ampersand's v1 API, your amp.yaml file and, if you use it, the UI library. An older version of each keeps working; that is Ampersand's own statement and is not on a public docs page.",
+      "who_label": "ampersand-description",
+      "who_source": "AMP-API-DOCS"
+    }
+  ],
+  "stays_with_you": [
+    {
+      "text": "Your product's own logic: which record wins when two systems disagree, and what your product does with the data.",
+      "label": "reading"
+    },
+    {
+      "text": "Registering your own app with the provider. The end user's consent screen shows your name, not Ampersand's.",
+      "label": "ampersand-description",
+      "source": "AMP-APP"
+    },
+    {
+      "text": "Getting an end user to click Allow, or to reconnect when their login breaks.",
+      "label": "reading"
+    },
+    {
+      "text": "Faults in your own configuration, code or data.",
+      "label": "reading"
+    },
+    {
+      "text": "Questions from your own customers.",
+      "label": "reading"
+    }
+  ],
+  "data_path": [
+    {
+      "text": "With Ampersand tooling, your end users' access tokens are held by Ampersand's service, encrypted at rest and refreshed automatically.",
+      "label": "ampersand-description",
+      "source": "AMP-SECURITY"
+    },
+    {
+      "text": "Ampersand says it keeps no copy of your customers' records: it passes them through. Retry data is deleted within 7 days.",
+      "label": "ampersand-description",
+      "source": "AMP-SECURITY"
+    },
+    {
+      "text": "It can be deployed in your own cloud (AWS or Google Cloud) on the enterprise tier. It also runs a US cloud and an EU cloud with EU data residency.",
+      "label": "ampersand-description",
+      "source": "AMP-SECURITY"
+    },
+    {
+      "text": "It states SOC 2 Type II and ISO 27001:2022. Audit reports and its list of sub-processors are in its trust center.",
+      "label": "ampersand-description",
+      "source": "AMP-SECURITY"
+    },
+    {
+      "text": "If your security or legal team does not allow a vendor between you and your end users' systems, ask whether deployment in your own cloud meets that rule. If it does not, that decides the question before any of the work below.",
+      "label": "reading"
+    }
+  ],
+  "catalog_notes": [
+    {
+      "text": "The connector code is public under the MIT licence: https://github.com/amp-labs/connectors. You can read how each connector calls the provider. The server that runs reads, writes and real-time events is a managed service and is not in that repository.",
+      "label": "public",
+      "source": "AMP-REPO"
+    },
+    {
+      "text": "Limit on every source: a scheduled read can run as often as every 10 minutes, not more often. Anything faster needs real-time events, which only some sources have (see the count above).",
+      "label": "ampersand-description",
+      "source": "AMP-READ-DOCS"
+    },
+    {
+      "text": "Limit on every source: read filters support only the equals operator.",
+      "label": "ampersand-description",
+      "source": "AMP-READ-DOCS"
+    },
+    {
+      "text": "Batch write (1 to 100 records in one call) is supported for HubSpot and Salesforce only. HubSpot batch updates always allow partial success, which is a HubSpot limitation.",
+      "label": "ampersand-description",
+      "source": "AMP-WRITE-DOCS"
+    },
+    {
+      "text": "Deleting a record is one record per call. The write-actions page says it is supported for HubSpot and Salesforce; the catalog also flags it on a few other sources. Where the two differ, ask.",
+      "label": "ampersand-description",
+      "source": "AMP-WRITE-DOCS"
+    }
+  ],
+  "not_known": [
+    "The raw monthly counts behind the login rates. The monthly rates and the six-month totals are shown.",
+    "Why logins break. The causes were not analysed.",
+    "Hours of work per event, for either column.",
+    "Anything measured on a self-built, customer-facing integration. No side-by-side build has been run. The open-source connector record is the nearest public evidence, and it is a proxy.",
+    "How much work each open-source change took. The dataset counts changes, not hours.",
+    "How often reads or writes fail, rate limits are hit, end users change their setup, or notifications fail.",
+    "Ampersand's prices. Its pricing page lists none.",
+    "How many days Ampersand keeps operation logs. Its security page says the plan's retention period and gives no number.",
+    "Whether a failed operation can be replayed. The docs describe no replay.",
+    "Measured sizes for any source other than Salesforce and HubSpot. Documented rules are held for a first set of providers only (see provider-rules.csv).",
+    "For sources outside the eight read by hand, the connector notes were taken from the guide page by a script and not checked by a reader.",
+    "Incidents on Salesforce's own status pages. Salesforce publishes status for each instance separately, and it is not in the provider incident file."
+  ],
+  "rules": {
+    "logins-break": [
+      {
+        "systems": [
+          "salesforce"
+        ],
+        "text": "Salesforce: a refresh token that is not used for 30 days expires, and the connection must be authorised again. The 30 days restart when the refresh token is used, not when the app calls Salesforce. Rollout to production orgs started on November 4, 2026.",
+        "source": "SF-IDLE"
+      },
+      {
+        "systems": [
+          "salesforce"
+        ],
+        "text": "Salesforce: each customer's admin sets how long refresh tokens last for an app, and can revoke them.",
+        "source": "SF-ECA"
+      },
+      {
+        "systems": [
+          "hubspot"
+        ],
+        "text": "HubSpot: an access token expires after 30 minutes, so every connection must refresh about 48 times a day (24 hours / 30 minutes). HubSpot's page does not say how long a refresh token lasts or what revokes it.",
+        "source": "HS-TOKENS"
+      }
+    ],
+    "rate-limits": [
+      {
+        "systems": [
+          "salesforce"
+        ],
+        "text": "Salesforce: each customer's org has a total number of API requests per 24 hours, shared by every integration that customer runs. Over the limit, calls fail with REQUEST_LIMIT_EXCEEDED until usage drops. Production orgs also allow only 25 long-running requests at once.",
+        "source": "SF-LIMITS"
+      },
+      {
+        "systems": [
+          "salesforce"
+        ],
+        "text": "Salesforce: on Enterprise Edition the daily allowance starts at 100,000 requests and grows with the customer's licences.",
+        "source": "SF-LIMITS-BLOG"
+      },
+      {
+        "systems": [
+          "hubspot"
+        ],
+        "text": "HubSpot: an app distributed publicly gets 110 requests per 10 seconds for each account that installs it. For private apps the burst limit is per app and a daily limit is shared across all apps in the account. Over a limit, every following call gets a 429 error.",
+        "source": "HS-LIMITS"
+      }
+    ],
+    "writes-fail": [
+      {
+        "systems": [
+          "hubspot"
+        ],
+        "text": "HubSpot: error responses should not exceed 5% of an app's daily requests, and an app listed in HubSpot's marketplace must stay under that to be certified.",
+        "source": "HS-LIMITS"
+      }
+    ]
+  },
+  "vendor_questions_intro": "Put these to every option, including this one and including your own build. Each comes from the work listed above. Ampersand's public answer is given with a link; check it, then ask the others the same thing.",
+  "vendor_questions": [
+    {
+      "question": "Where do my end users' tokens and records go, and can the tool run in my own cloud?",
+      "why": "A vendor between you and your customers' systems is a question for their security teams on every deal.",
+      "answer": "Tokens are held by Ampersand, encrypted. Records pass through and are not kept. It can be deployed in your own AWS or Google Cloud account on the enterprise tier.",
+      "source": "AMP-SECURITY"
+    },
+    {
+      "question": "Is the unit of the tool the end user, with each one's setup, limits and logs kept apart?",
+      "why": "{per_end_user} of the {total} work items above happen per end user: their login, their limits, their fields, their failures. A tool built around one shared connection leaves that work to you.",
+      "answer": "Ampersand says every customer of yours gets its own installation configuration, holding that customer's field mappings, sync preferences, filters and backfill settings.",
+      "source": "AMP-TENANT"
+    },
+    {
+      "question": "Does it read and write each end user's custom fields and custom objects?",
+      "why": "End users change fields and add their own. A fixed shared data model hides them.",
+      "answer": "Ampersand says field mappings are declared per object and per customer, and that the configuration handles custom fields.",
+      "source": "AMP-TENANT"
+    },
+    {
+      "question": "How do changes arrive in real time, and what does that need in each end user's Salesforce?",
+      "why": "Code or a package installed in every customer's Salesforce is one more thing for their admin to approve and for you to maintain.",
+      "answer": "Ampersand uses Salesforce Change Data Capture, set up by configuration. Its docs list no Apex code to install. What the end user does, from Ampersand's docs: (1) installs your packaged app in their Salesforce before connecting, which Salesforce requires (https://docs.ampersand.ai/provider-guides/salesforce); (2) connects as a Salesforce user with three system permissions: Modify Metadata Through Metadata API Functions, Customize Application, and View Setup and Configuration (https://docs.ampersand.ai/customer-guides/salesforce). Ampersand then selects the objects for change capture itself; the end user's admin does not switch it on. That sentence is Ampersand's own statement and is not on a public page. A Salesforce limit applies to anyone who uses change capture: by default an org allows it on five objects, and objects the end user has already selected count toward the five. Past that, the end user buys Salesforce's add-on licence or you use scheduled reads (https://docs.ampersand.ai/troubleshooting-guides/salesforce). A new subscription can take 10 to 30 minutes to start delivering (https://docs.ampersand.ai/subscribe-actions). An Ampersand blog post says changes then arrive typically within a second or two; the docs give no delivery-time figure.",
+      "source": "AMP-SF-DOCS"
+    },
+    {
+      "question": "Is it priced per connected customer, or by use?",
+      "why": "A price per connected customer rises with every customer you win.",
+      "answer": "Ampersand measures usage in actions: read, write, subscribe, search and proxy. Its pricing page names no charge per connected customer. It lists no prices; plans are quoted. Tier prices you may find on older posts or third-party pages are out of date: the pricing page is the current source.",
+      "source": "AMP-PRICING"
+    },
+    {
+      "question": "Can I leave?",
+      "why": "If you switch tools, every end user reconnecting is the cost.",
+      "answer": "Ampersand says you can read your end users' tokens by API and take them with you, so they do not have to reconnect.",
+      "source": "AMP-SECURITY"
+    },
+    {
+      "question": "What is open source, and can I run it myself?",
+      "why": "If the vendor changes course, what you can read, fork and run yourself is what you keep.",
+      "answer": "The connector library is public under the MIT licence (https://github.com/amp-labs/connectors/blob/main/LICENSE), and the catalog this tool copies is generated from it. The repository's README calls the embeddable UI components open source. The server that keeps each customer's configuration and makes the calls is described there as a managed service; its code is not in that repository. Running it yourself means deployment in your own AWS or Google Cloud account, which Ampersand offers on the enterprise tier (https://www.ampersand.ai/security).",
+      "source": "AMP-REPO"
+    },
+    {
+      "question": "When one end user's sync fails, who can see why, and how?",
+      "why": "Requests for help are on the work list above. If only an engineer can find the cause, every request reaches engineering.",
+      "answer": "From Ampersand's docs: it sends notifications to a webhook, Slack, Kinesis or S3 for failed backfills and triggered reads, paused read schedules, connection errors and failed deliveries (https://docs.ampersand.ai/notifications/overview). By API, operations are listed per installation, each with a status of success, failure or in progress (https://docs.ampersand.ai/reference/operation/list-operations), and each operation has logs that carry the provider's error (https://docs.ampersand.ai/reference/operation/list-logs-for-an-operation). Failed asynchronous writes are retried for 1 hour by default, up to 48 hours if you set it (https://docs.ampersand.ai/troubleshooting-guides/general). Ampersand says its dashboard shows the same per end user (time spent, timestamps, messages, action type, objects touched, last status), with filters by status, object and action and a search, so a support person can look without an engineer. That sentence is Ampersand's own statement and is not on a public docs page. Not stated: how many days logs are kept (the security page says the plan's retention period), and whether a failed operation can be replayed.",
+      "source": "AMP-OPS-DOCS"
+    }
+  ],
+  "connector_meanings": {
+    "no_subscribe": "No real-time events from this connector. Changes arrive on scheduled reads, or you build real-time yourself.",
+    "proxy_only": "Login and proxy only. Ampersand manages the login and passes your calls through. You write the reads and writes yourself.",
+    "no_guide": "No guide page was found for this source, so objects and limits are not listed here.",
+    "no_actions": "The catalog lists this source with no supported actions. Ask Ampersand what it offers for it."
+  },
+  "connector_notes": {
+    "salesforce": [
+      "Read includes full historic backfill, incremental read and filters. Write includes batch write, bulk write and delete.",
+      "Real-time events cover ten named standard objects (Account, Campaign, Case, Contact, Event, Lead, Opportunity, Product, Task, User) and all custom objects. Other standard objects only where Salesforce itself supports change capture.",
+      "Standard and custom fields are supported on these objects.",
+      "Your end users install your packaged External Client App in their Salesforce before connecting. The guide says Salesforce requires this. For real-time events the Salesforce user who connects needs three system permissions: Modify Metadata Through Metadata API Functions, Customize Application, and View Setup and Configuration (https://docs.ampersand.ai/customer-guides/salesforce). The docs list no Apex code and no step where the end user's admin switches on change capture; Ampersand says it selects the objects itself.",
+      "Salesforce allows change capture on five objects per org by default, counting any the end user has already selected. Past that the end user needs Salesforce's add-on licence (https://docs.ampersand.ai/troubleshooting-guides/salesforce). A new real-time subscription can take 10 to 30 minutes to start delivering (https://docs.ampersand.ai/subscribe-actions).",
+      "A second module, Account Engagement, supports read and write, not real-time."
+    ],
+    "hubspot": [
+      "Read includes full historic backfill, incremental reads and filters. Real-time events need a webhook set up in your HubSpot app.",
+      "Standard and custom CRM objects, with custom fields, can be read and written. Lists, users and owners, and the marketing, conversation, communication and scheduler objects are read only. Lists have no incremental read.",
+      "Write includes batch write (create and update, up to 100 records a call) and delete. The guide page calls this bulk write. The catalog marks bulk write jobs as not supported and batch write as supported, so read the guide's wording as batch write.",
+      "A new HubSpot project app is limited to 25 installs until it is listed on HubSpot's marketplace. This is HubSpot's rule and applies however you build."
+    ],
+    "google": [
+      "Two modules: Calendar and Gmail.",
+      "Calendar: incremental read only for Events; every other object is read in full on each scheduled run. Events backfill is capped at 28 days, a limit of Google's API. Real-time events for Events only.",
+      "Gmail: incremental read only for Drafts, Messages and Threads; other objects are read in full on each run. Real-time events for Messages only, and you set up a Google Pub/Sub topic for them.",
+      "For Gmail real-time events, one mailbox can be connected to only one installation per project."
+    ],
+    "microsoft": [
+      "Covers Microsoft Graph: Outlook, Teams, OneDrive, SharePoint and OneNote.",
+      "Read includes full historic backfill and incremental read. Write, real-time events and proxy are supported.",
+      "Which objects support which action is in a table on the guide page; it is not copied here."
+    ],
+    "slack": [
+      "Two connectors: a bot connector (slack) and a user connector (slackUserScope). Both support read with backfill and incremental read, write, real-time events and proxy.",
+      "Which objects each connector supports is in a table on the guide page; it is not copied here."
+    ],
+    "gong": [
+      "Users, Workspaces and Flows: full read only, no incremental read.",
+      "Calls and Transcripts: incremental read is in private preview; you ask Ampersand's support to turn it on.",
+      "Write: Calls only. Real-time events: new calls only, and they need extra setup.",
+      "Gong itself takes up to 1 hour to make a call available after it ends, and up to 24 hours for a transcript. That delay applies however you build."
+    ],
+    "netsuite": [
+      "Read includes full historic backfill and incremental read. Write and proxy are supported.",
+      "Two modules: SuiteQL, which is read only and covers nearly all records in NetSuite's record browser; and the REST API, which reads and writes.",
+      "A third module, a RESTlet installed in your end user's NetSuite for deeper access, is in private preview."
+    ],
+    "dynamicsCRM": [
+      "Read includes full historic backfill. Incremental read is not supported: every scheduled read is a full read.",
+      "Write and proxy are supported.",
+      "All objects in the Sales, Customer Service and Field Service modules, and Dataverse tables, can be read and written."
+    ]
+  },
+  "dataset_caution": "The providers held in the public datasets are mostly large ones that publish their rules and incidents. For a provider that publishes less, this tool has no evidence either way. A lack of published incidents or rules is not evidence that the work is smaller."
+}

@@ -1,0 +1,3242 @@
+{
+ "read": "2026-12-08",
+ "method": "Each line is a bullet, table count or sentence taken from the guide page by a script and cleaned of links. Sentences are kept when they state a limit or a requirement. Up to eight are shown; the guide has the rest.",
+ "entries": {
+  "aWeber": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.aweber.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/aweber"
+  },
+  "accuLynx": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is only supported for jobs, jobs/history, jobs/custom-fields, contacts/custom-fields, estimates/sections, and company-settings/custom-fields.",
+    "Write Actions.",
+    "Subscribe Actions. Ampersand creates and updates the AccuLynx webhook subscription on your behalf when the customer installs your integration — no manual webhook setup is required in the AccuLynx UI. Please see subscribe actions events for an overview of which AccuLynx webhook topics are included.",
+    "Proxy Actions, using the base URL https://api.acculynx.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is only supported for jobs, jobs/history, jobs/custom-fields, contacts/custom-fields, estimates/sections, and company-settings/custom-fields.",
+    "Ampersand creates and updates the AccuLynx webhook subscription on your behalf when the customer installs your integration — no manual webhook setup is required in the AccuLynx UI.",
+    "Writes are limited by AccuLynx's API:",
+    "Create-only: jobs, contacts, and their nested write endpoints (except custom-fields) — AccuLynx has no update endpoints for these records.",
+    "Update-only: contacts/custom-fields and jobs/custom-fields — you can change a custom field's value, but cannot create, update, or delete the field definitions themselves.",
+    "Only Queued or Sync statuses are shown."
+   ],
+   "notes_found": 6,
+   "guide": "https://docs.ampersand.ai/provider-guides/accuLynx"
+  },
+  "acuityScheduling": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental reading is only supported for appointments, availability/classes, blocks. For all other objects, a full read of the Acuity Scheduling instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://acuityscheduling.com."
+   ],
+   "objects": 16,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental reading is only supported for appointments, availability/classes, blocks."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/acuityScheduling"
+  },
+  "aha": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported only for audits, historical_audits, ideas/endorsements and ideas currently. For all other objects, a full read of the Aha! instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://{{.workspace}}.aha.io/api."
+   ],
+   "objects": 29,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported only for audits, historical_audits, ideas/endorsements and ideas currently."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/aha"
+  },
+  "aircall": {
+   "actions": [
+    "Read Action, including full historic backfill. Incremental read is supported for Contact, User, Number, and Call. Note that for Team and Tag, a full read of the Aircall instance will be done for each scheduled read.",
+    "Write Action.",
+    "Proxy Action, using the base URL https://api.aircall.io."
+   ],
+   "objects": 6,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Note that for Team and Tag, a full read of the Aircall instance will be done for each scheduled read."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/aircall"
+  },
+  "airtable": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.airtable.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/airtable"
+  },
+  "amplemarket": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.amplemarket.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://api.amplemarket.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/amplemarket"
+  },
+  "amplitude": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Amplitude instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://amplitude.com."
+   ],
+   "objects": 12,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Amplitude instance will be done for each scheduled read."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/amplitude"
+  },
+  "anthropic": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.anthropic.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://api.anthropic.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/anthropic"
+  },
+  "apollo": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported for contacts and accounts only. For all other objects, a full read of the Apollo instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.apollo.io."
+   ],
+   "objects": 15,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported for contacts and accounts only.",
+    "Note: Due to limitations in the Apollo API, Ampersand can read a maximum of 50,000 records each time for Accounts, Contacts, or Tasks."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/apollo"
+  },
+  "asana": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Asana instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://app.asana.com/api."
+   ],
+   "objects": 15,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Asana instance will be done for each scheduled read.",
+    "access_requests (write only)",
+    "custom_fields (write only)",
+    "organization_exports (write only)",
+    "status_updates (write only)"
+   ],
+   "notes_found": 5,
+   "guide": "https://docs.ampersand.ai/provider-guides/asana"
+  },
+  "ashby": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported only for application, applicationFeedback and interviewSchedule currently. For all other objects, a full read of the Ashby instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.ashbyhq.com."
+   ],
+   "objects": 32,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported only for application, applicationFeedback and interviewSchedule currently."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/ashby"
+  },
+  "atlassian": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.atlassian.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "You need to define the necessary permissions for your Atlassian app by selecting and adding required scopes, to allow Ampersand to access data effectively.",
+    "You can limit the access to only the specific scopes needed for your application."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/atlassian"
+  },
+  "attio": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions.",
+    "Subscribe Actions. Ampersand creates and manages the Attio webhook subscription on your behalf when the customer installs your integration — no manual webhook setup is required in the Attio UI.",
+    "Proxy Actions, using the base URL https://api.attio.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Ampersand creates and manages the Attio webhook subscription on your behalf when the customer installs your integration — no manual webhook setup is required in the Attio UI.",
+    "\\* WorkspaceMembers only supports create events for subscriptions.",
+    "Core objects are subscribed through object-specific events: Notes, Tasks, and Lists support create, update, and delete; WorkspaceMembers supports create only.",
+    "Note that Lists events fire on the list object itself (a list being created, updated, or deleted) — not on records being added to or removed from a list.",
+    "Standard objects must be activated.",
+    "Attio delivers record.* events only for objects that are active in the workspace.",
+    "People, Companies, and Deals are active by default; Users and Workspaces are optional standard objects that must be enabled under Workspace settings → Objects before they can be subscribed to.",
+    "Watched fields are not supported."
+   ],
+   "notes_found": 10,
+   "guide": "https://docs.ampersand.ai/provider-guides/attio"
+  },
+  "avoma": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.avoma.com."
+   ],
+   "objects": 13,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/avoma"
+  },
+  "aws": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the AWS instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, unsupported."
+   ],
+   "objects": 18,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the AWS instance will be done for each scheduled read."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/aws"
+  },
+  "basecamp": {
+   "actions": [
+    "Proxy Actions, using the base URL https://3.basecampapi.com/{{.workspace}}."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Use the Basecamp connector for Proxy Actions only, registering an OAuth app in 37signals Launchpad and collecting the customer Basecamp account ID.",
+    "Basecamp is supported through Proxy Actions only."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/basecamp"
+  },
+  "bentley": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental reading is only supported for contextcapture/jobs, reality-analysis/jobs, and realityconversion/jobs. For all other objects, a full read of the Bentley instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.bentley.com."
+   ],
+   "objects": 53,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental reading is only supported for contextcapture/jobs, reality-analysis/jobs, and realityconversion/jobs."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/bentley"
+  },
+  "bigquery": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Proxy Actions, using the base URL https://bigquery.googleapis.com."
+   ],
+   "objects": 1,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "All columns, subject to the field limit per read operation.",
+    "Maximum fields per read: 7.",
+    "Timestamp column required: Every table you read must have a TIMESTAMP or DATETIME column for incremental reads and backfill windowing.",
+    "Please note that this connector's base URL is https://bigquery.googleapis.com.",
+    "The BigQuery customer guide is a guide that can be shared with your customers to help them set up a service account and provide the required credentials."
+   ],
+   "notes_found": 5,
+   "guide": "https://docs.ampersand.ai/provider-guides/bigquery"
+  },
+  "bird": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.bird.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://api.bird.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/bird"
+  },
+  "bitbucket": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported for repositories only. For all other objects, a full read of the Bitbucket instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.bitbucket.org."
+   ],
+   "objects": 12,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported for repositories only."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/bitbucket"
+  },
+  "blackbaud": {
+   "actions": [
+    "Read Actions. Please note pagination is not supported because the functionality of getting the next page is missed by the blackbaud engineering team. The team has acknowledged this gap and plans to address it in a future service pack release.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.sky.blackbaud.com."
+   ],
+   "objects": 64,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note pagination is not supported because the functionality of getting the next page is missed by the blackbaud engineering team."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/blackbaud"
+  },
+  "blueshift": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Blueshift instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.getblueshift.com/api."
+   ],
+   "objects": 13,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Blueshift instance will be done for each scheduled read.",
+    "custom_user_lists/create (write only)",
+    "segments/list (read only)",
+    "tag_contexts/list (read only)",
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that this connector's base URL is https://api.getblueshift.com/api."
+   ],
+   "notes_found": 6,
+   "guide": "https://docs.ampersand.ai/provider-guides/blueshift"
+  },
+  "blueshiftEU": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.eu.getblueshift.com/api."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that this connector's base URL is https://api.eu.getblueshift.com/api."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/blueshiftEU"
+  },
+  "box": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.box.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/box"
+  },
+  "braintree": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported for customers, transactions, refunds, disputes, verifications, and payments objects.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://payments.sandbox.braintree-api.com/graphql."
+   ],
+   "objects": 13,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported for customers, transactions, refunds, disputes, verifications, and payments objects.",
+    "Note: Make sure you're using the correct environment (Sandbox or Production) credentials."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/braintree"
+  },
+  "braze": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read for contacts only.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://rest.{{.restInstanceId}}.braze.com."
+   ],
+   "objects": 57,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/braze"
+  },
+  "breakcold": {
+   "actions": [
+    "Read Actions, including full historic backfill.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.breakcold.com/rest."
+   ],
+   "objects": 16,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/breakcold"
+  },
+  "breezy": {
+   "actions": [
+    "Read Actions, including full historic backfill. Incremental read is supported for positions only. For all other objects, a full read will be done on each scheduled read.",
+    "Write Actions (create/update) for positions only.",
+    "Proxy Actions, using the base URL https://api.breezy.hr.",
+    "Subscribe Actions are not currently supported."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Incremental read is supported for positions only.",
+    "The positions Read object returns published job postings only.",
+    "Until published, the job will not appear in Read webhooks.",
+    "Publish is intentional — Breezy does not support unpublishing.",
+    "Incremental read: Incremental read is supported for positions only (filtered by updated_date).",
+    "Scheduled reads emit only positions updated since the last sync.",
+    "API key expiry: Breezy access tokens from /v3/signin expire after approximately 30 days."
+   ],
+   "notes_found": 7,
+   "guide": "https://docs.ampersand.ai/provider-guides/breezy"
+  },
+  "brevo": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Brevo instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.brevo.com."
+   ],
+   "objects": 46,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Brevo instance will be done for each scheduled read.",
+    "categories/batch (write only)",
+    "companies/import (write only)",
+    "companies/attributes (read only)",
+    "conversations/agentOnlinePing (write only)",
+    "conversations/messages (write only)",
+    "conversations/pushedMessages (write only)",
+    "contacts/doubleOptinConfirmation (write only)"
+   ],
+   "notes_found": 27,
+   "guide": "https://docs.ampersand.ai/provider-guides/brevo"
+  },
+  "bynder": {
+   "actions": [
+    "Proxy Actions, using the base URL https://{{.workspace}}.bynder.com/api."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/bynder"
+  },
+  "calendly": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read for event_types only.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.calendly.com."
+   ],
+   "objects": 17,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/calendly"
+  },
+  "callRail": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the CallRail instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.callrail.com.",
+    "Subscribe Actions are not currently supported."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the CallRail instance will be done for each scheduled read.",
+    "Note that CallRail paths include the account ID, for example GET /v3/a/{account_id}/calls.json."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/callRail"
+  },
+  "campaignMonitor": {
+   "actions": [
+    "Read Actions, including full historic backfill",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.createsend.com."
+   ],
+   "objects": 2,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/campaignMonitor"
+  },
+  "capsule": {
+   "actions": [
+    "Write Actions.",
+    "Read Actions, including full historic backfill and incremental read.",
+    "Proxy Actions, using the base URL https://api.capsulecrm.com/api."
+   ],
+   "objects": 16,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/capsule"
+  },
+  "chargeOver": {
+   "actions": [
+    "Proxy Actions, using the base URL https://{{.domain}}.chargeover.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that this connector's base URL is https://{{.domain}}.chargeover.com."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/chargeOver"
+  },
+  "chargebee": {
+   "actions": [
+    "Read Actions, including full historic backfill.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://{{.workspace}}.chargebee.com/api."
+   ],
+   "objects": 71,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that this connector's base URL is https://{{.site}}.chargebee.com/api."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/chargebee"
+  },
+  "chartMogul": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.chartmogul.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that this connector's base URL is https://api.chartmogul.com."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/chartMogul"
+  },
+  "chilipiper": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Chilipiper instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://fire.chilipiper.com."
+   ],
+   "objects": 12,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Chilipiper instance will be done for each scheduled read."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/chilipiper"
+  },
+  "chorus": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported for emails and scorecards only. For all other objects, a full read of the Chorus instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://chorus.ai."
+   ],
+   "objects": 15,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported for emails and scorecards only."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/chorus"
+  },
+  "circleback": {
+   "actions": [
+    "Read Actions, including full historic backfill. Incremental reading is supported for the objects listed below. For all other objects, a full read of the Circleback instance will be done per scheduled read.",
+    "Proxy Actions, using the base URL https://circleback.ai/api."
+   ],
+   "objects": 5,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "The connector reads what that user can access in Circleback, including every meeting they can access, not only the meetings they own.",
+    "Circleback's recordingUrl is valid for 24 hours, and is only set when the consumer has enabled saving meeting recordings.",
+    "The connector reads action items assigned to anyone, not only the connected user, both pending (PENDING) and done (DONE)."
+   ],
+   "notes_found": 3,
+   "guide": "https://docs.ampersand.ai/provider-guides/circleback"
+  },
+  "clari": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.clari.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://api.clari.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/clari"
+  },
+  "clariCopilot": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported only for calls, currently. For all other objects, a full read of the Clari Copilot instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://rest-api.copilot.clari.com."
+   ],
+   "objects": 8,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported only for calls, currently.",
+    "However, this timestamp only updates when the call's status changes, not when other fields (like name, email, etc.) are modified.",
+    "Start making Proxy Calls, and Ampersand will automatically attach both required authentication headers supplied by the customer.",
+    "Please note that this connector's base URL is https://rest-api.copilot.clari.com."
+   ],
+   "notes_found": 4,
+   "guide": "https://docs.ampersand.ai/provider-guides/clariCopilot"
+  },
+  "clarify": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read for all supported objects.",
+    "Proxy Actions, using the base URL https://api.clarify.ai."
+   ],
+   "objects": 6,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "They are filled in only when the API key's user can see that meeting; the meeting's _has_access field says whether they can.",
+    "A personal key can see everything its creator can; a workspace key sees only public workspace data."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/clarify"
+  },
+  "clickup": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the ClickUp instance will be done for each scheduled read.",
+    "Proxy Actions, using the base URL https://api.clickup.com."
+   ],
+   "objects": 1,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/clickup"
+  },
+  "close": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read support is available in Leads, Contacts and Opportunities objects only.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.close.com/api."
+   ],
+   "objects": 46,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read support is available in Leads, Contacts and Opportunities objects only."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/close"
+  },
+  "cloudTalk": {
+   "actions": [
+    "Read Action, including full historic backfill. Incremental read is supported only for Calls and Activities. Note that for all other objects, a full read of the CloudTalk instance will be done for each scheduled read.",
+    "Write Action.",
+    "Proxy Action, using the base URL https://my.cloudtalk.io/api."
+   ],
+   "objects": 10,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Incremental read is supported only for Calls and Activities.",
+    "Note that for all other objects, a full read of the CloudTalk instance will be done for each scheduled read."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/cloudtalk"
+  },
+  "coda": {
+   "actions": [
+    "Proxy Actions, using the base URL https://coda.io/apis."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://coda.io/apis."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/coda"
+  },
+  "connectWise": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read. Please note that incremental read is unreliable due to ConnectWise API limitations. You may get more data than what is within the time range.",
+    "Subscribe Actions.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://{{.region}}.myconnectwise.net."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is unreliable due to ConnectWise API limitations.",
+    "(Requires ConnectWise Developer Network account)",
+    "When performing an update, record.id must also be provided so the connector can resolve which record to patch.",
+    "You only need to include the custom fields you want to set or change.",
+    "Only the default item of each category is exposed.",
+    "If a contact has several emails, only the one marked as default appears in AMPERSAND-defaultEmail.",
+    "You only need them when a contact has more than one email, phone, or fax and you want to target a specific one.",
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth."
+   ],
+   "notes_found": 9,
+   "guide": "https://docs.ampersand.ai/provider-guides/connectWise"
+  },
+  "constantContact": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Constant Contact instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.cc.email.",
+    "account_emails",
+    "activities (read only)",
+    "contact_lists",
+    "contact_tags",
+    "contacts"
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Constant Contact instance will be done for each scheduled read."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/constantContact"
+  },
+  "copper": {
+   "actions": [
+    "Write Actions.",
+    "Read Actions, including full historic backfill and incremental read.",
+    "Proxy Actions, using the base URL https://api.copper.com/developer_api."
+   ],
+   "objects": 16,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/copper"
+  },
+  "coupa": {
+   "actions": [
+    "Proxy Actions, using the base URL https://{{.workspace}}."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://{{.workspace}}, where workspace is your Coupa instance domain (e.g., mycompany.coupahost.com)."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/coupa"
+  },
+  "crunchbase": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.crunchbase.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://api.crunchbase.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/crunchbase"
+  },
+  "customerJourneysApp": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Customer Journeys App instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.customer.io.",
+    "activities (read)",
+    "broadcasts (read)",
+    "collections (read,create,update)",
+    "exports (read)",
+    "messages (read)"
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Customer Journeys App instance will be done for each scheduled read.",
+    "Please note that this connector's base URL is https://api.customer.io."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/customerJourneysApp"
+  },
+  "customerJourneysTrack": {
+   "actions": [
+    "Proxy Actions, using the base URL https://track.customer.io."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that this connector's base URL is https://track.customer.io."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/customerJourneysTrack"
+  },
+  "delighted": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.delighted.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that this connector's base URL is https://api.delighted.com."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/delighted"
+  },
+  "devrev": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.devrev.ai."
+   ],
+   "objects": 45,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/devrev"
+  },
+  "discord": {
+   "actions": [
+    "Proxy Actions, using the base URL https://discord.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/discord"
+  },
+  "discourse": {
+   "actions": [
+    "Proxy Actions, using the base URL https://{{.workspace}}, where workspace is your Discourse-hosted domain."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://{{.workspace}}."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/discourse"
+  },
+  "dixa": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Dixa instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://dev.dixa.io."
+   ],
+   "objects": 22,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Dixa instance will be done for each scheduled read."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/dixa"
+  },
+  "docusign": {
+   "actions": [
+    "Proxy Actions, using the base URL https://{{.server}}.docusign.net."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/docusign"
+  },
+  "domo": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.domo.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/domo"
+  },
+  "dovetail": {
+   "actions": [
+    "Proxy Actions, using the base URL https://dovetail.com/api."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Dovetail is supported through Proxy Actions only.",
+    "Create a manifest file using the proxy-only example."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/dovetail"
+  },
+  "drift": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Drift instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://driftapi.com."
+   ],
+   "objects": 15,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Drift instance will be done for each scheduled read."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/drift"
+  },
+  "drip": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.getdrip.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/drip"
+  },
+  "dropbox": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.dropboxapi.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/dropbox"
+  },
+  "dropboxSign": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Dropbox Sign instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.hellosign.com."
+   ],
+   "objects": 15,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/dropboxsign"
+  },
+  "dynamicsBusinessCentral": {
+   "actions": [
+    "Write Actions.",
+    "Read Actions, including full historic backfill and incremental read.",
+    "Proxy Actions, using the base URL https://api.businesscentral.dynamics.com."
+   ],
+   "objects": 19,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/dynamicsBusinessCentral"
+  },
+  "dynamicsCRM": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the DynamicsCRM instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://{{.workspace}}.api.crm.dynamics.com/api/data."
+   ],
+   "objects": 14,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the DynamicsCRM instance will be done for each scheduled read.",
+    "catalogs (read-only fields, write-only fields)",
+    "contacts (read-only fields, writable fields)",
+    "discounts (read-only fields, writable fields)",
+    "goal (read-only fields, writable fields)",
+    "leads (read-only fields, writable fields)",
+    "lists (Marketing list read-only fields, writable fields)",
+    "msdyn_aitemplates (read-only fields, write-only fields)"
+   ],
+   "notes_found": 12,
+   "guide": "https://docs.ampersand.ai/provider-guides/dynamicsCRM"
+  },
+  "emailBison": {
+   "actions": [
+    "Proxy Actions, using the base URL https://{{.workspace}}/api."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://{{.workspace}}/api."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/emailBison"
+  },
+  "fathom": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported only for meetings currently. For all other objects, a full read of the Fathom instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.fathom.ai."
+   ],
+   "objects": 4,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported only for meetings currently."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/fathom"
+  },
+  "figma": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.figma.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/figma"
+  },
+  "fireflies": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported for transcripts and analytics objects.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.fireflies.ai."
+   ],
+   "objects": 13,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported for transcripts and analytics objects."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/fireflies"
+  },
+  "flatfile": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental reading is only supported for events. For all other objects, a full read of the Flatfile instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.x.flatfile.com."
+   ],
+   "objects": 20,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental reading is only supported for events."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/flatfile"
+  },
+  "formstack": {
+   "actions": [
+    "Proxy Actions, using the base URL https://www.formstack.com/api."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/formstack"
+  },
+  "fourFour": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental reading is only supported for Insights, Topics, TopicModels, Chats, ChatMessages, Accounts, Contacts, Cases, Calls, Owners, Opportunities, Leads, Objects, TrackerProjects, TrackerIssues, and TrackerComments. For all other objects, a full read of the Four/Four instance will be done per scheduled read.",
+    "Proxy Actions, using the base URL https://fourfour.ai."
+   ],
+   "objects": 21,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental reading is only supported for Insights, Topics, TopicModels, Chats, ChatMessages, Accounts, Contacts, Cases, Calls, Owners, Opportunities, Leads, Objects, TrackerProjects, TrackerIssues, and TrackerComments."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/fourFour"
+  },
+  "freshchat": {
+   "actions": [
+    "Proxy Actions, using the base URL https://{{.workspace}}.freshchat.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://{{.workspace}}.freshchat.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/freshchat"
+  },
+  "freshdesk": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported only for companies, tickets and contacts currently. For all other objects, a full read of the Freshdesk instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://{{.workspace}}.freshdesk.com."
+   ],
+   "objects": 35,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported only for companies, tickets and contacts currently.",
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that this connector's base URL is https://{{.workspace}}.freshdesk.com."
+   ],
+   "notes_found": 3,
+   "guide": "https://docs.ampersand.ai/provider-guides/freshdesk"
+  },
+  "front": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read for contacts only.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api2.frontapp.com."
+   ],
+   "objects": 32,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/front"
+  },
+  "g2": {
+   "actions": [
+    "Proxy Actions, using the base URL https://data.g2.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://data.g2.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/g2"
+  },
+  "geckoboard": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.geckoboard.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that this connector's base URL is https://api.geckoboard.com."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/geckoboard"
+  },
+  "getResponse": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions (create/update).",
+    "Proxy Actions, using the base URL https://api.getresponse.com.",
+    "Subscribe Actions are not currently supported."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "contacts: Must be associated with an existing campaign on creation (a campaignId is required).",
+    "This connector uses OAuth 2.0 (Authorization Code), which means that you must set up a Provider App before getting started."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/getResponse"
+  },
+  "github": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported only for gists, gists/starred, issues, gists/public, repos and user/issues currently. For all other objects, a full read of the Github instance will be done per scheduled read.",
+    "Write Actions",
+    "Proxy Actions, using the base URL https://api.github.com"
+   ],
+   "objects": 42,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported only for gists, gists/starred, issues, gists/public, repos and user/issues currently."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/github"
+  },
+  "gitlab": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read for most of the supported objects.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://gitlab.com."
+   ],
+   "objects": 77,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/gitlab"
+  },
+  "goTo": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read for historicalMeetings, webinars, and sessions. For all other objects, a full read of the GoTo instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.getgo.com."
+   ],
+   "objects": 27,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/goTo"
+  },
+  "gong": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.gong.io.",
+    "Read Actions",
+    "Subscribe Actions. Please note that special set up is needed for Gong."
+   ],
+   "objects": 5,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that special set up is needed for Gong.",
+    "Calls are available through Read and Subscribe Actions after they have finished processing in Gong, which may take up to 1 hour after a call ends.",
+    "Transcripts may not be available for up to 24 hours after a call ends."
+   ],
+   "notes_found": 3,
+   "guide": "https://docs.ampersand.ai/provider-guides/gong"
+  },
+  "google": {
+   "actions": [
+    "Proxy Actions, using the base URL https://www.googleapis.com.",
+    "Read Actions, including historical backfill. Please note that incremental",
+    "Subscribe Actions for the events object — see Calendar Subscribe Actions.",
+    "Write Actions.",
+    "Read Actions, including historical backfill. Please note that incremental read and pagination",
+    "Subscribe Actions for the messages object. Please note that special set up is needed for Gmail.",
+    "Write Actions."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental",
+    "read is only supported for the Calendar Events object; otherwise, a full read of the Google instance will be performed for each scheduled run.",
+    "Important Note on Events Backfill: The events object has a 28-day cap for historic backfill and does not support full history, due to limitations in the Google API.",
+    "Please note that incremental read and pagination",
+    "are only supported for Drafts, Messages, and Threads objects; otherwise, a full read of the Gmail instance will be performed for each scheduled run.",
+    "Please note that special set up is needed for Gmail.",
+    "Write supports creating (sending) only; updating and deleting are not supported.",
+    "Ampersand creates and manages the webhook subscriptions on your behalf when the customer installs your integration — no manual webhook setup is required."
+   ],
+   "notes_found": 21,
+   "guide": "https://docs.ampersand.ai/provider-guides/google"
+  },
+  "googleWorkspaceDelegation": {
+   "actions": [
+    "Proxy Actions, using the base URL https://www.googleapis.com.",
+    "Read Actions, including historical backfill. Incremental read is only supported for the Calendar Events object; otherwise, a full read of the Google instance will be performed for each scheduled run.",
+    "Write Actions.",
+    "Read Actions, including historical backfill. Incremental read and pagination are only supported for Drafts, Messages, and Threads objects; otherwise, a full read of the Gmail instance will be performed for each scheduled run.",
+    "Write Actions."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "A Workspace admin authorizes the service account once, and Ampersand can then access any user's Gmail, Calendar, or Contacts data in that domain without requiring each user to go through an individual OAuth flow.",
+    "Please note that the standard Google connector is a more convenient experience for individual consumers; it uses a standard OAuth 2.0 authentication scheme where each user logs in and approves the app.",
+    "Incremental read is only supported for the Calendar Events object; otherwise, a full read of the Google instance will be performed for each scheduled run.",
+    "Important Note on Events Backfill: The events object has a 28-day cap for historic backfill and does not support full history, due to limitations in the Google API.",
+    "Incremental read and pagination are only supported for Drafts, Messages, and Threads objects; otherwise, a full read of the Gmail instance will be performed for each scheduled run.",
+    "Share the Google Workspace Delegation customer guide with your customer's Google Workspace Admin.",
+    "The scopes must be a subset of what the Google Workspace admin authorized in the Admin console (Security > API controls > Domain-wide delegation).",
+    "Google's JWT bearer flow requires scopes to be declared in every token request and will reject the exchange if any requested scope is not authorized."
+   ],
+   "notes_found": 9,
+   "guide": "https://docs.ampersand.ai/provider-guides/google-workspace-delegation"
+  },
+  "gorgias": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported. A full read of the Gorgias instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://{{.workspace}}.gorgias.com."
+   ],
+   "objects": 34,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/gorgias"
+  },
+  "grain": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is only supported for uploads.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.grain.com/_/public-api."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is only supported for uploads.",
+    "Grain requires a Public-Api-Version header on every API request, for example Public-Api-Version: 2026-10-01.",
+    "Proxy calls must include it themselves.",
+    "Writes are limited by Grain's API:",
+    "Update-only: recordings — recordings come from meetings and promoted uploads, so they cannot be created.",
+    "Only the title can be updated.",
+    "Create and update: uploads — an upload can be updated only while its status is awaiting, or staged with auto_promote set to false."
+   ],
+   "notes_found": 7,
+   "guide": "https://docs.ampersand.ai/provider-guides/grain"
+  },
+  "granola": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Proxy Actions, using the base URL https://public-api.granola.ai."
+   ],
+   "objects": 1,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "The Granola connector supports only reading from the following objects:"
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/granola"
+  },
+  "groove": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Groove instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.groovehq.com."
+   ],
+   "objects": 14,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Groove instance will be done for each scheduled read."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/groove"
+  },
+  "guru": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.getguru.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that this connector's base URL is https://api.getguru.com."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/guru"
+  },
+  "gusto": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Gusto instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.gusto.com."
+   ],
+   "objects": 37,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Gusto instance will be done for each scheduled read."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/gusto"
+  },
+  "happyfox": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported. A full read of the HappyFoxChat instance will be done for each scheduled read.",
+    "Proxy Actions, using the base URL https://api.happyfoxchat.com."
+   ],
+   "objects": 7,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported.",
+    "Please note that this connector's base URL is https://api.happyfoxchat.com."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/happyfox"
+  },
+  "helpScoutMailbox": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported; a full read of the Helpscout instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.helpscout.net."
+   ],
+   "objects": 13,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported; a full read of the Helpscout instance will be done for each scheduled read."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/helpScoutMailbox"
+  },
+  "heyreach": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Heyreach instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.heyreach.io/api."
+   ],
+   "objects": 7,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Heyreach instance will be done for each scheduled read."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/heyreach"
+  },
+  "hightouch": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.hightouch.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://api.hightouch.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/hightouch"
+  },
+  "hive": {
+   "actions": [
+    "Proxy Actions, using the base URL https://app.hive.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://app.hive.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/hive"
+  },
+  "housecallPro": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported for all objects.",
+    "Write Actions.",
+    "Subscribe Actions. Please note that special set up is needed for Housecall Pro.",
+    "Proxy Actions, using the base URL https://api.housecallpro.com."
+   ],
+   "objects": 17,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported for all objects.",
+    "Please note that special set up is needed for Housecall Pro.",
+    "¹ Subscribe only via otherEvents.",
+    "³ Subscribe only via otherEvents.",
+    "Standard events are not supported."
+   ],
+   "notes_found": 5,
+   "guide": "https://docs.ampersand.ai/provider-guides/housecallPro"
+  },
+  "hubspot": {
+   "actions": [
+    "Read Actions, including full historic backfill, incremental reads, and filters.",
+    "Subscribe Actions. Setup is in Set up Subscribe Actions. Custom field changes are in Custom fields.",
+    "Write Actions, including Bulk Write and Delete.",
+    "Proxy Actions, using the base URL https://api.hubapi.com."
+   ],
+   "objects": 22,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "The connector only supports reading from:",
+    "lists (note: incremental reads not supported for Lists)",
+    "Custom event definitions use that account's fullyQualifiedName, which starts with pe{HubId}_, and work only in the account where they are defined.",
+    "New Project Apps are limited to 25 installs until the app is listed on the HubSpot Marketplace.",
+    "Legacy Apps have no install limits but won't receive new HubSpot features.",
+    "When you migrate a Legacy App to a new Project App, you will be subject to the 25 install limit until your app is listed in the HubSpot marketplace.",
+    "If you don't see the Development menu, you need Super Admin permissions.",
+    "These scopes must match the exact set of scopes defined in your HubSpot app."
+   ],
+   "notes_found": 8,
+   "guide": "https://docs.ampersand.ai/provider-guides/hubspot"
+  },
+  "hunter": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Hunter instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.hunter.io."
+   ],
+   "objects": 8,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Hunter instance will be done for each scheduled read.",
+    "Please note that this connector's base URL is https://api.hunter.io."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/hunter"
+  },
+  "insightly": {
+   "actions": [
+    "Write Actions.",
+    "Read Actions, including full historic backfill and incremental read.",
+    "Proxy Actions, using the base URL https://api.insightly.com."
+   ],
+   "objects": 46,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that this connector's base URL is https://api.insightly.com."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/insightly"
+  },
+  "instantly": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.instantly.ai/api."
+   ],
+   "objects": 36,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/instantly"
+  },
+  "intercom": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported only for conversations, contacts, activity_logs and tickets currently. For all other objects, a full read of the Intercom instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.intercom.io."
+   ],
+   "objects": 18,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported only for conversations, contacts, activity_logs and tickets currently."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/intercom"
+  },
+  "ironclad": {
+   "actions": [
+    "Proxy Actions, using the base URL https://ironcladapp.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/ironclad"
+  },
+  "iterable": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Iterable instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.iterable.com.",
+    "campaigns",
+    "catalogs",
+    "lists",
+    "webhooks",
+    "channels"
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Iterable instance will be done for each scheduled read.",
+    "Iterable allows the following objects to only be read, and not written to:",
+    "Iterable allows the following objects to only be written to:",
+    "Please note that this connector's base URL is https://api.iterable.com."
+   ],
+   "notes_found": 4,
+   "guide": "https://docs.ampersand.ai/provider-guides/iterable"
+  },
+  "jobber": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported for the following objects: capitalLoans, clients, expenses, invoices, jobs, payoutRecords, quotes, requests, tasks, timeSheetEntries, and visits. For all other objects, a full read of the Jobber instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Subscribe Actions. Ampersand creates and manages the Jobber webhook subscriptions on your behalf when the customer installs your integration — no manual webhook setup is required in the Jobber UI.",
+    "Proxy Actions, using the base URL https://api.getjobber.com/api/graphql."
+   ],
+   "objects": 3,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported for the following objects: capitalLoans, clients, expenses, invoices, jobs, payoutRecords, quotes, requests, tasks, timeSheetEntries, and visits.",
+    "Ampersand creates and manages the Jobber webhook subscriptions on your behalf when the customer installs your integration — no manual webhook setup is required in the Jobber UI.",
+    "Watched fields are not supported.",
+    "Jobber webhook payloads do not include changed-field data, so field-level update filtering (requiredWatchFields) is not available.",
+    "Jobber only delivers events for an object if your Jobber app holds the matching read scope (e.g.",
+    "Make sure the scopes selected when creating your Jobber app cover every object you subscribe to."
+   ],
+   "notes_found": 6,
+   "guide": "https://docs.ampersand.ai/provider-guides/jobber"
+  },
+  "joinMe": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.join.me."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/joinMe"
+  },
+  "jotform": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.jotform.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://api.jotform.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/jotform"
+  },
+  "jump": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read for all supported objects.",
+    "Write Actions, including Delete.",
+    "Proxy Actions, using the base URL https://my.jumpapp.com/enterprise/graphql."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Writes are limited by Jump's API:",
+    "Contacts only: contacts is the only object that can be created, updated, and deleted.",
+    "Writable fields: contact writes accept firstName, lastName, and email only.",
+    "Reads return name instead of firstName and lastName, and name cannot be written.",
+    "Create: firstName, lastName, and email are all required.",
+    "Reads are not limited to that user."
+   ],
+   "notes_found": 6,
+   "guide": "https://docs.ampersand.ai/provider-guides/jump"
+  },
+  "justCall": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported for calls and texts objects.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.justcall.io."
+   ],
+   "objects": 10,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported for calls and texts objects."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/justCall"
+  },
+  "kaseyaVSAX": {
+   "actions": [
+    "Proxy Actions, using the base URL https://{{.workspace}}."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that this connector's base URL is https://{{.workspace}}."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/kaseyaVSAX"
+  },
+  "keap": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read for contacts.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.infusionsoft.com.",
+    "automationCategory",
+    "automations",
+    "campaigns",
+    "companies",
+    "contacts/links/types"
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "The Keap connector only supports modifying the following objects:"
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/keap"
+  },
+  "kit": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported. A full read of the Kit instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.kit.com."
+   ],
+   "objects": 16,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/kit"
+  },
+  "klaviyo": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://a.klaviyo.com.",
+    "catalog-categories",
+    "catalog-items",
+    "catalog-variants",
+    "images",
+    "lists"
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "tag-groups (read backfill only; write)",
+    "tags (read backfill only; write)",
+    "Objects with write-only support are as follows:"
+   ],
+   "notes_found": 3,
+   "guide": "https://docs.ampersand.ai/provider-guides/klaviyo"
+  },
+  "lemlist": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Lemlist instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.lemlist.com."
+   ],
+   "objects": 18,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Lemlist instance will be done for each scheduled read.",
+    "Please note that this connector's base URL is https://api.lemlist.com."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/lemlist"
+  },
+  "lever": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.lever.co."
+   ],
+   "objects": 19,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/lever"
+  },
+  "lightfield": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read for all supported objects.",
+    "Proxy Actions, using the base URL https://api.lightfield.app."
+   ],
+   "objects": 4,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Lightfield requires a Lightfield-Version: 2026-03-01 header on every API request.",
+    "Read Actions send it for you; Proxy calls must include it themselves."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/lightfield"
+  },
+  "linear": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.linear.app/graphql."
+   ],
+   "objects": 25,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/linear"
+  },
+  "linkedIn": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is only supported for the adAnalytics object.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.linkedin.com."
+   ],
+   "objects": 25,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is only supported for the adAnalytics object."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/linkedin"
+  },
+  "livestorm": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.livestorm.co."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/livestorm"
+  },
+  "lob": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.lob.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that this connector's base URL is https://api.lob.com."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/lob"
+  },
+  "loxo": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported only for email_tracking, person_events and sms currently. For all other objects, a full read of the Loxo instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://{{.domain}}/api/{{.agency_slug}}."
+   ],
+   "objects": 54,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported only for email_tracking, person_events and sms currently."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/loxo"
+  },
+  "mailgun": {
+   "actions": [
+    "Read Actions, including full historic backfill. Incremental reading is supported for the objects marked in the table below. For all other objects, a full read of the Mailgun instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.mailgun.net."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "\\* For these objects, incremental read picks up newly created records only.",
+    "\\*\\* Limited to the log retention of the customer's Mailgun plan.",
+    "messages and lists/members can't be deleted."
+   ],
+   "notes_found": 3,
+   "guide": "https://docs.ampersand.ai/provider-guides/mailgun"
+  },
+  "marketo": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read for leads and activities only.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://{{.workspace}}.mktorest.com."
+   ],
+   "objects": 15,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "activities is supported in private preview only."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/marketo"
+  },
+  "meta": {
+   "actions": [
+    "Proxy Actions, using the base URL https://graph.facebook.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/meta"
+  },
+  "microsoft": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Subscribe Actions.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://graph.microsoft.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "The Microsoft Graph connector supports many Microsoft Graph API objects including but not limited to:",
+    "To determine the exact OAuth scope required for the objects you want to integrate with,",
+    "In order to receive a refresh token and be able to access your customers' Microsoft Graph APIs without reauthenticating, you must include the offline_access permission when registering the app with Ampersand"
+   ],
+   "notes_found": 3,
+   "guide": "https://docs.ampersand.ai/provider-guides/microsoft"
+  },
+  "microsoftAdminConsent": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://graph.microsoft.com."
+   ],
+   "objects": 4,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "The Microsoft (Admin consent) connector provides application-level access to the Microsoft Graph API.",
+    "This connector supports many Microsoft Graph API objects including but not limited to:",
+    "To find the exact Application permission each object requires, you can use a tool such as the Graph Permissions Explorer."
+   ],
+   "notes_found": 3,
+   "guide": "https://docs.ampersand.ai/provider-guides/microsoftAdminConsent"
+  },
+  "miro": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.miro.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/miro"
+  },
+  "mixmax": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Mixmax instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.mixmax.com."
+   ],
+   "objects": 44,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Mixmax instance will be done for each scheduled read."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/mixmax"
+  },
+  "mixpanel": {
+   "actions": [
+    "Proxy Actions, using the base URL https://{subdomain}.mixpanel.com, where {subdomain} is the subdomain for a particular API."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that this connector's base URL is https://{subdomain}.mixpanel.com.",
+    "Provide the required field details."
+   ],
+   "notes_found": 3,
+   "guide": "https://docs.ampersand.ai/provider-guides/mixpanel"
+  },
+  "monaco": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.monaco.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://api.monaco.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/monaco"
+  },
+  "monday": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.monday.com.",
+    "Read Actions including historical backfill (incremental read will soon be supported)",
+    "Write Actions"
+   ],
+   "objects": 3,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/monday"
+  },
+  "mural": {
+   "actions": [
+    "Proxy Actions, using the base URL https://app.mural.co/api."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/mural"
+  },
+  "netsuite": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://{account_id}.suitetalk.api.netsuite.com, where {account_id} is your NetSuite account ID."
+   ],
+   "objects": 2,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "This is a read-only module that allows you to read data from NetSuite using SuiteQL."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/netsuite"
+  },
+  "netsuiteM2M": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions.",
+    "Search Actions",
+    "Proxy Actions, using the base URL https://{account_id}.suitetalk.api.netsuite.com, where {account_id} is your NetSuite account ID."
+   ],
+   "objects": 2,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "This is a read-only module that allows you to read data from NetSuite using SuiteQL."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/netsuite-m2m"
+  },
+  "notion": {
+   "actions": [
+    "Read Actions, including historic backfill for supported objects. Incremental reads apply to file_uploads only (filtered by last edited time). Each scheduled read for users returns the current workspace user list.",
+    "Write Actions (create only for file_uploads).",
+    "Proxy Actions, using the base URL https://api.notion.com.",
+    "Subscribe Actions are not currently supported."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Incremental reads apply to file_uploads only (filtered by last edited time).",
+    "Users (read): Notion’s user list does not support time-based filtering.",
+    "File uploads (write): Create only.",
+    "Updating or deleting uploads through this connector is not supported."
+   ],
+   "notes_found": 4,
+   "guide": "https://docs.ampersand.ai/provider-guides/notion"
+  },
+  "nutshell": {
+   "actions": [
+    "Write Actions.",
+    "Read Actions, including full historic backfill and incremental read.",
+    "Proxy Actions, using the base URL https://app.nutshell.com/api/v1."
+   ],
+   "objects": 26,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that this connector's base URL is https://app.nutshell.com/api/v1."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/nutshell"
+  },
+  "odoo": {
+   "actions": [
+    "Proxy Actions, using the base URL https://{{.workspace}}."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/odoo"
+  },
+  "okta": {
+   "actions": [
+    "Read Actions, including full historic backfill. Incremental reading is supported for the objects listed below. For all other objects, a full read of the Okta instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://{{.workspace}}.okta.com."
+   ],
+   "objects": 17,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/okta"
+  },
+  "openAI": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.openai.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://api.openai.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/openAI"
+  },
+  "orb": {
+   "actions": [
+    "Read Actions, including full historic backfill. Each scheduled read reads every record again.",
+    "Proxy Actions, using the base URL https://api.withorb.com."
+   ],
+   "objects": 4,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/orb"
+  },
+  "outplay": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported only for call, prospectmails and callanalysis currently. For all other objects, a full read of the Outplay instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://{{.workspace}}-api.outplayhq.com."
+   ],
+   "objects": 8,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported only for call, prospectmails and callanalysis currently.",
+    "The call object requires incremental read to be configured.",
+    "Without it, only records from the last 30 days will be read."
+   ],
+   "notes_found": 3,
+   "guide": "https://docs.ampersand.ai/provider-guides/outplay"
+  },
+  "outreach": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read for most of the supported objects. Note: Incremental reads are only supported on a per-day basis",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.outreach.io.",
+    "Subscribe Actions."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Note: Incremental reads are only supported on a per-day basis",
+    "\\* Only supports a full read each time, not incremental read.",
+    "Please note that until you publish your app, there are limitations on the credentials you obtain via your Ampersand integration.",
+    "While an unpublished app can be used to connect to other Outreach workspaces, such as those of your customers, Outreach will expire those credentials weekly."
+   ],
+   "notes_found": 4,
+   "guide": "https://docs.ampersand.ai/provider-guides/outreach"
+  },
+  "paddle": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental reading is only supported for transactions. For all other objects, a full read of the Paddle instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.paddle.com."
+   ],
+   "objects": 27,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental reading is only supported for transactions."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/paddle"
+  },
+  "paddleSandbox": {
+   "actions": [
+    "Proxy Actions, using the base URL https://sandbox-api.paddle.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://sandbox-api.paddle.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/paddleSandbox"
+  },
+  "phoneBurner": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported only for contacts, dialsession, members, and voicemails currently. For all other objects, a full read of the PhoneBurner instance will be done per scheduled read.",
+    "Write Actions (create/update).",
+    "Proxy Actions, using the base URL https://www.phoneburner.com.",
+    "Subscribe Actions are not currently supported."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported only for contacts, dialsession, members, and voicemails currently.",
+    "Read-only objects: voicemails, tags"
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/phoneBurner"
+  },
+  "pinterest": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Pinterest instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.pinterest.com."
+   ],
+   "objects": 21,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Pinterest instance will be done for each scheduled read.",
+    "These credentials are required for connecting your app to Ampersand, so be sure to note them carefully."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/pinterest"
+  },
+  "pipedrive": {
+   "actions": [
+    "Read Actions including full historic backfill. Incremental read is supported for select objects using the v2 API (see v2 API Objects below). For all other objects, a full read of the Pipedrive instance will be done for each scheduled read.",
+    "Write Actions",
+    "Proxy Actions, using the base URL https://api.pipedrive.com."
+   ],
+   "objects": 69,
+   "has_incremental_column": true,
+   "incremental_yes": 4,
+   "incremental_no": 3,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/pipedrive"
+  },
+  "pipeliner": {
+   "actions": [
+    "Proxy Actions, using the base URL https://eu-central.api.pipelinersales.com."
+   ],
+   "objects": 41,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that this connector's base URL is https://eu-central.api.pipelinersales.com."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/pipeliner"
+  },
+  "podium": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.podium.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/podium"
+  },
+  "procore": {
+   "actions": [
+    "Read Actions, including full historic backfill. Incremental reading is supported for the objects listed below. For all other objects, a full read of the Procore instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.procore.com."
+   ],
+   "objects": 187,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "During installation, you must provide your Procore company ID."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/procore"
+  },
+  "productBoard": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.productboard.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/productBoard"
+  },
+  "pylon": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported only for issues currently. For all other objects, a full read of the Pylon instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.usepylon.com."
+   ],
+   "objects": 17,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported only for issues currently.",
+    "Important Note on Issues Backfill: The issues object has a 30-day limitation for historic backfill.",
+    "Ampersand will automatically attach the required authentication headers supplied by the customer.",
+    "Please note that this connector's base URL is https://api.usepylon.com."
+   ],
+   "notes_found": 4,
+   "guide": "https://docs.ampersand.ai/provider-guides/pylon"
+  },
+  "quickbooks": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental reads.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://quickbooks.api.intuit.com (production) or https://sandbox-quickbooks.api.intuit.com (sandbox)."
+   ],
+   "objects": 39,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Both connectors share the same supported actions, objects, and OAuth2 configuration — the only difference is the base URL used for API calls.",
+    "The QuickBooks connector supports reading from the following objects (read-only):",
+    "The QuickBooks connector supports writing to the following objects (write-only):",
+    "To receive JSON responses, make sure to set the Accept header to application/json in your proxy API calls."
+   ],
+   "notes_found": 4,
+   "guide": "https://docs.ampersand.ai/provider-guides/quickbooks"
+  },
+  "ramp": {
+   "actions": [
+    "Read Actions, including full historic backfill. Incremental reading is supported for the objects marked in the table below, a full read of the Ramp instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.ramp.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/ramp"
+  },
+  "rebilly": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.rebilly.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://api.rebilly.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/rebilly"
+  },
+  "recurly": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental reading is only supported for accounts, acquisitions, subscriptions, items, plans, add_ons, measured_units, coupons, invoices, line_items, credit_payments, transactions, custom_field_definitions and shipping_methods. For all other objects, a full read of the Recurly instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://v3.recurly.com."
+   ],
+   "objects": 35,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental reading is only supported for accounts, acquisitions, subscriptions, items, plans, add_ons, measured_units, coupons, invoices, line_items, credit_payments, transactions, custom_field_definitions and shipping_methods."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/recurly"
+  },
+  "reply": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.reply.io."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by API Key auth.",
+    "Please note that this connector's base URL is https://api.reply.io."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/reply"
+  },
+  "revenueCat": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read. Incremental read is supported for apps, customers, entitlements, integrations_webhooks, metrics_overview, offerings, products, and purchases when a time window is used; for subscriptions, a full read is done per scheduled read.",
+    "Write Actions (create/update).",
+    "Proxy Actions, using the base URL https://api.revenuecat.com.",
+    "Subscribe Actions are not currently supported."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Single-record operations only (no bulk write).",
+    "Read-only objects: subscriptions, purchases, and metrics_overview are read-only (store-derived or aggregated data).",
+    "This connector uses the RevenueCat API v2 only; v1 API keys are not valid."
+   ],
+   "notes_found": 3,
+   "guide": "https://docs.ampersand.ai/provider-guides/revenuecat"
+  },
+  "ringCentral": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported for webinars, webinar/recordings,webinar/company/recordings, call-log,call-log-sync,message-sync ,message-store, a2p-sms/batches, and a2p-sms/messages only. For all other objects, a full read of the RingCentral instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://platform.ringcentral.com."
+   ],
+   "objects": 101,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported for webinars, webinar/recordings,webinar/company/recordings, call-log,call-log-sync,message-sync ,message-store, a2p-sms/batches, and a2p-sms/messages only.",
+    "The RingCentral connector supports reading only from the following objects:",
+    "The RingCentral connector supports writing only to the following objects:",
+    "Please note that this connector's base URL is https://platform.ringcentral.com."
+   ],
+   "notes_found": 4,
+   "guide": "https://docs.ampersand.ai/provider-guides/ringCentral"
+  },
+  "sageIntacct": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Sage Intacct instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.intacct.com."
+   ],
+   "objects": 372,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Sage Intacct instance will be done for each scheduled read.",
+    "company-config/permission",
+    "company-config/role-permission-assignment",
+    "contracts/billing-price-list-entry-line-tier"
+   ],
+   "notes_found": 4,
+   "guide": "https://docs.ampersand.ai/provider-guides/sageIntacct"
+  },
+  "salesfinity": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://client-api.salesfinity.co."
+   ],
+   "objects": 5,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported.",
+    "The Salesfinity connector supports only reading from the following objects:"
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/salesfinity"
+  },
+  "salesflare": {
+   "actions": [
+    "Write Actions.",
+    "Read Actions, including full historic backfill and incremental read.",
+    "Proxy Actions, using the base URL https://api.salesflare.com."
+   ],
+   "objects": 14,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://api.salesflare.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/salesflare"
+  },
+  "salesforce": {
+   "actions": [
+    "Proxy Actions, using the base URL https://{{.workspace}}.my.salesforce.com.",
+    "Read Actions, including full historic backfill, incremental read, and filters.",
+    "Subscribe Actions.",
+    "Write Actions, including Bulk Write and Delete.",
+    "Proxy Actions, using the base URL https://{{.workspace}}.my.salesforce.com.",
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions."
+   ],
+   "objects": 2,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "\\* Only some standard objects are available for subscribe action.",
+    "Namespace Org: A Developer Edition Salesforce org that is only used to register a namespace.",
+    "You can sign up for a free Developer Edition Salesforce org and use it as your Dev Hub Org.",
+    "Please note that even though Developer Edition orgs are subject to deletion when there is inactivity, this does not apply if you have an External Client App in the org, so it is safe to use a free Developer Edition org as your Dev Hub Org.",
+    "We recommend checking Enable Refresh Token Rotation and Limit Idle Refresh Token Time-to-Live (TTL) to 30 Days.",
+    "In order for your External Client App to be able to make API calls to your customers' Salesforce instances, Salesforce requires that you create a package version, and have your customers install your package in their Salesforce org.",
+    "error-notification-username: this must match the email address of one of the users in the Dev Hub Org.",
+    "If you have several External Client Apps and only want to package one, remove the XML files for the apps you do not want in the package."
+   ],
+   "notes_found": 20,
+   "guide": "https://docs.ampersand.ai/provider-guides/salesforce"
+  },
+  "salesforceJWT": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions, including Bulk Write and Delete.",
+    "Subscribe Actions.",
+    "Search Actions.",
+    "Proxy Actions, using the base URL https://{{.workspace}}.my.salesforce.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that the standard Salesforce connector is a more convenient experience for your customers; it uses a standard OAuth 2.0 authentication scheme, and prompts your users for their Salesforce username and password.",
+    "Your customer's Salesforce administrator creates an External Client App with JWT Bearer flow enabled, uploads an X.509 certificate, and associates a Permission Set that pre-authorizes the integration user.",
+    "Salesforce requires an RSA key (2048-bit minimum).",
+    "ECDSA keys are not supported for the JWT Bearer flow.",
+    "If you already embed InstallIntegration for the standard Salesforce connector, you only need to point it at the new integration name."
+   ],
+   "notes_found": 5,
+   "guide": "https://docs.ampersand.ai/provider-guides/salesforce-jwt"
+  },
+  "salesloft": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.salesloft.com.",
+    "Subscribe Actions."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "If you are using Subscribe Actions, watchFieldsAuto is required to be set to all for Salesloft subscribe actions in your manifest amp.yaml."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/salesloft"
+  },
+  "segment": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.segmentapis.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://api.segmentapis.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/segment"
+  },
+  "seismic": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Proxy Actions, using the base URL https://api.seismic.com."
+   ],
+   "objects": 151,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/seismic"
+  },
+  "sellsy": {
+   "actions": [
+    "Write Actions.",
+    "Read Actions, including full historic backfill and incremental read.",
+    "Proxy Actions, using the base URL https://api.sellsy.com."
+   ],
+   "objects": 21,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Read-only objects include:"
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/sellsy"
+  },
+  "sendGrid": {
+   "actions": [
+    "Read Actions, including full historic backfill for all supported objects below. Incremental read is not currently supported.",
+    "Write Actions (create/update/delete).",
+    "Proxy Actions, using the base URL https://api.sendgrid.com.",
+    "Subscribe Actions are not currently supported."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/sendGrid"
+  },
+  "serviceNow": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported for lead, contact, consumer, case, change and account only. For all other objects, a full read of the ServiceNow instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://{{.workspace}}.service-now.com."
+   ],
+   "objects": 14,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported for lead, contact, consumer, case, change and account only.",
+    "The ServiceNow connector only supports reading from the following objects:",
+    "The ServiceNow connector only supports writing to the following objects:"
+   ],
+   "notes_found": 3,
+   "guide": "https://docs.ampersand.ai/provider-guides/serviceNow"
+  },
+  "shopify": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read for all supported objects.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://{{.workspace}}.myshopify.com."
+   ],
+   "objects": 3,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Confirm you actually need protected customer data: only request the minimum scopes and data required for your integration.",
+    "Complete Shopify’s protected customer data requirements: follow Shopify’s guidance for requesting access and meeting the required compliance steps: Work with protected customer data.",
+    "To keep the app from being searchable: set the App Store listing to limited visibility.",
+    "Shopify also supports custom distribution install links, but this method is limited to a single store or stores within the same Plus organization (and certain development stores).",
+    "Set your app listing visibility to limited visibility (not searchable):"
+   ],
+   "notes_found": 5,
+   "guide": "https://docs.ampersand.ai/provider-guides/shopify"
+  },
+  "slack": {
+   "actions": [
+    "Bot connector — provider name: slack. This connector uses Slack bot token scopes.",
+    "User connector — provider name: slackUserScope. This connector uses Slack user token scopes.",
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions.",
+    "Subscribe Actions.",
+    "Proxy Actions, using the base URL https://slack.com/api."
+   ],
+   "objects": 2,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "The required Slack scopes depend on the connector and the Slack API methods used.",
+    "empty — the object is not available through that connector."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/slack"
+  },
+  "smartlead": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is not supported, a full read of the Smartlead instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://server.smartlead.ai/api."
+   ],
+   "objects": 3,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Smartlead instance will be done for each scheduled read."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/smartlead"
+  },
+  "smartsheet": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.smartsheet.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/smartsheet"
+  },
+  "snapchatAds": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is only supported for the transactions object.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://adsapi.snapchat.com."
+   ],
+   "objects": 20,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is only supported for the transactions object."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/snapchatAds"
+  },
+  "snowflake": {
+   "actions": [],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/snowflake"
+  },
+  "solarWindsServiceDesk": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported for incidents only. For all other objects, a full read of the SolarwindsServiceDesk instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.samanage.com."
+   ],
+   "objects": 25,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported for incidents only.",
+    "The SolarwindsServiceDesk connector supports writing only to the following objects:",
+    "The SolarwindsServiceDesk connector supports reading only from the following objects:",
+    "Please note that this connector's base URL is https://api.samanage.com."
+   ],
+   "notes_found": 4,
+   "guide": "https://docs.ampersand.ai/provider-guides/solarwindsServiceDesk"
+  },
+  "square": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported only for gift_cards/activities, payments, payouts and refunds currently. For all other objects, a full read of the Square instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://connect.squareup.com."
+   ],
+   "objects": 56,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported only for gift_cards/activities, payments, payouts and refunds currently."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/square"
+  },
+  "stripe": {
+   "actions": [
+    "Read Actions, including full historic backfill.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.stripe.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/stripe"
+  },
+  "superSend": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.supersend.io."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://api.supersend.io."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/superSend"
+  },
+  "surveyMonkey": {
+   "actions": [
+    "Read Actions, including full historic backfill.",
+    "Write Actions (create, update, and delete — depending on the object).",
+    "Proxy Actions, using the base URL https://api.surveymonkey.com.",
+    "Subscribe Actions are not currently supported."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "survey_folders: create only",
+    "contact_fields: update only (label)",
+    "Not available as objects: survey responses, collectors, survey pages, survey questions, and webhooks."
+   ],
+   "notes_found": 3,
+   "guide": "https://docs.ampersand.ai/provider-guides/surveyMonkey"
+  },
+  "talkdesk": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported for do-not-call-lists, record-lists, prompts and campaigns only. For all other objects, a full read of the Talkdesk instance will be done for each scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.talkdeskapp.com."
+   ],
+   "objects": 56,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported for do-not-call-lists, record-lists, prompts and campaigns only."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/talkdesk"
+  },
+  "teamleader": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported only for companies, contacts, creditNotes, deals, invoices, products and projects currently. For all other objects, a full read of the Teamleader instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.focus.teamleader.eu."
+   ],
+   "objects": 51,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported only for companies, contacts, creditNotes, deals, invoices, products and projects currently."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/teamleader"
+  },
+  "teamwork": {
+   "actions": [
+    "Write Actions.",
+    "Read Actions, including full historic backfill and incremental read.",
+    "Proxy Actions, using the base URL https://{{.workspace}}.teamwork.com."
+   ],
+   "objects": 19,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/teamwork"
+  },
+  "timely": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.timelyapp.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/timely"
+  },
+  "tipalti": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api-p.tipalti.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/tipalti"
+  },
+  "vtiger": {
+   "actions": [
+    "Proxy Actions.",
+    "If your instance name is your_instance.odx, the base URL for API requests will be: https\\://your_instance.odx/restapi."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Start making Proxy Calls, and Ampersand will automatically attach the correct header required by Basic Auth.",
+    "Please note that if your instance name is your_instance.odx, then the connector's base URL will be: https\\://your_instance.odx/restapi."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/vtiger"
+  },
+  "wealthbox": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.crmworkspace.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://api.crmworkspace.com."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/wealthbox"
+  },
+  "webex": {
+   "actions": [
+    "Read Actions, including full historical backfill and incremental read.",
+    "Write Actions, including create and update operations.",
+    "Proxy Actions, using the base URL https://webexapis.com."
+   ],
+   "objects": 7,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "organizations (Read only)"
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/webex"
+  },
+  "webflow": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.webflow.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/webflow"
+  },
+  "whereby": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.whereby.dev."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that this connector's base URL is https://api.whereby.dev."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/whereby"
+  },
+  "wordPress": {
+   "actions": [
+    "Proxy Actions, using the base URL https://public-api.wordpress.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/wordpress"
+  },
+  "workday": {
+   "actions": [
+    "Proxy Actions, using the base URL https://{{.workspace}}.workday.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/workday"
+  },
+  "wrike": {
+   "actions": [
+    "Proxy Actions, using the base URL https://www.wrike.com/api."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/wrike"
+  },
+  "xero": {
+   "actions": [
+    "Read Actions, including full historic backfill. Please note that incremental read is supported only for accounts, contacts, bankTransactions, bankTransfers, batchPayments, creditNotes, items, journals, manualJournals, overpayments, payments, prepayments, purchaseOrders and users. For all other objects, a full read of the Xero instance will be done per scheduled read.",
+    "Write Actions."
+   ],
+   "objects": 42,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is supported only for accounts, contacts, bankTransactions, bankTransfers, batchPayments, creditNotes, items, journals, manualJournals, overpayments, payments, prepayments, purchaseOrders and users."
+   ],
+   "notes_found": 1,
+   "guide": "https://docs.ampersand.ai/provider-guides/xero"
+  },
+  "zendeskSupport": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental reads for several objects.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://{{.workspace}}.zendesk.com."
+   ],
+   "objects": 41,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that due to Zendesk's API permission requirements, this integration requires credentials from a Zendesk admin.",
+    "Please note that once you complete this process, you will need to reach out to the Zendesk team in order to edit your app (e.g."
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/zendeskSupport"
+  },
+  "zoho": {
+   "actions": [
+    "Read Actions, including full historic backfill and incremental read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://www.zohoapis.com.",
+    "Subscribe Actions."
+   ],
+   "objects": 31,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "Please note that incremental read is not supported, a full read of the Zoho Mail instance will be done for each scheduled read.",
+    "Please note that special set up is needed for Zoho Mail: Zoho Mail has no API to create or manage webhook subscriptions, so your customer configures an outgoing webhook by hand in the Zoho Mail console, and Ampersand verifies and processes the delivered events.",
+    "Zoho Mail's third outgoing-webhook entity, Streams Posts, is not supported.",
+    "Note that these are your own company's details, not Ampersand's."
+   ],
+   "notes_found": 4,
+   "guide": "https://docs.ampersand.ai/provider-guides/zoho"
+  },
+  "zoom": {
+   "actions": [
+    "Read Actions, including full historic backfill. Incremental reading is supported for the objects listed below. For all other objects, a full read of the Zoom instance will be done per scheduled read.",
+    "Write Actions.",
+    "Proxy Actions, using the base URL https://api.zoom.us."
+   ],
+   "objects": 18,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [
+    "recordings (supports incremental read, full historical backfill not supported, 29 days is assumed as default backfill period)",
+    "users_report (supports incremental read, full historical backfill not supported, 29 days is assumed as default backfill period)"
+   ],
+   "notes_found": 2,
+   "guide": "https://docs.ampersand.ai/provider-guides/zoom"
+  },
+  "zoomInfo": {
+   "actions": [
+    "Proxy Actions, using the base URL https://api.zoominfo.com."
+   ],
+   "objects": 0,
+   "has_incremental_column": false,
+   "incremental_yes": 0,
+   "incremental_no": 0,
+   "notes": [],
+   "notes_found": 0,
+   "guide": "https://docs.ampersand.ai/provider-guides/zoominfo"
+  }
+ }
+}
