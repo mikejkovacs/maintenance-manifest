@@ -1,6 +1,6 @@
 # The Maintenance Manifest: example output
 
-Version 0.15 (draft), 2026-12-09.
+Version 0.16 (draft), 2026-12-09.
 
 This is what `node manifest.js` prints for the default inputs. It is here for a reader that cannot run code. Run the script with your own inputs if you can; see `README.md`.
 
@@ -12,7 +12,7 @@ Inputs: systems = salesforce, hubspot; direction = read-write; end users = 100
 - The public datasets are samples, not a complete list of sources. They are there to show the size and kind of work across many providers, so you can rough-size it. If a source you picked is not held, the tool shows the pattern across the providers that are held. The providers held in the public datasets are mostly large ones that publish their rules and incidents. For a provider that publishes less, this tool has no evidence either way. A lack of published incidents or rules is not evidence that the work is smaller.
 - Every number has a tag that names its source. There are four kinds: a public page you can open; a dataset shipped with this tool that you can recompute; a provider's documented rule that explains the number; and what Ampersand sees across its customer base in production.
 - The figures from across Ampersand's customer base are totals across production installations of Salesforce and HubSpot. No customer is identified. Each one gives its sample size.
-- Ampersand sells one of the two options this list compares. Check what you can.
+- This list compares building it all yourself with building on Ampersand tooling. Ampersand sells the second. Check what you can.
 - The tool assumes each end user connects one account on each source you select.
 - You can pick any of the sources in connectors.json. Ampersand's own measured figures are held only for Salesforce and HubSpot. For other sources the tool shows what the connector supports, what the guide page says (taken by a script for most sources), and whatever the public datasets hold for that source; where nothing is held it says so.
 
