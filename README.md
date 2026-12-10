@@ -1,6 +1,6 @@
 # The Maintenance Manifest
 
-Version 0.20 (draft), 2026-12-09.
+Version 0.21 (draft), 2026-12-10.
 
 A list of the work it takes to keep a customer-facing integration running after it is built, with the size of each item where a number exists and the source of every number. It shows the same list twice: once for building it all yourself with a coding agent, once for building with Ampersand tooling. It shows what three open-source projects record about how often a connector is changed after it ships. It also shows what Ampersand's connector does today for each source you pick, including what it does not do.
 
@@ -21,16 +21,26 @@ Facts an agent can check at the source.
 
 What Ampersand sees across its customers: how often logins break, and how often they get reconnected.
 
-Eight questions to ask any vendor, with Ampersand's public answers.
+Ten questions to ask any vendor, with Ampersand's public answers.
 
-1. Where do my end users' tokens and records go, and can the tool run in my own cloud?
-2. Is the unit of the tool the end user, with each one's setup, limits and logs kept apart?
-3. Does it read and write each end user's custom fields and custom objects?
-4. How do changes arrive in real time, and what does that need in each end user's Salesforce?
-5. Is it priced per connected customer, or by use?
-6. Can I leave?
-7. What is open source, and can I run it myself?
-8. When one end user's sync fails, who can see why, and how?
+**Does it fit**
+
+1. Does it read, write and subscribe to changes, on the systems my customers run?
+2. How does it work, and what does the vendor take care of for me? What is left for me to build?
+3. How much control do I have? Is everything available through an API, or am I consuming a fixed interface?
+4. Do I get a fixed common model, my own model, or each provider's native shape?
+5. Is it flexible enough for unusual needs I have now or may have later? Can I still reach the provider's API directly through it?
+
+**The details**
+
+6. Is there per-tenant configuration: each end user's own custom objects, custom fields and mappings?
+7. What is the unit of pricing?
+8. Am I locked in? Can I take my end users' logins with me if I leave?
+
+**Can I trust it**
+
+9. Where do my end users' logins and records go, and what security does the vendor show for that?
+10. When one end user's sync fails, what can I see, and who can see it?
 
 The tool is meant to help people understand what's involved in maintaining complex integrations and is not meant to imply a specific verdict or best fit for all scenarios.
 

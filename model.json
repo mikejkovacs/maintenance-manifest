@@ -1,7 +1,7 @@
 {
   "name": "The Maintenance Manifest",
-  "version": "0.20 (draft)",
-  "date": "2026-12-09",
+  "version": "0.21 (draft)",
+  "date": "2026-12-10",
   "what_this_is": "A list of the work it takes to keep a customer-facing integration running after it is built, with the size of each item where a number exists and the source of every number. It shows the same list twice: once for building it all yourself with a coding agent, once for building with Ampersand tooling. It shows what three open-source projects record about how often a connector is changed after it ships. It also shows what Ampersand's connector does today for each source you pick, including what it does not do.",
   "how_to_read": [
     "The list of work is the same in both columns. What changes is who does each item.",
@@ -283,6 +283,32 @@
       "file": "connector-map.json",
       "label": "ampersand-description",
       "note": "For each catalog entry with a guide: the actions the guide lists, how many objects it lists, and up to eight sentences that state a limit or a requirement, taken from the page by a script and cleaned of links. Not checked by a reader. The guide page is the source."
+    },
+    "AMP-UNIFIED": {
+      "title": "Ampersand docs: Build your own unified API",
+      "url": "https://docs.ampersand.ai/unified-api",
+      "label": "ampersand-description",
+      "read": "2026-12-10",
+      "note": "Read through a cached copy dated 2026-10-05."
+    },
+    "AMP-PROXY": {
+      "title": "Ampersand docs: Proxy actions",
+      "url": "https://docs.ampersand.ai/proxy-actions",
+      "label": "ampersand-description",
+      "read": "2026-12-10"
+    },
+    "AMP-CONCEPTS": {
+      "title": "Ampersand docs: Concepts (with the object and field mapping page and the provider guides, each linked in the text)",
+      "url": "https://docs.ampersand.ai/concepts",
+      "label": "ampersand-description",
+      "read": "2026-12-10"
+    },
+    "AMP-CHANGELOG": {
+      "title": "Ampersand, Changelog",
+      "url": "https://www.ampersand.ai/changelog",
+      "label": "ampersand-description",
+      "read": "2026-12-10",
+      "note": "Ampersand's own public page. It lists changes by month and states no versioning policy."
     }
   },
   "facts": {
@@ -4058,7 +4084,7 @@
       "scope": "per system",
       "applies": "always",
       "diy": "You keep each connector's libraries, runtime and build tooling current, apply security patches, and test again after each update. Or you build automation that does it.",
-      "with_tooling": "Ampersand keeps the connector code and its dependencies current. Your side is Ampersand's v1 API, your amp.yaml file and, if you use it, the UI library. An older version of each keeps working; that is Ampersand's own statement and is not on a public docs page.",
+      "with_tooling": "Ampersand keeps the connector code and its dependencies current. Your side is Ampersand's v1 API, your amp.yaml file and, if you use it, the UI library. Stated by Ampersand: an older version of each keeps working.",
       "who_label": "ampersand-description",
       "who_source": "AMP-API-DOCS"
     }
@@ -4148,7 +4174,7 @@
     "How often reads or writes fail, rate limits are hit, end users change their setup, or notifications fail.",
     "Ampersand's prices. Its pricing page lists none.",
     "How many days Ampersand keeps operation logs on plans other than most paid plans. Its security page says the plan's retention period, which is 30 days on most paid plans, and does not list the exceptions.",
-    "Whether a failed operation can be replayed. The docs describe no replay.",
+    "Whether a failed operation can be re-run by hand. Automatic retries are documented; a manual replay is not.",
     "Measured sizes for any source other than Salesforce and HubSpot. Documented rules are held for a first set of providers only (see provider-rules.csv).",
     "For sources outside the eight read by hand, the connector notes were taken from the guide page by a script and not checked by a reader.",
     "Incidents on Salesforce's own status pages. Salesforce publishes status for each instance separately, and it is not in the provider incident file."
@@ -4210,54 +4236,76 @@
       }
     ]
   },
-  "vendor_questions_intro": "Put these to every option, including this one and including your own build. Each comes from the work listed above. Ampersand's public answer is given with a link; check it, then ask the others the same thing.",
+  "vendor_questions_intro": "Put these to every option, including this one and including your own build. They run in the order a buyer explores: does it fit, then the details, then whether you can trust it. Ampersand's answer is given with a link; check it, then ask the others the same thing. A sentence marked 'Stated by Ampersand' has no public page yet.",
   "vendor_questions": [
     {
-      "question": "Where do my end users' tokens and records go, and can the tool run in my own cloud?",
-      "why": "A vendor between you and your customers' systems is a question for their security teams on every deal.",
-      "answer": "Tokens are held by Ampersand, encrypted. Records pass through and are not kept. It can be deployed in your own AWS or Google Cloud account on the enterprise tier.",
-      "source": "AMP-SECURITY"
+      "group": "Does it fit",
+      "question": "Does it read, write and subscribe to changes, on the systems my customers run?",
+      "why": "This is the first test of fit. A tool that cannot do what you need on your customers' systems is not an option, whatever else it does.",
+      "answer": "It depends on the system, and the answer for each one is public. Ampersand's catalog has {entries} entries: {read} support read, {write} support write and {subscribe} support real-time changes (subscribe). The section 'What Ampersand's connectors do today' above shows the systems you picked, including what is not supported. Where a system has no real-time changes, a scheduled read can run as often as every 10 minutes.",
+      "source": "AMP-CATALOG"
     },
     {
-      "question": "Is the unit of the tool the end user, with each one's setup, limits and logs kept apart?",
-      "why": "{per_end_user} of the {total} work items above happen per end user: their login, their limits, their fields, their failures. A tool built around one shared connection leaves that work to you.",
-      "answer": "Ampersand says every customer of yours gets its own installation configuration, holding that customer's field mappings, sync preferences, filters and backfill settings.",
-      "source": "AMP-TENANT"
+      "group": "Does it fit",
+      "question": "How does it work, and what does the vendor take care of for me? What is left for me to build?",
+      "why": "It tells you which of the {total} work items above leave your team and which stay.",
+      "answer": "Ampersand takes care of the connection layer: each end user's login and token refresh, scheduled reads and first loads of old data, writes, change notifications, retries and pacing against the provider's limits, and keeping the connector code and its dependencies current. You declare what you want in one file, amp.yaml, and receive the data at your own endpoint. Left for you: your data model and what your product does with the data; your app registration with each provider; getting an end user to reconnect when their login breaks; your end users' requests for help. The work list above shows the split item by item.",
+      "source": "AMP-DOCS"
     },
     {
-      "question": "Does it read and write each end user's custom fields and custom objects?",
-      "why": "End users change fields and add their own. A fixed shared data model hides them.",
-      "answer": "Ampersand says field mappings are declared per object and per customer, and that the configuration handles custom fields.",
-      "source": "AMP-TENANT"
+      "group": "Does it fit",
+      "question": "How much control do I have? Is everything available through an API, or am I consuming a fixed interface?",
+      "why": "A product you can only use through the vendor's own screens limits what you can build and what your end users see.",
+      "answer": "You control the frontend. An end user can be connected with no Ampersand screen. By API: the Platform API manages integrations and each customer's installation (https://docs.ampersand.ai/api/overview), and one endpoint generates the login URL for the end user (https://docs.ampersand.ai/reference/oauth/generate-oauth-authorization-url). By SDK: React hooks for building your own screens (https://docs.ampersand.ai/headless). Ampersand's prebuilt components are optional.",
+      "source": "AMP-API-DOCS"
     },
     {
-      "question": "How do changes arrive in real time, and what does that need in each end user's Salesforce?",
-      "why": "Code or a package installed in every customer's Salesforce is one more thing for their admin to approve and for you to maintain.",
-      "answer": "Ampersand uses Salesforce Change Data Capture, set up by configuration. Its docs list no Apex code to install. What the end user does, from Ampersand's docs: (1) installs your packaged app in their Salesforce before connecting, which Salesforce requires (https://docs.ampersand.ai/provider-guides/salesforce); (2) connects as a Salesforce user with three system permissions: Modify Metadata Through Metadata API Functions, Customize Application, and View Setup and Configuration (https://docs.ampersand.ai/customer-guides/salesforce). Ampersand then selects the objects for change capture itself; the end user's admin does not switch it on. That sentence is Ampersand's own statement and is not on a public page. A Salesforce limit applies to anyone who uses change capture: by default an org allows it on five objects, and objects the end user has already selected count toward the five. Past that, the end user buys Salesforce's add-on licence or you use scheduled reads (https://docs.ampersand.ai/troubleshooting-guides/salesforce). A new subscription can take 10 to 30 minutes to start delivering (https://docs.ampersand.ai/subscribe-actions). An Ampersand blog post says changes then arrive typically within a second or two; the docs give no delivery-time figure.",
-      "source": "AMP-SF-DOCS"
+      "group": "Does it fit",
+      "question": "Do I get a fixed common model, my own model, or each provider's native shape?",
+      "why": "A fixed common model is quick to start with and hides what differs between systems and between end users. Each provider's native shape shows everything and leaves the mapping to you. Know which you are getting, and whether you can choose.",
+      "answer": "Your choice. You can work with each provider's own objects and fields. You can also define your own model and map each provider to it, which Ampersand calls building your own unified API: for example, Salesforce accounts and HubSpot companies both arrive as your 'company'. Each delivery carries your mapped fields, the fields you did not map and the provider's raw response. The same mapping is used for writes. Ampersand does not supply a ready-made common model; you define it. It publishes starter examples for a unified CRM and for unified ticketing.",
+      "source": "AMP-UNIFIED"
     },
     {
-      "question": "Is it priced per connected customer, or by use?",
+      "group": "Does it fit",
+      "question": "Is it flexible enough for unusual needs I have now or may have later? Can I still reach the provider's API directly through it?",
+      "why": "Requirements change, and no product covers every endpoint of every system. What matters is what you can do when it does not.",
+      "answer": "Yes, through Proxy. You can call any endpoint of the provider's API through Ampersand, sending the same request you would send to the provider. Ampersand attaches the end user's login and refreshes tokens, and manages the provider's rate limits if you switch that on. The catalog marks Proxy as supported on {proxy} of {entries} entries.",
+      "source": "AMP-PROXY"
+    },
+    {
+      "group": "The details",
+      "question": "Is there per-tenant configuration: each end user's own custom objects, custom fields and mappings?",
+      "why": "{per_end_user} of the {total} work items above happen per end user: their login, their fields, their failures. A tool built around one shared setup leaves that work to you.",
+      "answer": "Yes. Each of your customers gets one installation, with its own connection and its own configuration. The configuration holds that customer's selected fields, field and value mappings, schedule, first-load settings and filters. Where it sets a value, that value wins for that customer; otherwise your default applies. You can read and change it by API. It reads and writes each end user's custom objects and custom fields; each system's guide says what is supported there (for example https://docs.ampersand.ai/provider-guides/salesforce and https://docs.ampersand.ai/provider-guides/hubspot). Your end users can map their own custom fields to your field names when they connect (https://docs.ampersand.ai/object-and-field-mapping). Limits: end users can define field mappings but not object mappings yet. A customer's configuration can add fields but cannot remove one you marked required. On HubSpot, real-time changes to custom fields need a private app in each end user's HubSpot account.",
+      "source": "AMP-CONCEPTS"
+    },
+    {
+      "group": "The details",
+      "question": "What is the unit of pricing?",
       "why": "A price per connected customer rises with every customer you win.",
       "answer": "Ampersand measures usage in actions: read, write, subscribe, search and proxy. Its pricing page names no charge per connected customer. It lists no prices; plans are quoted. Tier prices you may find on older posts or third-party pages are out of date: the pricing page is the current source.",
       "source": "AMP-PRICING"
     },
     {
-      "question": "Can I leave?",
+      "group": "The details",
+      "question": "Am I locked in? Can I take my end users' logins with me if I leave?",
       "why": "If you switch tools, every end user reconnecting is the cost.",
-      "answer": "Ampersand says you can read your end users' tokens by API and take them with you, so they do not have to reconnect.",
+      "answer": "Ampersand says you can read your end users' tokens by API and take them with you, so they do not have to reconnect. The connector code is public under the MIT licence (https://github.com/amp-labs/connectors).",
       "source": "AMP-SECURITY"
     },
     {
-      "question": "What is open source, and can I run it myself?",
-      "why": "If the vendor changes course, what you can read, fork and run yourself is what you keep.",
-      "answer": "The connector library is public under the MIT licence (https://github.com/amp-labs/connectors/blob/main/LICENSE), and the catalog this tool copies is generated from it. The repository's README calls the embeddable UI components open source. The server that keeps each customer's configuration and makes the calls is described there as a managed service; its code is not in that repository. Running it yourself means deployment in your own AWS or Google Cloud account, which Ampersand offers on the enterprise tier (https://www.ampersand.ai/security).",
-      "source": "AMP-REPO"
+      "group": "Can I trust it",
+      "question": "Where do my end users' logins and records go, and what security does the vendor show for that?",
+      "why": "A vendor between you and your customers' systems is a question for their security teams on every deal.",
+      "answer": "Logins (access tokens) are held by Ampersand, encrypted, and refreshed automatically. Records pass through and are not kept; retry data is deleted within 7 days. Ampersand states SOC 2 Type II and ISO 27001:2022; audit reports and its list of sub-processors are in its trust center (https://trust.ampersand.ai). It runs a US cloud and an EU cloud, and can be deployed in your own AWS or Google Cloud account on the enterprise tier.",
+      "source": "AMP-SECURITY"
     },
     {
-      "question": "When one end user's sync fails, who can see why, and how?",
+      "group": "Can I trust it",
+      "question": "When one end user's sync fails, what can I see, and who can see it?",
       "why": "Requests for help are on the work list above. If only an engineer can find the cause, every request reaches engineering.",
-      "answer": "From Ampersand's docs: it sends notifications to a webhook, Slack, Kinesis or S3 for failed backfills and triggered reads, paused read schedules, connection errors and failed deliveries (https://docs.ampersand.ai/notifications/overview). By API, operations are listed per installation, each with a status of success, failure or in progress (https://docs.ampersand.ai/reference/operation/list-operations), and each operation has logs that carry the provider's error (https://docs.ampersand.ai/reference/operation/list-logs-for-an-operation). Failed asynchronous writes are retried for 1 hour by default, up to 48 hours if you set it (https://docs.ampersand.ai/troubleshooting-guides/general). Ampersand says its dashboard shows the same per end user (time spent, timestamps, messages, action type, objects touched, last status), with filters by status, object and action and a search, so a support person can look without an engineer. That sentence is Ampersand's own statement and is not on a public docs page. Operation logs are kept for the plan's retention period, which is 30 days on most paid plans (https://www.ampersand.ai/security, read 2026-12-09). Not stated: whether a failed operation can be replayed.",
+      "answer": "You can see it per end user. Ampersand sends a notification to a webhook, Slack, Kinesis or S3 when a read fails, a read schedule pauses, a connection breaks or a delivery fails (https://docs.ampersand.ai/notifications/overview). Each operation is listed per installation with a status (https://docs.ampersand.ai/reference/operation/list-operations), and its log carries the provider's own error (https://docs.ampersand.ai/reference/operation/list-logs-for-an-operation). Failed asynchronous writes are retried for 1 hour by default, up to 48 hours if you set it (https://docs.ampersand.ai/write-actions#retry-policy-for-async-writes). The dashboard has a view of every operation across your customers' installations, with status and logs, filtered by status, action or object (https://www.ampersand.ai/changelog, June 2026). Stated by Ampersand: that view also has a search, and a support person can use it without an engineer. Operation logs are kept for the plan's retention period, which is 30 days on most paid plans (https://www.ampersand.ai/security, read 2026-12-09). Not documented: re-running a failed operation by hand.",
       "source": "AMP-OPS-DOCS"
     }
   ],
@@ -4272,8 +4320,8 @@
       "Read includes full historic backfill, incremental read and filters. Write includes batch write, bulk write and delete.",
       "Real-time events cover ten named standard objects (Account, Campaign, Case, Contact, Event, Lead, Opportunity, Product, Task, User) and all custom objects. Other standard objects only where Salesforce itself supports change capture.",
       "Standard and custom fields are supported on these objects.",
-      "Your end users install your packaged External Client App in their Salesforce before connecting. The guide says Salesforce requires this. For real-time events the Salesforce user who connects needs three system permissions: Modify Metadata Through Metadata API Functions, Customize Application, and View Setup and Configuration (https://docs.ampersand.ai/customer-guides/salesforce). The docs list no Apex code and no step where the end user's admin switches on change capture; Ampersand says it selects the objects itself.",
-      "Salesforce allows change capture on five objects per org by default, counting any the end user has already selected. Past that the end user needs Salesforce's add-on licence (https://docs.ampersand.ai/troubleshooting-guides/salesforce). A new real-time subscription can take 10 to 30 minutes to start delivering (https://docs.ampersand.ai/subscribe-actions).",
+      "Your end users install your packaged External Client App in their Salesforce before connecting. The guide says Salesforce requires this. For real-time events the Salesforce user who connects needs three system permissions: Modify Metadata Through Metadata API Functions, Customize Application, and View Setup and Configuration (https://docs.ampersand.ai/customer-guides/salesforce). For standard change capture the docs list no Apex code and no step where the end user's admin switches it on. Stated by Ampersand: it selects the objects itself. One optional feature, CDC quota optimization, is opt-in per object and does create a checkbox field and an Apex trigger in the end user's Salesforce (https://www.ampersand.ai/changelog, August 2026).",
+      "Salesforce allows change capture on five objects per org by default, counting any the end user has already selected. Past that the end user needs Salesforce's add-on licence (https://docs.ampersand.ai/troubleshooting-guides/salesforce). A new real-time subscription can take 10 to 30 minutes to start delivering (https://docs.ampersand.ai/subscribe-actions). An Ampersand blog post says changes then arrive typically within a second or two; the docs give no delivery-time figure.",
       "A second module, Account Engagement, supports read and write, not real-time."
     ],
     "hubspot": [

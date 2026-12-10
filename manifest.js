@@ -285,11 +285,19 @@ function buildManifest(model, input) {
     : null;
 
   var perEndUser = rows.filter(function (r) { return r.scope === 'per end user'; }).length;
+  var catAll = Object.keys(model.connectors.connectors || model.connectors);
+  var catCount = function (f) { return catAll.filter(function (k) { return (model.connectors.connectors || model.connectors)[k][f] === true; }).length; };
+  var fill = function (t) {
+    return t.replace('{per_end_user}', perEndUser).replace('{total}', rows.length)
+      .replace(/\{entries\}/g, catAll.length).replace('{read}', catCount('read')).replace('{write}', catCount('write'))
+      .replace('{subscribe}', catCount('subscribe')).replace('{proxy}', catCount('proxy'));
+  };
   var questions = model.vendor_questions.map(function (q) {
     return {
+      group: q.group || null,
       question: q.question,
-      why: q.why.replace('{per_end_user}', perEndUser).replace('{total}', rows.length),
-      answer: line(q.answer, 'ampersand-description', q.source)
+      why: fill(q.why),
+      answer: line(fill(q.answer), 'ampersand-description', q.source)
     };
   });
 
@@ -575,11 +583,13 @@ if (typeof module !== 'undefined' && typeof require !== 'undefined' && require.m
     p();
     p('QUESTIONS TO ASK ANY VENDOR, INCLUDING THIS ONE');
     p(M.vendor_questions_intro);
+    var lastGroup = null;
     M.vendor_questions.forEach(function (q, i) {
       p();
+      if (q.group && q.group !== lastGroup) { p(q.group.toUpperCase()); p(); lastGroup = q.group; }
       p((i + 1) + '. ' + q.question);
       p('   Why it matters: ' + q.why);
-      p('   Ampersand\'s public answer: ' + q.answer.text + tag(q.answer));
+      p('   Ampersand\'s answer: ' + q.answer.text + tag(q.answer));
     });
     p();
     p('RELIABILITY: WHAT IS MEASURED');
@@ -627,7 +637,11 @@ if (typeof module !== 'undefined' && typeof require !== 'undefined' && require.m
     p();
     p('Eight questions to ask any vendor, with Ampersand\'s public answers.'.replace('Eight', ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][model.vendor_questions.length] || String(model.vendor_questions.length)));
     p();
-    model.vendor_questions.forEach(function (q, i) { p((i + 1) + '. ' + q.question); });
+    var rg = null;
+    model.vendor_questions.forEach(function (q, i) {
+      if (q.group && q.group !== rg) { if (rg !== null) p(); p('**' + q.group + '**'); p(); rg = q.group; }
+      p((i + 1) + '. ' + q.question);
+    });
     p();
     p('The tool is meant to help people understand what\'s involved in maintaining complex integrations and is not meant to imply a specific verdict or best fit for all scenarios.');
     p();
